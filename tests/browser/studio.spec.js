@@ -32,7 +32,9 @@ test("cart quantity controls update the total in both versions", async ({
     await page.getByRole("button", {
       name: "Add one more size M shirt to demo cart",
     }).click();
-    await expect(page.locator("#bag-items")).toContainText("Size M · Quantity 2");
+    await expect(page.locator("#bag-items")).toContainText(
+      "Size M · Quantity 2",
+    );
     await expect(page.locator("#bag-count")).toHaveText("2");
     await expect(page.locator("#bag-total")).toHaveText(
       "Fictional demo total: $56.00 USD",
@@ -41,7 +43,9 @@ test("cart quantity controls update the total in both versions", async ({
     await page.getByRole("button", {
       name: "Remove one size M shirt from demo cart",
     }).click();
-    await expect(page.locator("#bag-items")).toContainText("Size M · Quantity 1");
+    await expect(page.locator("#bag-items")).toContainText(
+      "Size M · Quantity 1",
+    );
     await expect(page.locator("#bag-total")).toHaveText(
       "Fictional demo total: $28.00 USD",
     );
