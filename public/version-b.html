@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Blank Theory is a white T-shirt brand concept for creative self-expression."
+    />
+    <title>Blank Theory — Version B, Modernist store</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="version-b.css" />
+    <link rel="stylesheet" href="version-switch.css" />
+    <script src="shop.js" defer></script>
+  </head>
+  <body class="version-b">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="starter-notice" aria-label="Brand status">
+      <span
+        ><strong>Blank Theory / Creator direction.</strong> The visual layout is
+        in progress; the wordmark is learner-approved, and product views are
+        learner-supplied blank-shirt concept images.</span
+      >
+      <a href="styleguide.html"
+        >View the live guide <span aria-hidden="true">↗</span></a
+      >
+    </aside>
+    <nav class="store-version-switch wrap" aria-label="A/B store comparison">
+      <span class="store-version-label">Compare store versions</span>
+      <a href="index.html">Version A · Postmodernist</a>
+      <a href="version-b.html" aria-current="page">Version B · Modernist</a>
+    </nav>
+    <header class="site-header wrap">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="store-menu"
+        aria-expanded="false"
+      >
+        <span class="menu-lines" aria-hidden="true"
+          ><span></span><span></span><span></span
+        ></span>
+      </button>
+      <dialog class="store-menu" id="store-menu" aria-labelledby="menu-title">
+        <div class="store-menu-heading">
+          <h2 id="menu-title">Explore Blank Theory</h2>
+          <button
+            class="menu-close"
+            id="menu-close"
+            type="button"
+            aria-label="Close menu"
+          >
+            ×
+          </button>
+        </div>
+        <nav class="store-menu-links" aria-label="Store menu">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="mission.html">Mission statement</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </dialog>
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="Blank Theory storefront home"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Blank Theory wordmark"
+          width="175"
+          height="36"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html" aria-current="page">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="studio.html"
+          >Studio <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+      <a
+        class="bag-link"
+        href="#demo-bag"
+        id="bag-open"
+        aria-haspopup="dialog"
+        aria-label="Open demo cart and total"
+      >
+        <svg
+          class="bag-icon"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M5 8h14l1 13H4L5 8Z M9 9V6a3 3 0 0 1 6 0v3"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Cart</span> <span id="bag-count" class="bag-count">0</span>
+      </a>
+    </header>
+
+    <main id="main">
+      <p id="storage-error" class="storage-error wrap" role="alert" hidden></p>
+      <section class="product-section wrap" aria-labelledby="product-title">
+        <div class="product-visual">
+          <div class="visual-panels" aria-hidden="true">
+            <span class="panel panel-coral"></span>
+            <span class="panel panel-yellow"></span>
+            <span class="panel panel-blue"></span>
+          </div>
+          <div class="visual-label">
+            <span id="view-label">01 / Front</span>
+            <span>White tee / concept views</span>
+          </div>
+          <img
+            id="shirt-gallery-image"
+            class="shirt-image shirt-gallery-image"
+            src="assets/white-tee-front.png"
+            alt="Front view of a blank white T-shirt"
+            width="1680"
+            height="1280"
+            fetchpriority="high"
+          />
+          <div class="image-caption">
+            <span
+              >Learner-supplied blank-shirt concept views; product details are
+              not verified.</span
+            ><span aria-hidden="true">↙</span>
+          </div>
+          <div
+            class="gallery-controls"
+            role="group"
+            aria-label="Blank-shirt concept views"
+          >
+            <button
+              class="gallery-view-button"
+              type="button"
+              data-view="front"
+              aria-pressed="true"
+            >
+              Front view
+            </button>
+            <button
+              class="gallery-view-button"
+              type="button"
+              data-view="back"
+              aria-pressed="false"
+            >
+              Back view
+            </button>
+          </div>
+        </div>
+        <div class="product-information">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> Blank Theory /
+            Creator direction
+          </p>
+          <h1 id="product-title">
+            Turn your creativity into art and wear it as your
+            <em>statement.</em>
+          </h1>
+          <p class="product-intro">
+            A simple white tee that leaves room for your point of view.
+          </p>
+          <p class="muted product-description">
+            An individual point of view, in progress. These learner-supplied
+            images show a blank white shirt; they do not verify the exact
+            product, fit, materials, or care.
+          </p>
+          <a class="brand-action" href="#product-form"
+            >Choose your size <span aria-hidden="true">↘</span></a
+          >
+          <a class="measurement-link" href="#size-chart">
+            Compare measurements before choosing
+          </a>
+          <div class="price-row">
+            <p class="price" data-price-cents="2800">$28 <span>USD</span></p>
+            <span class="micro-label">Fictional demo price</span>
+          </div>
+          <form id="product-form" class="product-form" novalidate>
+            <fieldset aria-describedby="size-help size-error">
+              <legend>Choose a size</legend>
+              <p id="size-help" class="field-help">
+                Demo sizes: S, M, L, XL, and XXL.
+              </p>
+              <div class="size-options">
+                <label class="size-option"
+                  ><input type="radio" name="size" value="S" /><span
+                    >S</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="M" /><span
+                    >M</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="L" /><span
+                    >L</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="XL" /><span
+                    >XL</span
+                  ></label
+                ><label class="size-option"
+                  ><input type="radio" name="size" value="XXL" /><span
+                    >XXL</span
+                  ></label
+                >
+              </div>
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a size before adding the shirt to your demo bag.
+              </p>
+            </fieldset>
+            <details class="size-chart" id="size-chart">
+              <summary>View shirt measurements</summary>
+              <p class="field-help">
+                Learner-supplied chart, shown in inches. Measurements and
+                garment match have not been independently verified.
+              </p>
+              <section
+                class="table-scroll"
+                aria-label="Scrollable size chart"
+                tabindex="0"
+              >
+                <table>
+                  <caption class="visually-hidden">
+                    T-shirt measurements in inches by size
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Size</th>
+                      <th scope="col">Width</th>
+                      <th scope="col">Length</th>
+                      <th scope="col">Sleeve</th>
+                      <th scope="col">Shoulder</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">S</th>
+                      <td>40</td>
+                      <td>23</td>
+                      <td>7.5</td>
+                      <td>20.5</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">M</th>
+                      <td>44</td>
+                      <td>24</td>
+                      <td>8</td>
+                      <td>21.5</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">L</th>
+                      <td>48</td>
+                      <td>25</td>
+                      <td>8.5</td>
+                      <td>23</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">XL</th>
+                      <td>52</td>
+                      <td>26</td>
+                      <td>9</td>
+                      <td>24.5</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">XXL</th>
+                      <td>56</td>
+                      <td>27</td>
+                      <td>9.5</td>
+                      <td>26</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </section>
+            </details>
+            <button class="button button-primary add-button" type="submit">
+              Add to demo bag <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <div
+            id="bag-toast"
+            class="bag-toast"
+            role="group"
+            aria-label="Item added to demo bag"
+            hidden
+          >
+            <span id="bag-toast-message"></span>
+            <a class="bag-toast-link" href="#demo-bag">View demo bag</a>
+            <button
+              id="bag-toast-dismiss"
+              class="bag-toast-dismiss"
+              type="button"
+              aria-label="Dismiss notification"
+            >
+              ×
+            </button>
+          </div>
+          <p class="demo-disclaimer">
+            Fictional classroom product data only. No real order, payment,
+            account, or shipment is created. Do not enter real personal details
+            in the demo checkout.
+          </p>
+          <dl class="product-facts">
+            <div>
+              <dt>Color</dt>
+              <dd>White</dd>
+            </div>
+            <div>
+              <dt>Brand identity</dt>
+              <dd>Blank Theory</dd>
+            </div>
+            <div>
+              <dt>Product claims</dt>
+              <dd>None supplied</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <dialog
+        id="demo-bag"
+        class="bag-drawer"
+        aria-labelledby="bag-title"
+        aria-describedby="bag-disclaimer"
+      >
+        <div class="bag-drawer-heading">
+          <div>
+            <p class="eyebrow">A small working interaction</p>
+            <h2 id="bag-title">Your demo bag.</h2>
+          </div>
+          <button
+            id="bag-close"
+            class="bag-drawer-close"
+            type="button"
+            aria-label="Close demo bag"
+          >
+            ×
+          </button>
+        </div>
+        <p
+          id="bag-status"
+          class="bag-message"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          Your demo bag is empty. Choose a size to try it.
+        </p>
+        <ul id="bag-items" class="bag-items"></ul>
+        <div class="bag-drawer-actions">
+          <p id="bag-total" class="bag-total">
+            Fictional demo total: $0.00 USD
+          </p>
+          <button id="clear-bag" class="text-button" type="button" disabled>
+            Empty demo bag
+          </button>
+          <button
+            id="checkout-button"
+            class="button button-primary"
+            type="button"
+            disabled
+          >
+            Checkout demo bag
+          </button>
+          <a href="orders.html">View demo order history</a>
+          <p id="bag-disclaimer" class="field-help">
+            This browser-local demo does not take payment or create real orders.
+            Cart details stay here until you empty the bag or complete checkout.
+          </p>
+        </div>
+      </dialog>
+
+      <section class="starter-next wrap" aria-labelledby="next-title">
+        <p class="eyebrow">For the person building this site</p>
+        <h2 id="next-title">The shirt stays.<br />The story is your work.</h2>
+        <div>
+          <p>
+            Choose who this is for, decide what the brand should express, and
+            make those choices visible. Keep the storefront and its
+            <a href="styleguide.html">live style guide</a> in sync.
+          </p>
+          <a class="button button-secondary" href="studio.html"
+            >See the studio brief <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        Blank Theory <span class="footer-separator"> / </span> Working direction
+      </p>
+      <p class="footer-tagline">Fictional product. Real design decisions.</p>
+      <a href="https://github.com/ors2222/is117-brand-studio#readme"
+        >Project README <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+  </body>
+</html>
