@@ -22,14 +22,14 @@ test("welcome intro opens, enters and skips with the keyboard", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   await expect(intro).toBeVisible();
-  await expect(
-    intro.locator(".welcome-intro-mark img"),
-  ).toHaveCSS("animation-name", "none");
+  await expect(intro.locator(".welcome-intro-mark img")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
   await page.locator("#skip-intro").focus();
   await page.keyboard.press("Enter");
   await expect(intro).toBeHidden();
 });
-
 
 test("negative: adding without a size explains the problem and keeps the cart empty", async ({
   page,
