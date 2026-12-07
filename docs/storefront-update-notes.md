@@ -21,3 +21,20 @@ The React documentary discusses building interfaces from reusable pieces and cha
 The existing A/B checks cover selecting two size M shirts, the $56.00 total, invalid ZIP rejection, placing a fake demo order, reloading, and finding the same reference and total in order history. After this update, repeat those checks on Version A and check the welcome dialog with keyboard input and a phone sized viewport. Classmate comparison and uncoached retry remain pending until a real classmate can try both versions. Do not treat the learner’s own checks as peer feedback.
 
 GitHub issue [#4](https://github.com/ors2222/is117-brand-studio/issues/4) remains open for peer review and retry.
+
+
+## Version B color research and direction
+
+The brand promise is a plain white T-shirt as a platform for personal ideas: “wear your point of view.” The Creator archetype is about making and sharing, so Version B now uses a vivid stage around the product while keeping the shirt itself white and the shopping controls easy to scan.
+
+### References
+
+- [UNIQLO UT](https://www.uniqlo.com/us/en/contents/feature/ut-magazine/about/) describes T-shirts as a way to express interests and share culture through art, music, film, and more. That supports treating the shirt as a personal message.
+- [Threadless artist shops](https://www.threadless.com/artists) centers independent artists and makes the maker visible. Blank Theory is not an artist marketplace, but the emphasis on human creativity supports a warm, maker-first voice.
+- [Colorful Standard tees](https://colorfulstandard.com/en-us/collections/tees) shows that a basic tee can be presented through a broad color range, including Red Tangerine, Ultra Violet, and Kelly Green. This supports using color as a memorable identity around a simple garment.
+
+### Palette choice
+
+Version B keeps a clean modernist layout and gives it a more expressive stage: warm ivory for an inviting canvas, deep plum for readable text and the stage backdrop, coral for bold action, teal for openness, and acid lime for energetic visual accents. These meanings are this project’s design interpretation, not universal color meanings. The white shirt remains the focal point. Contrast stays in dark plum text and buttons; coral and lime are accents rather than small body text.
+
+The first version of B used near-black, gray, and off-white, which did not communicate the creative “put your thoughts and motion on stage” promise strongly enough. The new palette is the design revision. A phone check and uncoached classmate comparison remain to be completed.
