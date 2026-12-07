@@ -20,13 +20,13 @@ Both versions use the same product, pricing, cart, checkout, and browser order-h
 
 A fake order check was completed in each version before the current receipt and palette changes: size M, quantity 2, total $56.00; an invalid ZIP was rejected; a demo order was placed; after reload, the same reference and total appeared in order history. The saved references were A: `BT-DEMO-MXCLQVKX-DBFEBB9C` and B: `BT-DEMO-MXCN4TGV-067043CC`. Only fictional checkout data was used.
 
-[PR #7](https://github.com/ors2222/is117-brand-studio/pull/7) adds the Version A welcome, itemized receipt, and researched color revision for B. It is in review; the live B page continues to show its previous colors until the PR is merged and Pages publishes it.
+[PR #7](https://github.com/ors2222/is117-brand-studio/pull/7) is merged and published; it adds the Version A welcome, itemized receipt, and restored project review record. [PR #8](https://github.com/ors2222/is117-brand-studio/pull/8) applies the researched color revision to Version B. The live B page continues to show its previous colors until PR #8 is merged and Pages publishes it.
 
 ## Review 4 — Improve
 
 Issue [#4](https://github.com/ors2222/is117-brand-studio/issues/4) is open. There is no real classmate feedback or retry recorded yet. The required next check is to ask a classmate to shop without coaching in both versions, note any hesitation, choose a launch version, make one meaningful fix, and have the same classmate repeat the task.
 
-Planned self-checks after PR #7 publishes:
+Planned self-checks after PR #8 publishes:
 
 - Use Tab, Shift+Tab, Enter, and Space to use the Version A welcome and store, and confirm the skip link and focus are visible.
 - Check the welcome, shop, cart, checkout, receipt, and order history at a phone-sized viewport.
