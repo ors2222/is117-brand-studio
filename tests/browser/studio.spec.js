@@ -29,9 +29,11 @@ test("cart quantity controls update the total in both versions", async ({
     await page.locator('input[name="size"][value="M"]').check();
     await page.getByRole("button", { name: "Add to demo bag" }).click();
     await page.locator("#bag-open").click();
-    await page.getByRole("button", {
-      name: "Add one more size M shirt to demo cart",
-    }).click();
+    await page
+      .getByRole("button", {
+        name: "Add one more size M shirt to demo cart",
+      })
+      .click();
     await expect(page.locator("#bag-items")).toContainText(
       "Size M · Quantity 2",
     );
@@ -40,18 +42,22 @@ test("cart quantity controls update the total in both versions", async ({
       "Fictional demo total: $56.00 USD",
     );
 
-    await page.getByRole("button", {
-      name: "Remove one size M shirt from demo cart",
-    }).click();
+    await page
+      .getByRole("button", {
+        name: "Remove one size M shirt from demo cart",
+      })
+      .click();
     await expect(page.locator("#bag-items")).toContainText(
       "Size M · Quantity 1",
     );
     await expect(page.locator("#bag-total")).toHaveText(
       "Fictional demo total: $28.00 USD",
     );
-    await page.getByRole("button", {
-      name: "Remove one size M shirt from demo cart",
-    }).click();
+    await page
+      .getByRole("button", {
+        name: "Remove one size M shirt from demo cart",
+      })
+      .click();
     await expect(page.locator("#bag-items li")).toHaveCount(0);
     await expect(page.locator("#bag-count")).toHaveText("0");
     await expect(page.locator("#bag-total")).toHaveText(
@@ -506,3 +512,4 @@ for (const route of [
     await expect(page.getByRole("main")).toBeVisible();
   });
 }
+
