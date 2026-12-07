@@ -24,12 +24,13 @@
     const enterStore = document.querySelector("#enter-store");
     const skipIntro = document.querySelector("#skip-intro");
     const introKey = "blank-theory-intro-seen";
-    let introSeen = false;
-    try {
-      introSeen = sessionStorage.getItem(introKey) === "yes";
-    } catch {
-      introSeen = true;
-    }
+    const introSeen = (() => {
+      try {
+        return sessionStorage.getItem(introKey) === "yes";
+      } catch {
+        return true;
+      }
+    })();
     if (!introSeen) {
       welcomeIntro.showModal();
       enterStore.focus();
