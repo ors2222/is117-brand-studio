@@ -1,34 +1,60 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test.beforeEach(async ({ page }, testInfo) => {
-  if (testInfo.title.startsWith("welcome intro")) return;
-  await page.addInitScript(() => {
-    sessionStorage.setItem("blank-theory-intro-seen", "yes");
-  });
-});
-
-test("welcome intro opens, enters and skips with the keyboard", async ({
+test("Version A's introduction is non-blocking and skippable", async ({
   page,
 }) => {
   await page.goto("/");
   const intro = page.locator("#welcome-intro");
   await expect(intro).toBeVisible();
-  await expect(page.locator("#enter-store")).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(intro).toBeHidden();
+  await expect(page.locator("dialog#welcome-intro")).toHaveCount(0);
+  await expect(page.locator("#product-title")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Skip intro", exact: true }),
+  ).toHaveAttribute("href", "#product-title");
+  await page.getByRole("link", { name: "Skip intro", exact: true }).click();
+  await expect(page).toHaveURL(/#product-title$/);
+});
 
-  await page.evaluate(() => sessionStorage.clear());
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.reload();
-  await expect(intro).toBeVisible();
-  await expect(intro.locator(".welcome-intro-mark img")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
-  await page.locator("#skip-intro").focus();
-  await page.keyboard.press("Enter");
-  await expect(intro).toBeHidden();
+test("cart quantity controls update the total in both versions", async ({
+  page,
+}) => {
+  for (const route of ["/", "/version-b.html"]) {
+    await page.goto(route);
+    await page.locator("#bag-open").click();
+    const clearBag = page.getByRole("button", { name: "Empty demo bag" });
+    if (await clearBag.isEnabled()) await clearBag.click();
+    await page.getByRole("button", { name: "Close demo bag" }).click();
+
+    await page.locator('input[name="size"][value="M"]').check();
+    await page.getByRole("button", { name: "Add to demo bag" }).click();
+    await page.locator("#bag-open").click();
+    await page.getByRole("button", {
+      name: "Add one more size M shirt to demo cart",
+    }).click();
+    await expect(page.locator("#bag-items")).toContainText("Size M · Quantity 2");
+    await expect(page.locator("#bag-count")).toHaveText("2");
+    await expect(page.locator("#bag-total")).toHaveText(
+      "Fictional demo total: $56.00 USD",
+    );
+
+    await page.getByRole("button", {
+      name: "Remove one size M shirt from demo cart",
+    }).click();
+    await expect(page.locator("#bag-items")).toContainText("Size M · Quantity 1");
+    await expect(page.locator("#bag-total")).toHaveText(
+      "Fictional demo total: $28.00 USD",
+    );
+    await page.getByRole("button", {
+      name: "Remove one size M shirt from demo cart",
+    }).click();
+    await expect(page.locator("#bag-items li")).toHaveCount(0);
+    await expect(page.locator("#bag-count")).toHaveText("0");
+    await expect(page.locator("#bag-total")).toHaveText(
+      "Fictional demo total: $0.00 USD",
+    );
+    await expect(page.locator("#checkout-button")).toBeDisabled();
+  }
 });
 
 test("negative: adding without a size explains the problem and keeps the cart empty", async ({
