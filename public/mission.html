@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The working mission statement for Blank Theory, a Creator-led white T-shirt brand concept."
+    />
+    <title>Mission — Blank Theory</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="shop.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="store-menu"
+        aria-expanded="false"
+      >
+        <span class="menu-lines" aria-hidden="true"
+          ><span></span><span></span><span></span
+        ></span>
+      </button>
+      <dialog class="store-menu" id="store-menu" aria-labelledby="menu-title">
+        <div class="store-menu-heading">
+          <h2 id="menu-title">Explore Blank Theory</h2>
+          <button
+            class="menu-close"
+            id="menu-close"
+            type="button"
+            aria-label="Close menu"
+          >
+            ×
+          </button>
+        </div>
+        <nav class="store-menu-links" aria-label="Store menu">
+          <a href="index.html">Home</a>
+          <a href="mission.html" aria-current="page">Mission statement</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </dialog>
+      <a class="brand-link" href="index.html" aria-label="Blank Theory home">
+        <img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Blank Theory wordmark"
+          width="175"
+          height="36"
+        />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="studio.html">Studio</a>
+      </nav>
+      <a
+        class="bag-link"
+        href="index.html#demo-bag"
+        aria-label="View demo cart"
+      >
+        <svg
+          class="bag-icon"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M5 8h14l1 13H4L5 8Z M9 9V6a3 3 0 0 1 6 0v3"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Cart</span> <span class="bag-count">0</span>
+      </a>
+    </header>
+    <main id="main">
+      <p id="storage-error" class="storage-error wrap" role="alert" hidden></p>
+      <section class="simple-page wrap" aria-labelledby="mission-title">
+        <p class="eyebrow">Blank Theory / Working mission</p>
+        <h1 id="mission-title">A blank canvas for a point of view.</h1>
+        <p class="mission-statement">
+          Our mission is to make the everyday white T-shirt a starting point for
+          creativity and self-expression: a simple canvas that each person can
+          make their own.
+        </p>
+        <p class="field-help">
+          This is a draft brand statement, not a claim about fabric, decoration
+          compatibility, or product performance.
+        </p>
+        <aside class="creative-prompt" aria-labelledby="prompt-title">
+          <p class="eyebrow">A free place to begin</p>
+          <h2 id="prompt-title">Try a small creative prompt.</h2>
+          <p class="prompt-copy">
+            Pick an everyday object and sketch three unexpected ways to
+            reinterpret its shape.
+          </p>
+          <p class="field-help">No purchase or sign-up needed.</p>
+        </aside>
+        <a class="button button-primary" href="index.html">Explore the shirt</a>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>
+        Blank Theory <span class="footer-separator"> / </span> Working direction
+      </p>
+      <a href="faq.html">Frequently asked questions</a>
+    </footer>
+  </body>
+</html>

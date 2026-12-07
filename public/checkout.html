@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A local-only fictional checkout demonstration for Blank Theory. No orders or payments are processed."
+    />
+    <title>Demo checkout — Blank Theory</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="shop.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="store-menu"
+        aria-expanded="false"
+      >
+        <span class="menu-lines" aria-hidden="true"
+          ><span></span><span></span><span></span
+        ></span>
+      </button>
+      <dialog class="store-menu" id="store-menu" aria-labelledby="menu-title">
+        <div class="store-menu-heading">
+          <h2 id="menu-title">Explore Blank Theory</h2>
+          <button
+            class="menu-close"
+            id="menu-close"
+            type="button"
+            aria-label="Close menu"
+          >
+            ×
+          </button>
+        </div>
+        <nav class="store-menu-links" aria-label="Store menu">
+          <a href="index.html">Home</a>
+          <a href="mission.html">Mission statement</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </dialog>
+      <a class="brand-link" href="index.html" aria-label="Blank Theory home">
+        <img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Blank Theory wordmark"
+          width="175"
+          height="36"
+        />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="mission.html">Mission</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <a class="nav-link" href="orders.html">Order history</a>
+      </nav>
+      <a
+        class="bag-link"
+        href="index.html#demo-bag"
+        aria-label="View demo cart"
+      >
+        <svg
+          class="bag-icon"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M5 8h14l1 13H4L5 8Z M9 9V6a3 3 0 0 1 6 0v3"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Cart</span> <span class="bag-count">0</span>
+      </a>
+    </header>
+    <main id="main">
+      <p id="storage-error" class="storage-error wrap" role="alert" hidden></p>
+      <section class="simple-page wrap" aria-labelledby="checkout-title">
+        <p class="eyebrow">Blank Theory / Fictional checkout</p>
+        <h1 id="checkout-title">Demo checkout.</h1>
+        <p class="checkout-disclaimer">
+          This is a classroom prototype. Do not enter real personal information.
+          Nothing is submitted to a server; the form fields are temporary and
+          are not saved. No payment, real order, or shipment will occur.
+        </p>
+        <section
+          id="checkout-empty"
+          class="checkout-card"
+          aria-labelledby="checkout-empty-title"
+          hidden
+        >
+          <h2 id="checkout-empty-title">Your demo cart is empty.</h2>
+          <p>Choose a size on the product page to try this checkout.</p>
+          <a class="button button-primary" href="index.html"
+            >Return to the shirt</a
+          >
+        </section>
+        <div id="checkout-content" class="checkout-layout" hidden>
+          <section
+            class="checkout-card"
+            aria-labelledby="checkout-summary-title"
+          >
+            <h2 id="checkout-summary-title">Your demo items</h2>
+            <ul id="checkout-items" class="bag-items"></ul>
+            <p id="checkout-total" class="bag-total"></p>
+            <p id="delivery-estimate" class="field-help">
+              A sample ZIP reveals a fixed illustrative window only. There is no
+              address lookup or real delivery.
+            </p>
+          </section>
+          <div class="checkout-card checkout-form">
+            <ol class="checkout-progress">
+              <li data-checkout-step="shipping" aria-current="step">
+                1. Delivery details
+              </li>
+              <li data-checkout-step="review">2. Review</li>
+            </ol>
+            <p id="checkout-step-status" class="visually-hidden" role="status">
+              Step 1 of 2: sample delivery details.
+            </p>
+            <form id="demo-checkout-form" autocomplete="off" novalidate>
+              <section id="checkout-shipping-step">
+                <h2 tabindex="-1">Delivery details</h2>
+                <p class="field-help">
+                  Demo only. Use made-up information; these fields are not saved
+                  or sent. No payment details are requested.
+                </p>
+                <label for="demo-name">Name (optional, demo only)</label>
+                <input
+                  id="demo-name"
+                  name="demoName"
+                  type="text"
+                  autocomplete="off"
+                />
+                <label for="demo-address"
+                  >Street address (optional, demo only)</label
+                >
+                <input
+                  id="demo-address"
+                  name="demoAddress"
+                  type="text"
+                  autocomplete="off"
+                />
+                <label for="demo-zip">U.S. ZIP code for the example</label>
+                <input
+                  id="demo-zip"
+                  name="demoZip"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]{5}"
+                  minlength="5"
+                  maxlength="5"
+                  autocomplete="off"
+                  aria-describedby="zip-help"
+                  required
+                />
+                <p id="zip-help" class="field-help">
+                  Enter five digits to continue. The sample delivery range is
+                  illustrative, not a carrier estimate.
+                </p>
+                <button
+                  class="button button-primary"
+                  id="continue-to-review"
+                  type="button"
+                >
+                  Continue to review
+                </button>
+              </section>
+              <section id="checkout-review-step" hidden>
+                <h2 tabindex="-1">Review your demo order</h2>
+                <ul id="review-items" class="bag-items"></ul>
+                <p id="review-total" class="bag-total"></p>
+                <p class="field-help">
+                  No payment is collected. Placing this demo order only saves a
+                  fictional reference and total in this browser.
+                </p>
+                <div class="checkout-step-actions">
+                  <button
+                    class="text-button"
+                    id="return-to-shipping"
+                    type="button"
+                  >
+                    Back to delivery details
+                  </button>
+                  <button class="button button-primary" type="submit">
+                    Place demo order
+                  </button>
+                </div>
+              </section>
+            </form>
+          </div>
+        </div>
+        <section
+          id="checkout-receipt"
+          class="checkout-card checkout-receipt"
+          aria-labelledby="receipt-title"
+          hidden
+        >
+          <h2 id="receipt-title">Demo receipt</h2>
+          <p id="receipt-message" role="status" aria-live="polite"></p>
+          <dl class="receipt-details">
+            <div>
+              <dt>Reference</dt>
+              <dd id="receipt-reference"></dd>
+            </div>
+            <div>
+              <dt>Fictional total</dt>
+              <dd id="receipt-total"></dd>
+            </div>
+          </dl>
+          <p class="field-help">
+            The reference and total are saved in this browser's demo order
+            history. No personal details are stored.
+          </p>
+          <a class="button button-primary" href="orders.html">
+            View demo order history
+          </a>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>
+        Blank Theory <span class="footer-separator"> / </span> Fictional
+        checkout only
+      </p>
+      <a href="orders.html">Demo order history</a>
+    </footer>
+  </body>
+</html>
