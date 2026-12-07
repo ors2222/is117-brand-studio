@@ -205,8 +205,11 @@
           aria-labelledby="receipt-title"
           hidden
         >
-          <h2 id="receipt-title">Demo receipt</h2>
+          <div class="receipt-success-mark" aria-hidden="true">✓</div>
+          <h2 id="receipt-title">Thank you for your demo order!</h2>
           <p id="receipt-message" role="status" aria-live="polite"></p>
+          <h3>What you ordered</h3>
+          <ul id="receipt-items" class="receipt-items"></ul>
           <dl class="receipt-details">
             <div>
               <dt>Reference</dt>

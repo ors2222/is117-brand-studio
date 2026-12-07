@@ -1,6 +1,36 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test.beforeEach(async ({ page }, testInfo) => {
+  if (testInfo.title.startsWith("welcome intro")) return;
+  await page.addInitScript(() => {
+    sessionStorage.setItem("blank-theory-intro-seen", "yes");
+  });
+});
+
+test("welcome intro opens, enters and skips with the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const intro = page.locator("#welcome-intro");
+  await expect(intro).toBeVisible();
+  await expect(page.locator("#enter-store")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(intro).toBeHidden();
+
+  await page.evaluate(() => sessionStorage.clear());
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(intro).toBeVisible();
+  await expect(intro.locator(".welcome-intro-mark img")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await page.locator("#skip-intro").focus();
+  await page.keyboard.press("Enter");
+  await expect(intro).toBeHidden();
+});
+
 test("negative: adding without a size explains the problem and keeps the cart empty", async ({
   page,
 }) => {
@@ -115,6 +145,9 @@ test("the cart survives reload and a new browser context until emptied", async (
   const reopenedContext = await browser.newContext({
     storageState: savedState,
   });
+  await reopenedContext.addInitScript(() => {
+    sessionStorage.setItem("blank-theory-intro-seen", "yes");
+  });
   try {
     const reopenedPage = await reopenedContext.newPage();
     await reopenedPage.goto("/");
@@ -182,6 +215,10 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   await page.getByRole("button", { name: "Place demo order" }).click();
 
   await expect(page.locator("#checkout-receipt")).toBeVisible();
+  await expect(page.locator(".receipt-success-mark")).toBeVisible();
+  await expect(page.locator("#receipt-items")).toContainText(
+    "White T-shirt · Size M · Quantity 2 · $56.00",
+  );
   await expect(page.locator("#receipt-message")).toContainText(
     "Thank you for placing your demo order",
   );
@@ -212,6 +249,9 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   await page.reload();
   await expect(page.locator("#receipt-reference")).toHaveText(reference);
   await expect(page.locator("#receipt-total")).toHaveText(total);
+  await expect(page.locator("#receipt-items")).toContainText(
+    "White T-shirt · Size M · Quantity 2 · $56.00",
+  );
   await expect(page.locator("#receipt-message")).toContainText(
     "Thank you for placing a demo order",
   );

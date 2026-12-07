@@ -19,6 +19,34 @@
     }
   };
 
+  const welcomeIntro = document.querySelector("#welcome-intro");
+  if (welcomeIntro) {
+    const enterStore = document.querySelector("#enter-store");
+    const skipIntro = document.querySelector("#skip-intro");
+    const introKey = "blank-theory-intro-seen";
+    const introSeen = (() => {
+      try {
+        return sessionStorage.getItem(introKey) === "yes";
+      } catch {
+        return true;
+      }
+    })();
+    if (!introSeen) {
+      welcomeIntro.showModal();
+      enterStore.focus();
+      const closeIntro = () => {
+        try {
+          sessionStorage.setItem(introKey, "yes");
+        } catch {
+          // The intro can still be dismissed when session storage is unavailable.
+        }
+        welcomeIntro.close();
+      };
+      enterStore.addEventListener("click", closeIntro);
+      skipIntro.addEventListener("click", closeIntro);
+    }
+  }
+
   const menu = document.querySelector("#store-menu");
   const menuToggle = document.querySelector("#menu-toggle");
   const menuClose = document.querySelector("#menu-close");
@@ -289,6 +317,7 @@
     const receiptMessage = document.querySelector("#receipt-message");
     const receiptReference = document.querySelector("#receipt-reference");
     const receiptTotal = document.querySelector("#receipt-total");
+    const receiptItems = document.querySelector("#receipt-items");
     const checkoutShippingStep = document.querySelector(
       "#checkout-shipping-step",
     );
@@ -314,6 +343,16 @@
         message ??
         "Thank you for placing a demo order! This fictional receipt is saved in this browser. No real order or shipment was created.";
       receiptReference.textContent = state.receipt.reference;
+      receiptItems.replaceChildren();
+      const itemCounts = state.receipt.items.reduce((counts, size) => {
+        counts[size] = (counts[size] ?? 0) + 1;
+        return counts;
+      }, {});
+      Object.entries(itemCounts).forEach(([size, quantity]) => {
+        const line = document.createElement("li");
+        line.textContent = `White T-shirt · Size ${size} · Quantity ${quantity} · ${formatPrice.format((quantity * priceCents) / 100)}`;
+        receiptItems.append(line);
+      });
       receiptTotal.textContent = `${formatPrice.format(state.receipt.totalCents / 100)} USD`;
     };
 
