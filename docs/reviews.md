@@ -24,16 +24,19 @@ A fake order check was completed in each version before the current receipt and 
 
 ## Review 4 — Improve
 
-Issue [#4](https://github.com/ors2222/is117-brand-studio/issues/4) is open. There is no real classmate feedback or retry recorded yet. The required next check is to ask a classmate to shop without coaching in both versions, note any hesitation, choose a launch version, make one meaningful fix, and have the same classmate repeat the task.
+The classmate's repository review is recorded in [issue #4](https://github.com/ors2222/is117-brand-studio/issues/4). They prefer Version B's direct product path while valuing Version A's stronger brand introduction. They suggested quantity controls in the cart and making Version A's introduction optional. Their review was code-based; they could not complete an independent live checkout or observe actual shopper hesitation.
 
-Planned follow-up self-checks:
+**Decision:** implement both suggestions while preserving the same product, price, checkout, and order-history logic in both versions. Version A now presents its introduction as a normal page section with a direct shop link, so it no longer blocks product access. The shared cart now has plus/minus controls for each size and updates the fictional total. The peer prefers Version B for the quickest path to product selection; the learner's final launch-version choice remains open pending live comparison.
 
-- Use Tab, Shift+Tab, Enter, and Space to use the Version A welcome and store, and confirm the skip link and focus are visible.
-- Check the welcome, shop, cart, checkout, receipt, and order history at a phone-sized viewport.
-- Place a fake size M × 2 order, confirm the itemized receipt shows quantity 2 and $56.00, reload in the same browser, and confirm the reference and total match order history.
-- Repeat the shared purchase and invalid ZIP check on Version B with its published palette.
+**Remaining check:** after this change publishes, ask the same classmate to shop without coaching in Version A and Version B. Record the actual path, any hesitation, quantities/totals, and the preference reason. Then have them repeat the relevant task after the fix. Keep issue #4 open until the live check and retry are recorded.
 
-Do not claim the peer activity is complete until a real classmate has tried the flow. If waiting for a reviewer, record the request in issue #4 and contact Professor Williams through Canvas Inbox.
+Follow-up self-checks:
+
+- Use Tab, Shift+Tab, Enter, and Space on the Version A intro, shop, and quantity controls; confirm visible focus and that the intro does not trap the shopper.
+- Check the intro, product, cart, checkout, receipt, and order history at a phone-sized viewport.
+- Adjust the cart from size M × 1 to M × 2 and back; verify the header count, line quantity, and $56/$28 fictional totals update together.
+- Place the fake size M × 2 order, verify the receipt, reload in the same browser, and confirm the same reference and total appear in order history.
+- Repeat the shared purchase and invalid ZIP check on Version B. Do not use real personal details.
 
 ## Final demo
 
