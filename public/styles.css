@@ -1989,7 +1989,7 @@ dialog.bag-drawer::backdrop {
   text-transform: uppercase;
 }
 
-.welcome-intro h2 {
+.welcome-headline {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2rem, 7vw, 3.25rem);
