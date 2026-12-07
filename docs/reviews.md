@@ -24,16 +24,13 @@ A fake order check was completed in each version before the current receipt and 
 
 ## Review 4 — Improve
 
-Issue [#4](https://github.com/ors2222/is117-brand-studio/issues/4) is open. There is no real classmate feedback or retry recorded yet. The required next check is to ask a classmate to shop without coaching in both versions, note any hesitation, choose a launch version, make one meaningful fix, and have the same classmate repeat the task.
+The classmate's repository/code review is recorded on [issue #4](https://github.com/ors2222/is117-brand-studio/issues/4). They describe a creative shopper choosing size M, adding two shirts, completing a demo checkout, then finding the receipt. They prefer B's direct product path while valuing A's stronger brand introduction. They suggested making A's intro optional and adding cart quantity controls. This was a code review, not an independent live checkout or observed usability session.
 
-Planned follow-up self-checks:
+**Owner direction:** use B's colorful, product-first presentation as the lead, preserve some of A's motion and brand personality, and make A's intro optional and non-blocking. A single final hybrid storefront has not yet been published. [PR #11](https://github.com/ors2222/is117-brand-studio/pull/11) proposes the optional intro and shared plus/minus controls for both A and B; it is open and not yet live. Keep both current A and B published for the baseline review.
 
-- Use Tab, Shift+Tab, Enter, and Space to use the Version A welcome and store, and confirm the skip link and focus are visible.
-- Check the welcome, shop, cart, checkout, receipt, and order history at a phone-sized viewport.
-- Place a fake size M × 2 order, confirm the itemized receipt shows quantity 2 and $56.00, reload in the same browser, and confirm the reference and total match order history.
-- Repeat the shared purchase and invalid ZIP check on Version B with its published palette.
+**What the classmate still needs to do:** before PR #11 merges, test the current live [Version A](https://ors2222.github.io/is117-brand-studio/) and [Version B](https://ors2222.github.io/is117-brand-studio/version-b.html) without coaching. Ask them first to state the shopper story and how they would tell it worked. In each version, start with a clean cart, choose M, add two shirts, check the fictional $56 total, complete demo checkout with a sample five-digit ZIP only, reload, and find the same reference and total in Order History. Record their path, pauses, confusion, cart steps, and visual preference. After PR #11 passes, is merged, and Pages deploys, have the same classmate repeat the same task in both versions; additionally change M × 1 to M × 2 and back and check count and $28/$56 totals. Record actual observations on issue #4. Do not claim either session is complete or close the issue until the baseline, change, and retry are documented.
 
-Do not claim the peer activity is complete until a real classmate has tried the flow. If waiting for a reviewer, record the request in issue #4 and contact Professor Williams through Canvas Inbox.
+**What I need to check:** review PR #11 checks; keep the current A/B live until the classmate finishes baseline; after baseline, merge/publish the fix and build the chosen B-led/A-motion hybrid while keeping A and B available as comparison links. Check the live links, keyboard focus, narrow viewport, demo checkout and reloaded order-history reference. Use fictional data only.
 
 ## Final demo
 
