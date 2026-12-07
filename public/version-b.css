@@ -1,23 +1,23 @@
 /* Same product and checkout as Version A; only this presentation changes. */
 
 .version-b {
-  --color-paper: #f5f5f2;
-  --color-cream: #e8e8e3;
-  --color-ink: #171717;
-  --color-muted: #585858;
-  --color-line: #d2d2cc;
-  --color-accent: #deded8;
-  --color-soft: #e8e8e3;
-  --color-accent-deep: #454545;
-  --color-panel-coral: #777;
-  --color-panel-yellow: #aaa;
-  --color-panel-blue: #d0d0ca;
+  --color-paper: #fff8ed;
+  --color-cream: #fbe2d9;
+  --color-ink: #29203e;
+  --color-muted: #625b70;
+  --color-line: #dfd0e8;
+  --color-accent: #ff6b52;
+  --color-soft: #e7f27a;
+  --color-accent-deep: #5b2e96;
+  --color-panel-coral: #ff6b52;
+  --color-panel-yellow: #e7f27a;
+  --color-panel-blue: #35c8bd;
   --font-display: arial, helvetica, sans-serif;
 }
 
 .version-b .starter-notice {
-  background: #ecece8;
-  border-bottom: 1px solid #d2d2cc;
+  background: #e8f6f1;
+  border-bottom: 1px solid #b6e2d8;
 }
 
 .version-b .product-section {
@@ -26,11 +26,15 @@
 }
 
 .version-b .visual-panels {
-  display: none;
+  display: block;
 }
 
 .version-b .product-visual {
-  background: #111;
+  background: linear-gradient(145deg, #29203e 0%, #5b2e96 100%);
+}
+
+.version-b .shirt-image {
+  background: transparent;
 }
 
 .version-b .visual-label,
@@ -66,7 +70,26 @@
 .version-b .button-primary,
 .version-b .add-button {
   border-radius: 0;
-  background: #171717;
+  background: var(--color-accent-deep);
+}
+
+.version-b .button-primary:hover,
+.version-b .add-button:hover {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.version-b .bag-link {
+  border-color: var(--color-accent-deep);
+}
+
+.version-b .nav-link:hover,
+.version-b .nav-link[aria-current="page"] {
+  color: var(--color-accent-deep);
+}
+
+.version-b :focus-visible {
+  outline-color: #167d76;
 }
 
 .version-b .product-facts {
