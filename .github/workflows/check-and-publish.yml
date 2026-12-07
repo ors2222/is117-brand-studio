@@ -20,6 +20,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Diagnose formatter output for changed files
+        run: |
+          npx prettier public/index.html > /tmp/index.html
+          diff -u public/index.html /tmp/index.html || true
+          npx prettier tests/browser/studio.spec.js > /tmp/studio.spec.js
+          diff -u tests/browser/studio.spec.js /tmp/studio.spec.js || true
       - run: npm run check
 
   pages-status:
