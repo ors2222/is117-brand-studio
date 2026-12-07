@@ -212,6 +212,10 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   await page.getByRole("button", { name: "Place demo order" }).click();
 
   await expect(page.locator("#checkout-receipt")).toBeVisible();
+  await expect(page.locator(".receipt-success-mark")).toBeVisible();
+  await expect(page.locator("#receipt-items")).toContainText(
+    "White T-shirt · Size M · Quantity 2 · $56.00",
+  );
   await expect(page.locator("#receipt-message")).toContainText(
     "Thank you for placing your demo order",
   );
@@ -242,6 +246,9 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   await page.reload();
   await expect(page.locator("#receipt-reference")).toHaveText(reference);
   await expect(page.locator("#receipt-total")).toHaveText(total);
+  await expect(page.locator("#receipt-items")).toContainText(
+    "White T-shirt · Size M · Quantity 2 · $56.00",
+  );
   await expect(page.locator("#receipt-message")).toContainText(
     "Thank you for placing a demo order",
   );
