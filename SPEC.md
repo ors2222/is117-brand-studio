@@ -11,6 +11,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 - Status: live Version A is at [ors2222.github.io/is117-brand-studio](https://ors2222.github.io/is117-brand-studio/). Main-branch Pages and the Review 2 automated checks passed. Review 3 Version B is in the current pull request. The selected wordmark is learner-approved; the palette and broader visual direction remain under review. Real classmate feedback and learner keyboard/phone observations are still pending.
 - Next step: check the same demo purchase in both live versions, then have a classmate try them without coaching. Use actual feedback to choose a version and make/retest one meaningful improvement before closing issue #4.
 - Detailed checkpoint record: [docs/reviews.md](docs/reviews.md).
+
 ## Product boundary
 
 The product is the same white T-shirt throughout the comparison. The current storefront offers a size selector, learner-supplied measurement chart, persistent browser-local demo cart, and fictional checkout. No real orders, payment, accounts, or server-side persistence. The checkout stores only demo sizes and receipt details in `localStorage`; personal form fields are temporary and not transmitted. Keep product facts stable between directions; do not add unsupported claims about materials, manufacturing, sustainability, fit, delivery, scarcity, reviews, or sales.
