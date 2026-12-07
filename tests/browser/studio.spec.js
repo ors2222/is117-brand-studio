@@ -397,7 +397,7 @@ test("keyboard: size controls and the demo cart work without a mouse", async ({
 }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
-  const skip = page.getByRole("link", { name: /skip/i });
+  const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await page.locator('input[name="size"][value="S"]').focus();
