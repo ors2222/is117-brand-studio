@@ -6,11 +6,11 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Current stage
 
-- Stage: BRAND-001 first draft merged; implementing the requested Review 2 storefront and planning work.
-- Current feature: Review 2 user stories, accessible navigation/product details, and a two-step demo checkout with browser-local order history.
-- Status: PR #3 was merged to `main` on 2026-12-04 and its GitHub Actions check passed. The learner confirmed Blank Theory as the brand name and approved the current wordmark; the palette and broader layout remain under review. The local `feature/review-2-storefront` branch contains the requested menu, size chart, persistent demo cart, checkout, Mission and FAQ pages, and related tests; this work remains uncommitted and unpublished. The learner prefers visitor interaction as the motion trigger; the specific interaction is not chosen. The learner observed that the black gallery background blends with the shirt edges as intended. The live Pages URL has not yet been verified.
-- Next small step: obtain real classmate feedback and use it to revise the Plan. Do not treat the AI-drafted persuasion ideas as learner-approved choices.
-
+- Stage: Review 2 storefront merged; Review 3 is adding a second functional design version for a comparable purchase.
+- Current feature: two visual storefront treatments using the same product, cart, checkout, and browser-local order history.
+- Status: live Version A is at [ors2222.github.io/is117-brand-studio](https://ors2222.github.io/is117-brand-studio/). Main-branch Pages and the Review 2 automated checks passed. Review 3 Version B is in the current pull request. The selected wordmark is learner-approved; the palette and broader visual direction remain under review. Real classmate feedback and learner keyboard/phone observations are still pending.
+- Next step: check the same demo purchase in both live versions, then have a classmate try them without coaching. Use actual feedback to choose a version and make/retest one meaningful improvement before closing issue #4.
+- Detailed checkpoint record: [docs/reviews.md](docs/reviews.md).
 ## Product boundary
 
 The product is the same white T-shirt throughout the comparison. The current storefront offers a size selector, learner-supplied measurement chart, persistent browser-local demo cart, and fictional checkout. No real orders, payment, accounts, or server-side persistence. The checkout stores only demo sizes and receipt details in `localStorage`; personal form fields are temporary and not transmitted. Keep product facts stable between directions; do not add unsupported claims about materials, manufacturing, sustainability, fit, delivery, scarcity, reviews, or sales.
