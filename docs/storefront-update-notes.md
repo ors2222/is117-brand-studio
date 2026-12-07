@@ -34,6 +34,6 @@ The brand promise is a plain white T-shirt as a platform for personal ideas: “
 
 ### Palette choice
 
-Version B keeps a clean modernist layout and gives it a more expressive stage: warm ivory for an inviting canvas, deep plum for readable text and the stage backdrop, coral for bold action, teal for openness, and acid lime for energetic visual accents. These meanings are this project’s design interpretation, not universal color meanings. The white shirt remains the focal point. Contrast stays in dark plum text and buttons; coral and lime are accents rather than small body text.
+Version B keeps a clean modernist layout and gives it a more expressive stage: warm ivory for an inviting canvas, deep plum for readable text and the stage backdrop, coral for bold action, teal for openness, and acid lime for energetic visual accents. These meanings are this project’s design interpretation, not universal color meanings. The white shirt remains the focal point. Its supplied black-background concept image uses a screen blend on the plum stage so the shirt stays visible and the colorful stage shows around it. Contrast stays in dark plum text and buttons; coral and lime are accents rather than small body text.
 
 The first version of B used near-black, gray, and off-white, which did not communicate the creative “put your thoughts and motion on stage” promise strongly enough. The new palette is the design revision. A phone check and uncoached classmate comparison remain to be completed.
