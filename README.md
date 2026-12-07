@@ -64,7 +64,7 @@ You work at your own pace. There is no required class demonstration, quiz, separ
 | [LEARNING.md](LEARNING.md)                                                             | Brief AI-drafted conversation evidence for you to review; no full transcript or automatic grade            |
 | [docs/reference.md](docs/reference.md)                                                 | Short explanations and source links to use when needed                                                     |
 | [docs/research/competitive-landscape-us.md](docs/research/competitive-landscape-us.md) | U.S. competitor and observed buying-path comparison with captured screenshots                              |     |
-| [docs/reviews.md](docs/reviews.md)                                                     | Review 2–4 plan, build, peer-improvement, and final-demo evidence                                             |
+| [docs/reviews.md](docs/reviews.md)                                                     | Review 2–4 plan, build, peer-improvement, and final-demo evidence                                          |
 
 The README is the authoritative startup path. The online overview introduces the exercise; it does not replace your local project or chat.
 
