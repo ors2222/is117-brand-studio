@@ -1,0 +1,96 @@
+.final-hybrid .hybrid-intro {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin-block: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  color: #fff8ed;
+  background:
+    radial-gradient(circle at 82% 18%, rgb(255 107 82 / 75%) 0 7%, transparent 7.5%),
+    linear-gradient(125deg, #29203e, #5b2e96 72%);
+  overflow: hidden;
+}
+
+.final-hybrid .hybrid-intro-mark {
+  color: #e7f27a;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.1em;
+  animation: hybrid-mark-drift 1.2s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.final-hybrid .hybrid-intro-mark em {
+  display: inline-block;
+  margin-left: 0.3em;
+  color: #ff6b52;
+  font-family: var(--font-accent);
+  font-weight: 400;
+}
+
+.final-hybrid .hybrid-intro-copy h1 {
+  max-width: 12ch;
+  margin-block: 0.25em;
+  color: inherit;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.final-hybrid .hybrid-intro-copy > p:not(.eyebrow) {
+  max-width: 42rem;
+  color: #fbe2d9;
+}
+
+.final-hybrid .hybrid-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.final-hybrid .hybrid-intro-actions .button-primary {
+  border-radius: 0;
+  background: #e7f27a;
+  color: #29203e;
+}
+
+.final-hybrid .hybrid-skip {
+  color: #fff8ed;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.final-hybrid .hybrid-intro :focus-visible {
+  outline-color: #e7f27a;
+}
+
+@keyframes hybrid-mark-drift {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-hybrid .hybrid-intro-mark {
+    animation: none;
+  }
+}
+
+@media (width <= 700px) {
+  .final-hybrid .hybrid-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .final-hybrid .hybrid-intro-mark {
+    font-size: clamp(3rem, 18vw, 5rem);
+  }
+}
