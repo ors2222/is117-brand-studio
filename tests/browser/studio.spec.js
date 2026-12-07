@@ -512,4 +512,3 @@ for (const route of [
     await expect(page.getByRole("main")).toBeVisible();
   });
 }
-
