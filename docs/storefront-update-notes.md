@@ -22,7 +22,6 @@ The existing A/B checks cover selecting two size M shirts, the $56.00 total, inv
 
 GitHub issue [#4](https://github.com/ors2222/is117-brand-studio/issues/4) remains open for peer review and retry.
 
-
 ## Version B color research and direction
 
 The brand promise is a plain white T-shirt as a platform for personal ideas: “wear your point of view.” The Creator archetype is about making and sharing, so Version B now uses a vivid stage around the product while keeping the shirt itself white and the shopping controls easy to scan.
