@@ -2,7 +2,7 @@
 
 **The same white T-shirt can carry very different meanings.** Develop a brand for it with an AI collaborator, then make those decisions visible in a professional website and a live style guide.
 
-**Current project status:** The first `BRAND-001` draft was merged in [PR #3](https://github.com/ors2222/is117-brand-studio/pull/3). The learner confirmed **Blank Theory** as the brand name and approved the current wordmark; the Creator archetype is expressed through the learner-selected postmodernist-leaning direction. The palette and broader layout remain under review. The local `feature/review-2-storefront` branch adds the requested Home/Mission/FAQ menu, learner-supplied size chart, right-side demo-cart drawer, two-step fictional checkout, and browser-local demo order history; these changes are not yet committed or published. The exact product, fit, measurements, and shipping are not verified. Checkout takes no real orders or payments.
+**Current project status:** The Blank Theory store is live at [Version A](https://ors2222.github.io/is117-brand-studio/); the Review 2 storefront work was merged in [PR #5](https://github.com/ors2222/is117-brand-studio/pull/5), and the main-branch Pages workflow succeeded. Version A uses the postmodernist-leaning direction. Version B and the same-purchase comparison are being added. The fictional checkout stores demo cart/receipt data only in this browser profile; no real order or payment exists. See [Reviews 2–4 and the final demo record](docs/reviews.md).
 
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
 
@@ -64,6 +64,7 @@ You work at your own pace. There is no required class demonstration, quiz, separ
 | [LEARNING.md](LEARNING.md)                                                             | Brief AI-drafted conversation evidence for you to review; no full transcript or automatic grade            |
 | [docs/reference.md](docs/reference.md)                                                 | Short explanations and source links to use when needed                                                     |
 | [docs/research/competitive-landscape-us.md](docs/research/competitive-landscape-us.md) | U.S. competitor and observed buying-path comparison with captured screenshots                              |     |
+| [docs/reviews.md](docs/reviews.md)                                                     | Review 2–4 plan, build, peer-improvement, and final-demo evidence                                             |
 
 The README is the authoritative startup path. The online overview introduces the exercise; it does not replace your local project or chat.
 
