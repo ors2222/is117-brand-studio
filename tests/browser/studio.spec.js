@@ -145,6 +145,9 @@ test("the cart survives reload and a new browser context until emptied", async (
   const reopenedContext = await browser.newContext({
     storageState: savedState,
   });
+  await reopenedContext.addInitScript(() => {
+    sessionStorage.setItem("blank-theory-intro-seen", "yes");
+  });
   try {
     const reopenedPage = await reopenedContext.newPage();
     await reopenedPage.goto("/");
