@@ -1916,7 +1916,6 @@ dialog.bag-drawer::backdrop {
   }
 }
 
-
 /* Version A welcome intro and persistent demo receipt */
 .welcome-intro {
   width: min(34rem, calc(100% - 2rem));
