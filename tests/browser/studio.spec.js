@@ -19,8 +19,12 @@ test("welcome intro opens, enters and skips with the keyboard", async ({
   await expect(intro).toBeHidden();
 
   await page.evaluate(() => sessionStorage.clear());
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   await expect(intro).toBeVisible();
+  await expect(
+    intro.locator(".welcome-intro-mark img"),
+  ).toHaveCSS("animation-name", "none");
   await page.locator("#skip-intro").focus();
   await page.keyboard.press("Enter");
   await expect(intro).toBeHidden();
