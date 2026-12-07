@@ -166,7 +166,9 @@
       renderHeaderCount();
       clearBag.disabled = state === null || state.bag.length === 0;
       checkoutButton.disabled = state === null || state.bag.length === 0;
-      bagTotal.textContent = `Fictional demo total: ${formatPrice.format(((state?.bag.length ?? 0) * priceCents) / 100)} USD`;
+      bagTotal.textContent = `Fictional demo total: ${formatPrice.format(
+        ((state?.bag.length ?? 0) * priceCents) / 100,
+      )} USD`;
       bagItems.replaceChildren();
 
       sizes.forEach((size) => {
@@ -188,11 +190,18 @@
         selection.textContent = `Size ${size} · Quantity ${quantity}`;
         const price = document.createElement("p");
         price.className = "bag-item-price";
-        price.textContent = `${formatPrice.format(priceCents / 100)} each · ${formatPrice.format((priceCents * quantity) / 100)} subtotal`;
+        price.textContent = `${formatPrice.format(
+          priceCents / 100,
+        )} each · ${formatPrice.format(
+          (priceCents * quantity) / 100,
+        )} subtotal`;
         const quantityControls = document.createElement("div");
         quantityControls.className = "bag-quantity-controls";
         quantityControls.setAttribute("role", "group");
-        quantityControls.setAttribute("aria-label", `Quantity for size ${size}`);
+        quantityControls.setAttribute(
+          "aria-label",
+          `Quantity for size ${size}`,
+        );
 
         const decrease = document.createElement("button");
         decrease.type = "button";
@@ -233,7 +242,9 @@
         bagStatus.textContent =
           "Your demo cart is empty. Choose a size to try it.";
       } else {
-        bagStatus.textContent = `Your demo cart has ${state.bag.length} ${state.bag.length === 1 ? "item" : "items"}.`;
+        bagStatus.textContent = `Your demo cart has ${state.bag.length} ${
+          state.bag.length === 1 ? "item" : "items"
+        }.`;
       }
     };
 
