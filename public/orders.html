@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review fictional demo order references saved only in this browser."
+    />
+    <title>Demo order history — Blank Theory</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="shop.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="store-menu"
+        aria-expanded="false"
+      >
+        <span class="menu-lines" aria-hidden="true"
+          ><span></span><span></span><span></span
+        ></span>
+      </button>
+      <dialog class="store-menu" id="store-menu" aria-labelledby="menu-title">
+        <div class="store-menu-heading">
+          <h2 id="menu-title">Explore Blank Theory</h2>
+          <button
+            class="menu-close"
+            id="menu-close"
+            type="button"
+            aria-label="Close menu"
+          >
+            ×
+          </button>
+        </div>
+        <nav class="store-menu-links" aria-label="Store menu">
+          <a href="index.html">Home</a>
+          <a href="mission.html">Mission statement</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </dialog>
+      <a class="brand-link" href="index.html" aria-label="Blank Theory home">
+        <img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Blank Theory wordmark"
+          width="175"
+          height="36"
+        />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="checkout.html">Checkout</a>
+      </nav>
+      <a
+        class="bag-link"
+        href="index.html#demo-bag"
+        aria-label="View demo cart"
+      >
+        <svg
+          class="bag-icon"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M5 8h14l1 13H4L5 8Z M9 9V6a3 3 0 0 1 6 0v3"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Cart</span> <span class="bag-count">0</span>
+      </a>
+    </header>
+    <main id="main">
+      <p id="storage-error" class="storage-error wrap" role="alert" hidden></p>
+      <section class="simple-page wrap" aria-labelledby="orders-title">
+        <p class="eyebrow">Blank Theory / Browser-local demo</p>
+        <h1 id="orders-title">Demo order history.</h1>
+        <p class="checkout-disclaimer">
+          These fictional references and totals are saved only in this browser.
+          No payment, real order, or shipment exists. Clearing browser data
+          removes this history.
+        </p>
+        <section
+          class="checkout-card order-history"
+          aria-labelledby="history-title"
+        >
+          <h2 id="history-title">Saved demo orders</h2>
+          <p id="order-history-empty">
+            No demo orders yet. Add a shirt to your demo cart to try checkout.
+          </p>
+          <ol id="order-history-list" class="order-history-list"></ol>
+          <button
+            id="clear-order-history"
+            class="text-button"
+            type="button"
+            disabled
+          >
+            Clear demo order history
+          </button>
+        </section>
+        <a class="button button-primary" href="index.html">
+          Return to the shirt
+        </a>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>
+        Blank Theory <span class="footer-separator"> / </span> Fictional
+        checkout only
+      </p>
+      <a href="faq.html">Privacy and checkout FAQ</a>
+    </footer>
+  </body>
+</html>

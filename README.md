@@ -2,7 +2,7 @@
 
 **The same white T-shirt can carry very different meanings.** Develop a brand for it with an AI collaborator, then make those decisions visible in a professional website and a live style guide.
 
-**Current project status:** The first `BRAND-001` version is in progress in [PR #3](https://github.com/ors2222/is117-brand-studio/pull/3). The learner selected the Creator archetype and a postmodernist-leaning direction for the working name Blank Theory. The storefront, live style guide, paired hero previews, and a U.S. competitor/buying-path report are drafted. The proposed wordmark and palette still need learner review; the product gallery uses sample-art concept mockups, not verified product photography. No checkout or real purchase flow is included.
+**Current project status:** The first `BRAND-001` draft was merged in [PR #3](https://github.com/ors2222/is117-brand-studio/pull/3). The learner confirmed **Blank Theory** as the brand name and approved the current wordmark; the Creator archetype is expressed through the learner-selected postmodernist-leaning direction. The palette and broader layout remain under review. The local `feature/review-2-storefront` branch adds the requested Home/Mission/FAQ menu, learner-supplied size chart, right-side demo-cart drawer, two-step fictional checkout, and browser-local demo order history; these changes are not yet committed or published. The exact product, fit, measurements, and shipping are not verified. Checkout takes no real orders or payments.
 
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
 
@@ -29,9 +29,9 @@
 
    Open the address printed by the server in your browser (normally `http://127.0.0.1:5173`). Leave this terminal running while you work. The agent can edit files and run checks in its separate project terminal.
 
-Save an HTML, CSS, JavaScript, or asset file under `public/` to refresh the local browser automatically; unsaved edits do not appear. A refresh resets the temporary demo bag. `npm start` is an alias for this same development mode. Press **Ctrl+C** in the terminal running the server to stop it. To switch to a plain preview, stop the server first, then use `npm run preview` and reopen its printed address. Refresh the browser yourself after saving. These commands serve your local files; publishing to GitHub Pages is a later step.
+Save an HTML, CSS, JavaScript, or asset file under `public/` to refresh the local browser automatically; unsaved edits do not appear. The demo cart and receipt use this browser's local storage, so they persist across reloads and reopening the same browser profile until cleared; clearing browser data removes them. `npm start` is an alias for this same development mode. Press **Ctrl+C** in the terminal running the server to stop it. To switch to a plain preview, stop the server first, then use `npm run preview` and reopen its printed address. Refresh the browser yourself after saving. These commands serve your local files; publishing to GitHub Pages is a later step.
 
-**First success checkpoint:** you can see the neutral white T-shirt page, choose a size, and add it to the demo bag. Tell the agent what you actually see. The bag is a demonstration; it does not take payments, persist between visits, or place orders.
+**First success checkpoint:** you can see the white T-shirt page, choose a size, and add it to the demo bag. Tell the agent what you actually see. The bag and fictional receipt are browser-local demonstrations; they do not take payments, create real orders, or sync to an account.
 
 If a command fails, paste the real error into the same chat. If the port is in use, let the agent help you stop your earlier preview or use `PORT=5175 npm run dev`, then open its printed address. You can ask for a hint, an example, or a small recommendation at any time. You do not need to know the branding vocabulary first.
 
@@ -56,8 +56,8 @@ You work at your own pace. There is no required class demonstration, quiz, separ
 
 | File                                                                                   | Purpose                                                                                                    |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `public/index.html`                                                                    | Working-name Blank Theory storefront draft; the selected visual direction is in progress                   |
-| `public/styleguide.html`                                                               | Live style-guide draft sharing the storefront's CSS tokens and logo proposal                               |
+| `public/index.html`                                                                    | Blank Theory storefront draft; the selected visual direction is in progress                                |
+| `public/styleguide.html`                                                               | Live style guide sharing the storefront's CSS tokens and learner-approved wordmark                         |
 | `public/studio.html`                                                                   | Short studio overview, also [available online](https://kaw393939.github.io/is117-brand-studio/studio.html) |
 | [SPEC.md](SPEC.md)                                                                     | The concise record of your chosen decisions and evidence                                                   |
 | [AGENTS.md](AGENTS.md)                                                                 | Instructions for your AI coach                                                                             |
@@ -75,7 +75,7 @@ Positive cases check intended behavior, such as adding a selected size. Negative
 
 Checks can find defects and some accessibility barriers. They do not verify that the page and guide express the same identity; compare their logo, typography, components, and voice in the browser. They cannot prove that your audience will value the brand, that a claim is true, or that every person can use the site. Your own browser observation adds evidence; it does not stand in for customer research.
 
-After `BRAND-001`, choose **one** next cycle with less guidance: perhaps a useful brand story, a fit guide with supported information, or a richer demo bag. A real checkout would be a separate project decision.
+The Review 2/3 checkout is a fictional browser-local demonstration with no payment. Connecting real checkout or a payment provider is a separate project decision that needs secure server infrastructure and a privacy review.
 
 ## Publish when you keep the site
 
