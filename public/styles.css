@@ -1971,6 +1971,8 @@ dialog.bag-drawer::backdrop {
 
 .welcome-intro-mark img {
   max-width: min(100%, 220px);
+  clip-path: inset(0 100% 0 0);
+  animation: wordmark-draw 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
 .welcome-intro-mark {
@@ -2045,7 +2047,7 @@ dialog.bag-drawer::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .welcome-intro[open] .welcome-intro-mark img {
+  .welcome-intro-mark img {
     clip-path: none;
     animation: none;
   }
