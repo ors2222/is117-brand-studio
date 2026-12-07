@@ -26,12 +26,12 @@ A fake order check was completed in each version before the current receipt and 
 
 Issue [#4](https://github.com/ors2222/is117-brand-studio/issues/4) is open. There is no real classmate feedback or retry recorded yet. The required next check is to ask a classmate to shop without coaching in both versions, note any hesitation, choose a launch version, make one meaningful fix, and have the same classmate repeat the task.
 
-Planned self-checks for the published Version B:
+Planned follow-up self-checks:
 
 - Use Tab, Shift+Tab, Enter, and Space to use the Version A welcome and store, and confirm the skip link and focus are visible.
 - Check the welcome, shop, cart, checkout, receipt, and order history at a phone-sized viewport.
 - Place a fake size M × 2 order, confirm the itemized receipt shows quantity 2 and $56.00, reload in the same browser, and confirm the reference and total match order history.
-- Repeat the shared purchase and invalid ZIP check on Version B after its color update publishes.
+- Repeat the shared purchase and invalid ZIP check on Version B with its published palette.
 
 Do not claim the peer activity is complete until a real classmate has tried the flow. If waiting for a reviewer, record the request in issue #4 and contact Professor Williams through Canvas Inbox.
 
