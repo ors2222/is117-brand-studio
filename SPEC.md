@@ -6,10 +6,10 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Current stage
 
-- Stage: Review 2 storefront merged; Review 3 is adding a second functional design version for a comparable purchase.
-- Current feature: two visual storefront treatments using the same product, cart, checkout, and browser-local order history.
-- Status: live Version A is at [ors2222.github.io/is117-brand-studio](https://ors2222.github.io/is117-brand-studio/). Main-branch Pages and the Review 2 automated checks passed. Review 3 Version B is in the current pull request. The selected wordmark is learner-approved; the palette and broader visual direction remain under review. Real classmate feedback and learner keyboard/phone observations are still pending.
-- Next step: check the same demo purchase in both live versions, then have a classmate try them without coaching. Use actual feedback to choose a version and make/retest one meaningful improvement before closing issue #4.
+- Stage: both storefront versions are live; Review 4 improvements are being prepared from a real classmate's repository review.
+- Current feature: the same shirt, size selector, cart, checkout, and browser-local order history are available in both visual directions.
+- Status: Version A's welcome is changing from a modal to an optional page section, and the shared cart now has direct quantity controls. The peer prefers Version B for the direct shopping flow; the learner's final version choice remains open pending live comparison. The creative-shopper audience, exact garment, and product-fit assumptions remain unvalidated.
+- Next step: check the same size-M × 2 fictional order in both live versions, then ask the same classmate to complete and retry the live workflow without coaching. Keep issue #4 open until actual browser observations and the retry are recorded.
 - Detailed checkpoint record: [docs/reviews.md](docs/reviews.md).
 
 ## Product boundary
