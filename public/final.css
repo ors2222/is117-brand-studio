@@ -7,7 +7,11 @@
   padding: clamp(1.5rem, 5vw, 4.5rem);
   color: #fff8ed;
   background:
-    radial-gradient(\n      circle at 82% 18%,\n      rgb(255 107 82 / 75%) 0 7%,\n      transparent 7.5%\n    ),
+    radial-gradient(
+      circle at 82% 18%,
+      rgb(255 107 82 / 75%) 0 7%,
+      transparent 7.5%
+    ),
     linear-gradient(125deg, #29203e, #5b2e96 72%);
   overflow: hidden;
 }
