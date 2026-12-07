@@ -36,6 +36,12 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
   ]);
   const page = await browser.newPage();
   const plain = await browser.newPage();
+  await page.addInitScript(() => {
+    sessionStorage.setItem("blank-theory-intro-seen", "yes");
+  });
+  await plain.addInitScript(() => {
+    sessionStorage.setItem("blank-theory-intro-seen", "yes");
+  });
   const connected = (target) =>
     target.waitForResponse(
       (response) => new URL(response.url()).pathname === "/__dev/events",
