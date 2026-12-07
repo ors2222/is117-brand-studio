@@ -1,6 +1,32 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test.beforeEach(async ({ page }, testInfo) => {
+  if (testInfo.title.startsWith("welcome intro")) return;
+  await page.addInitScript(() => {
+    sessionStorage.setItem("blank-theory-intro-seen", "yes");
+  });
+});
+
+test("welcome intro opens, enters and skips with the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const intro = page.locator("#welcome-intro");
+  await expect(intro).toBeVisible();
+  await expect(page.locator("#enter-store")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(intro).toBeHidden();
+
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  await expect(intro).toBeVisible();
+  await page.locator("#skip-intro").focus();
+  await page.keyboard.press("Enter");
+  await expect(intro).toBeHidden();
+});
+
+
 test("negative: adding without a size explains the problem and keeps the cart empty", async ({
   page,
 }) => {
