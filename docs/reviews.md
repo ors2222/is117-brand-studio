@@ -5,7 +5,7 @@ This record keeps the checkpoint work with the storefront source. The detailed *
 ## Project links
 
 - [Version A — postmodernist-leaning storefront](https://ors2222.github.io/is117-brand-studio/)
-- [Version B — modernist-leaning storefront](https://ors2222.github.io/is117-brand-studio/version-b.html) (available after the Version B change deploys)
+- [Version B — modernist-leaning storefront](https://ors2222.github.io/is117-brand-studio/version-b.html)
 - [Repository](https://github.com/ors2222/is117-brand-studio)
 - [Review 2 issue #4](https://github.com/ors2222/is117-brand-studio/issues/4)
 - [Review 2 Plan](https://ors2222.github.io/tshirt-competitive-landscape/project-plan/#review-2--storefront-and-demo-checkout-plan)
