@@ -12,7 +12,7 @@
   --color-panel-coral: #ff6b52;
   --color-panel-yellow: #e7f27a;
   --color-panel-blue: #35c8bd;
-  --font-display: arial, helvetica, sans-serif;
+  --font-display: var(--font-body);
 }
 
 .version-b .starter-notice {

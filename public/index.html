@@ -46,9 +46,13 @@
           </button>
         </div>
         <nav class="store-menu-links" aria-label="Store menu">
-          <a href="index.html" aria-current="page">Home</a>
+          <a href="final.html">Shop · Final hybrid</a>
+          <a href="styleguide.html">Style guide</a>
+          <a href="studio.html">Studio</a>
           <a href="mission.html">Mission statement</a>
           <a href="faq.html">FAQ</a>
+          <a href="index.html">Version A</a>
+          <a href="version-b.html">Version B</a>
         </nav>
       </dialog>
       <a
@@ -63,11 +67,7 @@
           height="36"
       /></a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html" aria-current="page">Shop</a>
-        <a class="nav-link" href="styleguide.html">Style guide</a>
-        <a class="nav-link" href="studio.html"
-          >Studio <span aria-hidden="true">↗</span></a
-        >
+        <a class="nav-link" href="final.html">Shop</a>
       </nav>
       <a
         class="bag-link"
@@ -162,8 +162,7 @@
         </div>
         <div class="product-information">
           <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Blank Theory /
-            Creator direction
+            <span class="status-dot" aria-hidden="true"></span> Blank Theory
           </p>
           <h1 id="product-title">
             Turn your creativity into art and wear it as your
@@ -182,15 +181,19 @@
             Compare measurements before choosing
           </a>
           <div class="price-row">
-            <p class="price" data-price-cents="2800">$28 <span>USD</span></p>
-            <span class="micro-label"></span>
+            <div class="price-stack">
+              <p class="price" data-price-cents="3500">$35 <span>USD</span></p>
+              <span
+                class="product-color-dot"
+                role="img"
+                aria-label="Color: white"
+              ></span>
+            </div>
           </div>
           <form id="product-form" class="product-form" novalidate>
             <fieldset aria-describedby="size-help size-error">
               <legend>Choose a size</legend>
-              <p id="size-help" class="field-help">
-                Demo sizes: S, M, L, XL, and XXL.
-              </p>
+              <p id="size-help" class="field-help"></p>
               <div class="size-options">
                 <label class="size-option"
                   ><input type="radio" name="size" value="S" /><span
@@ -285,19 +288,48 @@
                 </table>
               </section>
             </details>
+            <div class="product-quantity">
+              <label for="product-quantity">Quantity</label>
+              <div class="quantity-input-wrap">
+                <button
+                  type="button"
+                  data-product-quantity="-1"
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+                <input
+                  id="product-quantity"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  max="20"
+                  value="1"
+                  inputmode="numeric"
+                />
+                <button
+                  type="button"
+                  data-product-quantity="1"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
+            </div>
             <button class="button button-primary add-button" type="submit">
-              Add to demo cart <span aria-hidden="true">↗</span>
+              Add to demo cart
+              <span class="button-arrow" aria-hidden="true">↗</span>
             </button>
           </form>
           <div
             id="bag-toast"
             class="bag-toast"
             role="group"
-            aria-label="Item added to demo bag"
+            aria-label="Item added to demo cart"
             hidden
           >
             <span id="bag-toast-message"></span>
-            <a class="bag-toast-link" href="#demo-bag">View demo bag</a>
+            <a class="bag-toast-link" href="#demo-bag">View demo cart</a>
             <button
               id="bag-toast-dismiss"
               class="bag-toast-dismiss"
@@ -326,6 +358,22 @@
               <dd>Heavyweight cotton jersey · around 190–240 GSM</dd>
             </div>
           </dl>
+          <section class="fit-card" aria-labelledby="fit-card-title">
+            <p class="eyebrow">Fabric &amp; fit</p>
+            <h2 id="fit-card-title">Weight with room to move.</h2>
+            <p>
+              <strong>Heavyweight cotton jersey · around 190–240 GSM</strong>
+            </p>
+            <p>
+              The substantial jersey gives this white tee a more structured,
+              boxy drape. For a closer, true-to-size fit, size down. Choose your
+              usual size for a relaxed, baggy oversized look.
+            </p>
+            <p class="field-help">
+              Fit guidance is part of this brand concept; check the sample
+              measurements below before choosing. The sizing chart is unchanged.
+            </p>
+          </section>
         </div>
       </section>
 
@@ -338,13 +386,13 @@
         <div class="bag-drawer-heading">
           <div>
             <p class="eyebrow">A small working interaction</p>
-            <h2 id="bag-title">Your demo bag.</h2>
+            <h2 id="bag-title">Your demo cart.</h2>
           </div>
           <button
             id="bag-close"
             class="bag-drawer-close"
             type="button"
-            aria-label="Close demo bag"
+            aria-label="Close demo cart"
           >
             ×
           </button>
@@ -356,7 +404,7 @@
           aria-live="polite"
           aria-atomic="true"
         >
-          Your demo bag is empty. Choose a size to try it.
+          Your demo cart is empty. Choose a size to try it.
         </p>
         <ul id="bag-items" class="bag-items"></ul>
         <div class="bag-drawer-actions">
@@ -364,7 +412,7 @@
             Fictional demo total: $0.00 USD
           </p>
           <button id="clear-bag" class="text-button" type="button" disabled>
-            Empty demo bag
+            Empty demo cart
           </button>
           <button
             id="checkout-button"
@@ -372,7 +420,7 @@
             type="button"
             disabled
           >
-            Checkout demo bag
+            Checkout demo cart
           </button>
           <a href="orders.html">View demo order history</a>
           <p id="bag-disclaimer" class="field-help">
@@ -399,6 +447,56 @@
     </main>
 
     <footer class="site-footer wrap">
+      <section
+        class="payment-strip"
+        aria-label="Payment options shown in this storefront concept"
+      >
+        <button
+          class="currency-control"
+          type="button"
+          aria-label="Country or region: United States, US dollars"
+        >
+          <span>United States (USD $)</span
+          ><span class="currency-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <p class="payment-caption">
+          Payment options shown for the storefront concept
+        </p>
+        <p class="visually-hidden">Illustrated payment methods:</p>
+        <ul class="payment-badges">
+          <li class="payment-brand-visa">
+            <span class="visually-hidden">Visa</span>VISA
+          </li>
+          <li class="payment-brand-mastercard">
+            <span class="visually-hidden">Mastercard</span>
+            <span class="payment-circles" aria-hidden="true"
+              ><i></i><i></i
+            ></span>
+          </li>
+          <li class="payment-brand-amex">
+            <span class="visually-hidden">American Express</span>AMEX
+          </li>
+          <li class="payment-brand-apple">
+            <span class="visually-hidden">Apple Pay</span>Apple Pay
+          </li>
+          <li class="payment-brand-discover">
+            <span class="visually-hidden">Discover</span>DISCOVER
+          </li>
+          <li class="payment-brand-google">
+            <span class="visually-hidden">Google Pay</span>G Pay
+          </li>
+          <li class="payment-brand-paypal">
+            <span class="visually-hidden">PayPal</span>PayPal
+          </li>
+          <li class="payment-brand-shop">
+            <span class="visually-hidden">Shop Pay</span>shop
+          </li>
+        </ul>
+        <p class="payment-note">
+          This demo checkout does not process payments.
+        </p>
+      </section>
+
       <p>
         Blank Theory <span class="footer-separator"> / </span> Working direction
       </p>

@@ -58,7 +58,7 @@ test("cart quantity controls update the total in all storefronts", async ({
       await page.getByRole("link", { name: "Enter the shop" }).click();
     }
     await page.locator("#bag-open").click();
-    const containerName = route === "/final.html" ? "cart" : "bag";
+    const containerName = "cart";
     const clearBag = page.getByRole("button", {
       name: `Empty demo ${containerName}`,
     });
@@ -80,7 +80,7 @@ test("cart quantity controls update the total in all storefronts", async ({
     );
     await expect(page.locator("#bag-count")).toHaveText("2");
     await expect(page.locator("#bag-total")).toHaveText(
-      "Fictional demo total: $56.00 USD",
+      "Fictional demo total: $70.00 USD",
     );
 
     await page
@@ -92,7 +92,7 @@ test("cart quantity controls update the total in all storefronts", async ({
       "Size M · Quantity 1",
     );
     await expect(page.locator("#bag-total")).toHaveText(
-      "Fictional demo total: $28.00 USD",
+      "Fictional demo total: $35.00 USD",
     );
     await page
       .getByRole("button", {
@@ -132,13 +132,13 @@ test("positive: shoppers can open the side bag, review items and prices, then em
   await expect(page.locator("#bag-count")).toHaveText("1");
   await expect(page.locator("#bag-status")).toContainText("size M");
   await expect(page.locator("#bag-total")).toHaveText(
-    "Fictional demo total: $28.00 USD",
+    "Fictional demo total: $35.00 USD",
   );
   await expect(page.locator("#bag-toast")).toBeVisible();
   await expect(page.locator("#bag-toast-message")).toHaveText(
-    "Added a white T-shirt in size M to your demo cart.",
+    "Added 1 white T-shirt in size M to your demo cart.",
   );
-  await page.getByRole("link", { name: "View demo bag" }).click();
+  await page.getByRole("link", { name: "View demo cart" }).click();
   await expect(page.locator("#demo-bag")).toBeVisible();
   await expect(page.locator("#demo-bag")).toHaveCSS(
     "background-color",
@@ -153,7 +153,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
   ).toBe("rgba(16, 15, 20, 0.55)");
   await expect(page.locator("#bag-items")).toContainText("Size M · Quantity 1");
   await expect(page.locator("#bag-items")).toContainText(
-    "$28.00 each · $28.00 subtotal",
+    "$35.00 each · $35.00 subtotal",
   );
   await expect(page.locator("#bag-items img")).toHaveAttribute(
     "alt",
@@ -169,7 +169,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
     .evaluate((dialog) => dialog.getBoundingClientRect().toJSON());
   expect(drawerBounds.x).toBeGreaterThanOrEqual(0);
   expect(drawerBounds.right).toBeLessThanOrEqual(375);
-  await page.getByRole("button", { name: "Close demo bag" }).click();
+  await page.getByRole("button", { name: "Close demo cart" }).click();
   await expect(page.locator("#demo-bag")).toBeHidden();
   await expect(page.locator("#bag-open")).toBeFocused();
   await page.locator("#bag-open").click();
@@ -189,10 +189,10 @@ test("positive: shoppers can open the side bag, review items and prices, then em
     "Size XXL · Quantity 1",
   );
   await expect(page.locator("#bag-total")).toHaveText(
-    "Fictional demo total: $56.00 USD",
+    "Fictional demo total: $70.00 USD",
   );
   await page
-    .getByRole("button", { name: "Empty demo bag", exact: true })
+    .getByRole("button", { name: "Empty demo cart", exact: true })
     .click();
   await expect(page.locator("#bag-count")).toHaveText("0");
   await expect(page.locator("#bag-total")).toHaveText(
@@ -215,7 +215,7 @@ test("the cart survives reload and a new browser context until emptied", async (
   await page.locator("#bag-open").click();
   await expect(page.locator("#bag-items")).toContainText("Size L");
   await expect(page.locator("#bag-total")).toHaveText(
-    "Fictional demo total: $28.00 USD",
+    "Fictional demo total: $35.00 USD",
   );
 
   const savedState = await page.context().storageState();
@@ -229,7 +229,7 @@ test("the cart survives reload and a new browser context until emptied", async (
     await reopenedPage.locator("#bag-open").click();
     await expect(reopenedPage.locator("#bag-items")).toContainText("Size L");
     await reopenedPage
-      .getByRole("button", { name: "Empty demo bag", exact: true })
+      .getByRole("button", { name: "Empty demo cart", exact: true })
       .click();
     await expect(reopenedPage.locator("#bag-count")).toHaveText("0");
   } finally {
@@ -277,21 +277,21 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   await expect(page.locator("#checkout-review-step")).toBeVisible();
   await expect(page.locator("#review-items")).toContainText("Quantity 2");
   await expect(page.locator("#review-total")).toHaveText(
-    "Fictional demo total: $56.00 USD",
+    "Fictional demo total: $70.00 USD",
   );
   await page.getByRole("button", { name: "Back to delivery details" }).click();
   await expect(page.locator("#checkout-shipping-step")).toBeVisible();
   await expect(page.locator("#demo-zip")).toHaveValue("07102");
   await page.getByRole("button", { name: "Continue to review" }).click();
   await expect(page.locator("#review-total")).toHaveText(
-    "Fictional demo total: $56.00 USD",
+    "Fictional demo total: $70.00 USD",
   );
   await page.getByRole("button", { name: "Place demo order" }).click();
 
   await expect(page.locator("#checkout-receipt")).toBeVisible();
   await expect(page.locator(".receipt-success-mark")).toBeVisible();
   await expect(page.locator("#receipt-items")).toContainText(
-    "White T-shirt · Size M · Quantity 2 · $56.00",
+    "White T-shirt · Size M · Quantity 2 · $70.00",
   );
   await expect(page.locator("#receipt-message")).toContainText(
     "Thank you for placing your demo order",
@@ -302,7 +302,7 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   const reference = await page.locator("#receipt-reference").textContent();
   const total = await page.locator("#receipt-total").textContent();
   expect(reference).toMatch(/^BT-DEMO-/);
-  expect(total).toBe("$56.00 USD");
+  expect(total).toBe("$70.00 USD");
   await expect(page.locator(".bag-count")).toHaveText("0");
   const savedState = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("blank-theory-demo-state")),
@@ -310,11 +310,11 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   expect(savedState.bag).toEqual([]);
   expect(savedState.receipt).toMatchObject({
     reference,
-    totalCents: 5600,
+    totalCents: 7000,
     items: ["M", "M"],
   });
   expect(savedState.orders).toHaveLength(1);
-  expect(savedState.orders[0]).toMatchObject({ reference, totalCents: 5600 });
+  expect(savedState.orders[0]).toMatchObject({ reference, totalCents: 7000 });
   expect(JSON.stringify(savedState)).not.toContain("Sample Shopper");
   expect(JSON.stringify(savedState)).not.toContain("123 Example Street");
   expect(JSON.stringify(savedState)).not.toContain("07102");
@@ -325,7 +325,7 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   await page.getByRole("link", { name: "View demo order history" }).click();
   await expect(page).toHaveURL(/orders\.html$/);
   await expect(page.locator("#order-history-list")).toContainText(reference);
-  await expect(page.locator("#order-history-list")).toContainText("$56.00 USD");
+  await expect(page.locator("#order-history-list")).toContainText("$70.00 USD");
   await page.getByRole("button", { name: "Clear demo order history" }).click();
   await page.reload();
   await expect(page.locator("#order-history-empty")).toBeVisible();
@@ -436,6 +436,16 @@ test("keyboard: size controls and the demo cart work without a mouse", async ({
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
   await page.keyboard.press("Tab");
   await expect(page.locator("#size-chart summary")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "Decrease quantity" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#product-quantity")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "Increase quantity" }),
+  ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Add to demo cart", exact: true }),
@@ -575,10 +585,10 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
     await expect(page).toHaveURL(/faq\.html$/);
     await assertNoHorizontalOverflow();
     await page.locator("#menu-toggle").click();
-    await page.getByRole("link", { name: "Home", exact: true }).click();
-    await expect(page).toHaveURL(/index\.html$/);
+    await page.getByRole("link", { name: "Shop · Final hybrid" }).click();
+    await expect(page).toHaveURL(/final\.html$/);
 
-    // The menu returns Home to Version A, so restore B before checking its flow.
+    // Return to the comparison route before checking its version-specific flow.
     await page.goto(route);
     await page.getByRole("button", { name: "Back view" }).click();
     await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
@@ -614,7 +624,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
       .getByRole("button", { name: "Add one more size M shirt to demo cart" })
       .click();
     await expect(page.locator("#bag-total")).toHaveText(
-      "Fictional demo total: $56.00 USD",
+      "Fictional demo total: $70.00 USD",
     );
     await page.locator("#checkout-button").click();
     await expect(page).toHaveURL(/checkout\.html$/);
@@ -631,13 +641,13 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
     await page.getByRole("button", { name: "Continue to review" }).click();
     await expect(page.locator("#checkout-review-step")).toBeVisible();
     await expect(page.locator("#review-total")).toHaveText(
-      "Fictional demo total: $56.00 USD",
+      "Fictional demo total: $70.00 USD",
     );
     await page.getByRole("button", { name: "Place demo order" }).click();
     const reference = await page.locator("#receipt-reference").textContent();
     const total = await page.locator("#receipt-total").textContent();
     expect(reference).toMatch(/^BT-DEMO-/);
-    expect(total).toBe("$56.00 USD");
+    expect(total).toBe("$70.00 USD");
 
     await page.reload();
     await expect(page.locator("#checkout-receipt")).toBeHidden();

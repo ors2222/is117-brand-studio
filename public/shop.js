@@ -3,7 +3,7 @@
 (() => {
   const stateKey = "blank-theory-demo-state";
   const sizes = ["S", "M", "L", "XL", "XXL"];
-  const priceCents = 2800;
+  const priceCents = 3500;
   const formatPrice = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
@@ -217,6 +217,7 @@
         name.className = "bag-item-name";
         name.textContent = "White T-shirt";
         const selection = document.createElement("p");
+        selection.className = "checkout-product-meta";
         selection.textContent = `Size ${size} · Quantity ${quantity}`;
         const price = document.createElement("p");
         price.className = "bag-item-price";
@@ -323,6 +324,24 @@
       }
     });
 
+    const productQuantity = form.querySelector("#product-quantity");
+    form.querySelectorAll("[data-product-quantity]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!productQuantity) return;
+        const current = Number(productQuantity.value) || 1;
+        productQuantity.value = String(
+          Math.max(
+            1,
+            Math.min(20, current + Number(button.dataset.productQuantity)),
+          ),
+        );
+        productQuantity.setCustomValidity("");
+      });
+    });
+    productQuantity?.addEventListener("input", () =>
+      productQuantity.setCustomValidity(""),
+    );
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const selected = form.querySelector('input[name="size"]:checked');
@@ -335,15 +354,26 @@
         return;
       }
 
+      const quantityInput = form.querySelector("#product-quantity");
+      const quantity = Number(quantityInput?.value ?? 1);
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+        if (quantityInput) {
+          quantityInput.setCustomValidity("Choose a quantity from 1 to 20.");
+          quantityInput.reportValidity();
+          quantityInput.focus();
+        }
+        return;
+      }
+      quantityInput?.setCustomValidity("");
       sizeError.hidden = true;
       const nextState = {
         ...state,
-        bag: [...state.bag, selected.value],
+        bag: [...state.bag, ...Array(quantity).fill(selected.value)],
       };
       if (!saveState(nextState)) return;
       state = nextState;
       renderBag();
-      const confirmation = `Added a white T-shirt in size ${selected.value} to your demo cart.`;
+      const confirmation = `Added ${quantity} white T-shirt${quantity === 1 ? "" : "s"} in size ${selected.value} to your demo cart.`;
       bagStatus.textContent = confirmation;
       showBagToast(confirmation);
     });
@@ -432,7 +462,10 @@
       }, {});
       Object.entries(itemCounts).forEach(([size, quantity]) => {
         const line = document.createElement("li");
-        line.textContent = `White T-shirt · Size ${size} · Quantity ${quantity} · ${formatPrice.format((quantity * priceCents) / 100)}`;
+        const unitPrice =
+          state.receipt.unitPriceCents ??
+          state.receipt.totalCents / state.receipt.items.length;
+        line.textContent = `White T-shirt · Size ${size} · Quantity ${quantity} · ${formatPrice.format((quantity * unitPrice) / 100)}`;
         receiptItems.append(line);
       });
       receiptTotal.textContent = `${formatPrice.format(state.receipt.totalCents / 100)} USD`;
@@ -463,15 +496,34 @@
       if (clearHistory) clearHistory.disabled = orders.length === 0;
     };
 
+    const createCheckoutItem = (size, quantity) => {
+      const item = document.createElement("li");
+      item.className = "checkout-product-line";
+      const image = document.createElement("img");
+      image.src = "assets/white-tee-front.png";
+      image.alt = "White Blank Theory T-shirt";
+      image.width = 96;
+      image.height = 112;
+      const details = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = "Blank Theory";
+      const selection = document.createElement("p");
+      selection.textContent = `Size ${size} · Quantity ${quantity}`;
+      const price = document.createElement("p");
+      price.className = "checkout-product-meta";
+      price.textContent = `${formatPrice.format(priceCents / 100)} each · ${formatPrice.format((quantity * priceCents) / 100)}`;
+      details.append(name, selection, price);
+      item.append(image, details);
+      return item;
+    };
+
     const renderReview = () => {
       if (!reviewItems || !reviewTotal || !state) return;
       reviewItems.replaceChildren();
       sizes.forEach((size) => {
         const quantity = state.bag.filter((item) => item === size).length;
         if (!quantity) return;
-        const item = document.createElement("li");
-        item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity} · ${formatPrice.format(priceCents / 100)} each`;
-        reviewItems.append(item);
+        reviewItems.append(createCheckoutItem(size, quantity));
       });
       reviewTotal.textContent = `Fictional demo total: ${formatPrice.format((state.bag.length * priceCents) / 100)} USD`;
     };
@@ -509,9 +561,7 @@
       sizes.forEach((size) => {
         const quantity = state.bag.filter((item) => item === size).length;
         if (!quantity) return;
-        const item = document.createElement("li");
-        item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity} · ${formatPrice.format(priceCents / 100)} each`;
-        checkoutItems.append(item);
+        checkoutItems.append(createCheckoutItem(size, quantity));
       });
       checkoutTotal.textContent = `Fictional demo total: ${formatPrice.format((state.bag.length * priceCents) / 100)} USD`;
       renderReview();
@@ -550,6 +600,7 @@
       const order = {
         reference: `BT-DEMO-${Date.now().toString(36).toUpperCase()}-${token}`,
         totalCents: state.bag.length * priceCents,
+        unitPriceCents: priceCents,
         items: [...state.bag],
       };
       const nextState = {
