@@ -179,8 +179,10 @@
             Compare measurements before choosing
           </a>
           <div class="price-row">
-            <p class="price" data-price-cents="3500">$35 <span>USD</span></p>
-            <span class="micro-label"></span>
+            <div class="price-stack">
+              <p class="price" data-price-cents="3500">$35 <span>USD</span></p>
+              <span class="color-swatch" role="img" aria-label="Color: white"></span>
+            </div>
           </div>
           <form id="product-form" class="product-form" novalidate>
             <fieldset aria-describedby="size-help size-error">
@@ -282,6 +284,14 @@
                 </table>
               </section>
             </details>
+            <div class="product-quantity">
+              <label for="product-quantity">Quantity</label>
+              <div class="quantity-input-wrap">
+                <button type="button" data-product-quantity="-1" aria-label="Decrease quantity">−</button>
+                <input id="product-quantity" name="quantity" type="number" min="1" max="20" value="1" inputmode="numeric" />
+                <button type="button" data-product-quantity="1" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
             <button class="button button-primary add-button" type="submit">
               Add to demo cart <span aria-hidden="true">↗</span>
             </button>
