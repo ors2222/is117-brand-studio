@@ -48,7 +48,7 @@
           ><a href="version-b.html">Version B</a>
         </nav>
       </dialog>
-      <a class="brand-link" href="index.html" aria-label="Blank Theory home">
+      <a class="brand-link" href="final.html" aria-label="Blank Theory home">
         <img
           class="wordmark"
           src="assets/wordmark.svg"
@@ -62,7 +62,7 @@
       </nav>
       <a
         class="bag-link"
-        href="index.html#demo-bag"
+        href="final.html#demo-bag"
         aria-label="View demo cart"
       >
         <svg
@@ -100,7 +100,7 @@
         >
           <h2 id="checkout-empty-title">Your demo cart is empty.</h2>
           <p>Choose a size on the product page to try this checkout.</p>
-          <a class="button button-primary" href="index.html"
+          <a class="button button-primary" href="final.html"
             >Return to the shirt</a
           >
         </section>
@@ -112,9 +112,8 @@
             <h2 id="checkout-summary-title">Your demo items</h2>
             <ul id="checkout-items" class="bag-items"></ul>
             <p id="checkout-total" class="bag-total"></p>
-            <p id="delivery-estimate" class="field-help">
-              A sample ZIP reveals a fixed illustrative window only. There is no
-              address lookup or real delivery.
+            <p id="delivery-estimate" class="field-help" role="status" aria-live="polite">
+              Enter a five-digit U.S. ZIP to preview its approximate area. This is not shipping tracking.
             </p>
           </section>
           <div class="checkout-card checkout-form">
@@ -164,8 +163,7 @@
                   required
                 />
                 <p id="zip-help" class="field-help">
-                  Enter five digits to continue. The sample delivery range is
-                  illustrative, not a carrier estimate.
+                  Use a made-up ZIP code for this prototype. It will be looked up with Zippopotam.us to show an approximate city and state; the ZIP is not saved in order history.
                 </p>
                 <button
                   class="button button-primary"
@@ -208,6 +206,27 @@
           <div class="receipt-success-mark" aria-hidden="true">✓</div>
           <h2 id="receipt-title">Thank you for your demo order!</h2>
           <p id="receipt-message" role="status" aria-live="polite"></p>
+          <section class="order-location-card" id="order-location-card" aria-labelledby="order-location-title" hidden>
+            <div class="order-location-copy">
+              <p class="eyebrow">A little landmark for your order</p>
+              <h3 id="order-location-title">Your ZIP area</h3>
+              <p id="order-location-place" class="order-location-place"></p>
+              <p id="order-location-note" class="field-help">Approximate ZIP area only. ZIP codes can cover more than one place.</p>
+              <ol class="order-journey" aria-label="Demo order progress">
+                <li class="is-current">Placed</li><li>Processing next</li><li>Shipment not created</li>
+              </ol>
+            </div>
+            <div class="order-map-wrap">
+              <svg class="order-map" id="order-map" viewBox="0 0 400 230" role="img" aria-label="Approximate U.S. ZIP area map">
+                <path class="order-map-land" d="M35 56 69 43 94 48 112 38 134 43 153 35 179 43 202 34 226 43 249 39 267 51 293 49 313 62 342 68 352 89 341 106 347 121 330 131 318 153 299 155 285 174 261 178 250 196 232 190 219 203 199 197 183 206 166 194 148 201 137 187 119 187 108 174 91 172 83 154 68 145 72 127 58 114 62 97 48 84Z"></path>
+                <path class="order-map-water" d="M18 220H382"></path>
+                <g id="order-map-marker" class="order-map-marker" transform="translate(200 115)">
+                  <circle r="16"></circle><circle class="order-map-marker-core" r="5"></circle>
+                </g>
+                <text class="order-map-label" x="200" y="222" text-anchor="middle">Approximate ZIP area · not live tracking</text>
+              </svg>
+            </div>
+          </section>
           <h3>What you ordered</h3>
           <ul id="receipt-items" class="receipt-items"></ul>
           <dl class="receipt-details">
