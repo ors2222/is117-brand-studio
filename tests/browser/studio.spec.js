@@ -547,7 +547,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
       route === "/final.html" ? /final\.html$/ : /index\.html$/,
     );
 
-    // Reload the selected version before checking its product and cart.
+    // The menu returns Home to Version A, so restore B before checking its flow.
     await page.goto(route);
     await page.getByRole("button", { name: "Back view" }).click();
     await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
@@ -568,6 +568,46 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
     await page
       .getByRole("button", { name: "Add to demo cart", exact: true })
       .click();
+    await page.reload();
+    await expect(page.locator("#bag-count")).toHaveText("1");
+    await assertNoHorizontalOverflow();
+
+    await page.locator("#bag-open").click();
+    await expect(page.locator("#demo-bag")).toBeVisible();
+    const drawerBounds = await page
+      .locator("#demo-bag")
+      .evaluate((dialog) => dialog.getBoundingClientRect().toJSON());
+    expect(drawerBounds.x).toBeGreaterThanOrEqual(0);
+    expect(drawerBounds.right).toBeLessThanOrEqual(375);
+    await page
+      .getByRole("button", { name: "Add one more size M shirt to demo cart" })
+      .click();
+    await expect(page.locator("#bag-total")).toHaveText(
+      "Fictional demo total: $56.00 USD",
+    );
+    await page.locator("#checkout-button").click();
+    await expect(page).toHaveURL(/checkout\.html$/);
+    await assertNoHorizontalOverflow();
+
+    await page.locator("#demo-zip").fill("12abc");
+    await page.getByRole("button", { name: "Continue to review" }).click();
+    await expect(page.locator("#checkout-shipping-step")).toBeVisible();
+    expect(
+      await page.locator("#demo-zip").evaluate((input) => input.validity.valid),
+    ).toBe(false);
+
+    await page.locator("#demo-zip").fill("07102");
+    await page.getByRole("button", { name: "Continue to review" }).click();
+    await expect(page.locator("#checkout-review-step")).toBeVisible();
+    await expect(page.locator("#review-total")).toHaveText(
+      "Fictional demo total: $56.00 USD",
+    );
+    await page.getByRole("button", { name: "Place demo order" }).click();
+    const reference = await page.locator("#receipt-reference").textContent();
+    const total = await page.locator("#receipt-total").textContent();
+    expect(reference).toMatch(/^BT-DEMO-/);
+    expect(total).toBe("$56.00 USD");
+
     await page.reload();
     await expect(page.locator("#checkout-receipt")).toBeHidden();
     await page.getByRole("link", { name: "Demo order history" }).click();
