@@ -25,11 +25,15 @@
   if (intro && typeof intro.showModal === "function") {
     const dismissedKey = "blank-theory-hybrid-intro-dismissed";
     let dismissed = false;
-    try { dismissed = sessionStorage.getItem(dismissedKey) === "true"; } catch {}
+    try {
+      dismissed = sessionStorage.getItem(dismissedKey) === "true";
+    } catch {}
     if (!dismissed) intro.showModal();
     const dismissIntro = () => {
       if (intro.open) intro.close();
-      try { sessionStorage.setItem(dismissedKey, "true"); } catch {}
+      try {
+        sessionStorage.setItem(dismissedKey, "true");
+      } catch {}
     };
     introSkip?.addEventListener("click", () => {
       dismissIntro();
@@ -412,8 +416,7 @@
         return;
       }
       receipt.hidden = false;
-      receiptMessage.textContent =
-        message;
+      receiptMessage.textContent = message;
       receiptReference.textContent = state.receipt.reference;
       receiptItems.replaceChildren();
       const itemCounts = state.receipt.items.reduce((counts, size) => {
@@ -602,3 +605,4 @@
     });
   }
 })();
+
