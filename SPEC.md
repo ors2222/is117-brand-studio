@@ -6,10 +6,10 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Current stage
 
-- Stage: both storefront versions are live; Review 4 feedback is recorded and its requested shop improvements are in open PR #11.
-- Current feature: the same shirt, size selector, cart, checkout, and browser-local order history are available in both visual directions.
-- Status: PR #11 proposes a non-blocking optional Version A intro with a brief animated wordmark (disabled for reduced-motion users), plus/minus cart quantity controls in both versions, and browser checks. Owner direction: lean on Version B's color and product focus while retaining some of Version A's motion and brand expression. Keep the intro skippable. The live pages have not changed until checks pass and PR #11 is published. Audience, exact garment, and product-fit assumptions remain unvalidated.
-- Next step: have the same classmate run an uncoached baseline in today's live A and B before PR #11 merges: restate the shopper story/check, buy size M × 2 with fictional data, and find the same reference/total after reload. After publication, ask them to repeat the same task and cart-quantity check in both updated versions. Record actual paths, pauses, totals, and preference in issue #4; keep it open until both runs and the retry are documented.
+- Stage: both storefront versions and the final hybrid are published; the course storefront deliverable is complete.
+- Current feature: Version A keeps its optional, non-blocking brand introduction. Version B remains the clean product-first comparison. The final hybrid pairs B's color and product focus with some of A's brand movement. The shared demo cart has plus/minus quantity controls.
+- Status: PR #11 is merged. [Pages run #81](https://github.com/ors2222/is117-brand-studio/actions/runs/48085132648) passed the full check and published the site. The public [final hybrid](https://ors2222.github.io/is117-brand-studio/final.html) was opened and its cart quantity control was exercised; the displayed count and total changed when quantity increased/decreased. The classmate's uncoached checkout in A/B and positive hybrid-preview response are recorded as owner-relayed feedback. A peer confirmation of the public hybrid route and quantity controls in A and B is still requested on [issue #4](https://github.com/ors2222/is117-brand-studio/issues/4), which remains open. Audience, exact garment, and product-fit assumptions remain unvalidated.
+- Next step: ask the same classmate to confirm the public hybrid and repeat the cart-quantity check in A and B without coaching. Record their actual observations in issue #4 before closing it.
 - Detailed checkpoint record: [docs/reviews.md](docs/reviews.md).
 
 ## Product boundary
@@ -117,6 +117,6 @@ Latest `npm.cmd run check` passed on 2026-12-04: formatting, lint, 7 server test
 
 **Still needed:** real classmate feedback and a Plan revision based on it; learner review of the proposed persuasion choices; a human keyboard/phone observation; accuracy review of the latest LEARNING.md excerpt before it is committed or pushed; and publication of the Plan page. No peer feedback or learner explanation is inferred from code or automated tests.
 
-## Later
+## Remaining product limits
 
-After Review 2, continue with Review 3's live A/B versions and uncoached classmate comparison, then Review 4's feedback-driven improvement and retest. Real payment processing remains outside this browser-local demonstration and needs a separate infrastructure and privacy decision.
+The Review 3 A/B builds and Review 4 implementation are complete. The classmate's follow-up on the published final route and quantity controls is still pending in issue #4. Real payment processing remains outside this browser-local demonstration and needs a separate infrastructure and privacy decision.
