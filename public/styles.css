@@ -724,6 +724,10 @@ legend {
 .add-button {
   width: 100%;
   margin-top: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
 .demo-disclaimer {
@@ -2059,7 +2063,7 @@ dialog.bag-drawer::backdrop {
   justify-items: start;
   gap: 0.65rem;
 }
-.color-swatch {
+.product-color-dot {
   display: block;
   width: 1.35rem;
   height: 1.35rem;
@@ -2212,25 +2216,18 @@ dialog.bag-drawer::backdrop {
   color: var(--color-ink);
   font-size: 1.25rem;
 }
-.quantity-input-wrap input {
+.quantity-input-wrap .quantity-input {
   width: 3rem;
   border: 0;
   text-align: center;
   appearance: textfield;
 }
-.quantity-input-wrap input::-webkit-inner-spin-button,
-.quantity-input-wrap input::-webkit-outer-spin-button {
+.quantity-input-wrap .quantity-input::-webkit-inner-spin-button,
+.quantity-input-wrap .quantity-input::-webkit-outer-spin-button {
   appearance: none;
   margin: 0;
 }
-.add-button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-.add-button > span {
+.add-button .button-arrow {
   position: absolute;
   right: 1.1rem;
 }
@@ -2248,6 +2245,6 @@ dialog.bag-drawer::backdrop {
   object-fit: cover;
   background: var(--color-soft);
 }
-.checkout-product-line p {
+.checkout-product-line .checkout-product-meta {
   margin-top: 0.2rem;
 }
