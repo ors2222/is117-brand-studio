@@ -37,4 +37,3 @@ The classmate's source feedback is recorded in [issue #4](https://github.com/ors
 ## Final demo
 
 Show both published versions, explain the Creator shopper and the competitor-inspired decision, place a fictional order, reload, and find the matching reference and total in order history. Explain the actual checks, the AI suggestions accepted or revised, and the classmate feedback and retest once completed. The receipt and browser history are demonstrations only; the site does not accept payment or create shipments.
-
