@@ -612,4 +612,3 @@ test("mobile shoppers can use menus, cart, checkout, and order history in both v
     await assertNoHorizontalOverflow();
   }
 });
-
