@@ -328,11 +328,18 @@
       button.addEventListener("click", () => {
         if (!productQuantity) return;
         const current = Number(productQuantity.value) || 1;
-        productQuantity.value = String(Math.max(1, Math.min(20, current + Number(button.dataset.productQuantity))));
+        productQuantity.value = String(
+          Math.max(
+            1,
+            Math.min(20, current + Number(button.dataset.productQuantity)),
+          ),
+        );
         productQuantity.setCustomValidity("");
       });
     });
-    productQuantity?.addEventListener("input", () => productQuantity.setCustomValidity(""));
+    productQuantity?.addEventListener("input", () =>
+      productQuantity.setCustomValidity(""),
+    );
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -454,7 +461,9 @@
       }, {});
       Object.entries(itemCounts).forEach(([size, quantity]) => {
         const line = document.createElement("li");
-        const unitPrice = state.receipt.unitPriceCents ?? state.receipt.totalCents / state.receipt.items.length;
+        const unitPrice =
+          state.receipt.unitPriceCents ??
+          state.receipt.totalCents / state.receipt.items.length;
         line.textContent = `White T-shirt · Size ${size} · Quantity ${quantity} · ${formatPrice.format((quantity * unitPrice) / 100)}`;
         receiptItems.append(line);
       });
