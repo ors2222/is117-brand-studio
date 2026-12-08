@@ -19,6 +19,25 @@
     }
   };
 
+  const intro = document.querySelector("#hybrid-intro");
+  const introSkip = document.querySelector("#hybrid-skip");
+  const introShop = document.querySelector(".hybrid-intro-shop");
+  if (intro && typeof intro.showModal === "function") {
+    const dismissedKey = "blank-theory-hybrid-intro-dismissed";
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(dismissedKey) === "true"; } catch {}
+    if (!dismissed) intro.showModal();
+    const dismissIntro = () => {
+      if (intro.open) intro.close();
+      try { sessionStorage.setItem(dismissedKey, "true"); } catch {}
+    };
+    introSkip?.addEventListener("click", () => {
+      dismissIntro();
+      const product = document.querySelector("#product-section");
+      if (product) product.scrollIntoView({ behavior: "smooth" });
+    });
+    introShop?.addEventListener("click", dismissIntro);
+  }
   const menu = document.querySelector("#store-menu");
   const menuToggle = document.querySelector("#menu-toggle");
   const menuClose = document.querySelector("#menu-close");
