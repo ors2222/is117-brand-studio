@@ -16,6 +16,39 @@ test("Version A's introduction is non-blocking and skippable", async ({
   await expect(page).toHaveURL(/#product-title$/);
 });
 
+test("hybrid intro can be dismissed or entered", async ({ page }) => {
+  await page.goto("/final.html");
+  const intro = page.locator("#hybrid-intro");
+  await expect(intro).toBeVisible();
+  await expect(page.locator(".hybrid-intro-mark img")).toHaveAttribute(
+    "alt",
+    "Blank Theory",
+  );
+
+  await page.getByRole("button", { name: "Close brand introduction" }).click();
+  await expect(intro).toBeHidden();
+
+  await page.evaluate(() => {
+    sessionStorage.removeItem("blank-theory-hybrid-intro-dismissed");
+  });
+  await page.reload();
+  await expect(intro).toBeVisible();
+  await page.getByRole("link", { name: "Enter the shop" }).click();
+  await expect(intro).toBeHidden();
+  await expect(page).toHaveURL(/#product-section$/);
+});
+
+test("style guide and studio wordmarks return to the hybrid", async ({
+  page,
+}) => {
+  for (const route of ["/styleguide.html", "/studio.html"]) {
+    await page.goto(route);
+    await page.locator(".brand-link").click();
+    await expect(page).toHaveURL(/final\.html$/);
+    await expect(page.locator("#hybrid-intro")).toBeVisible();
+  }
+});
+
 test("cart quantity controls update the total in all storefronts", async ({
   page,
 }) => {
@@ -544,7 +577,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
     await page.locator("#menu-toggle").click();
     await page.getByRole("link", { name: "Home", exact: true }).click();
     await expect(page).toHaveURL(
-      route === "/final.html" ? /final\.html$/ : /index\.html$/,
+      /index\.html$/,
     );
 
     // The menu returns Home to Version A, so restore B before checking its flow.
