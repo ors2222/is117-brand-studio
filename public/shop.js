@@ -178,7 +178,7 @@
         item.className = "bag-item-row";
         const thumbnail = document.createElement("img");
         thumbnail.src = "assets/white-tee-front.png";
-        thumbnail.alt = "Front concept view of a white T-shirt";
+        thumbnail.alt = "Front view of a white T-shirt";
         thumbnail.width = 72;
         thumbnail.height = 88;
         const details = document.createElement("div");
