@@ -27,7 +27,9 @@
     let dismissed = false;
     try {
       dismissed = sessionStorage.getItem(dismissedKey) === "true";
-    } catch {}
+    } catch (error) {
+      // Session storage is optional for the introduction.
+    }
     if (!dismissed) intro.showModal();
     const dismissIntro = () => {
       if (intro.open) intro.close();
