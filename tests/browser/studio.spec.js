@@ -19,7 +19,7 @@ test("Version A's introduction is non-blocking and skippable", async ({
 test("cart quantity controls update the total in both versions", async ({
   page,
 }) => {
-  for (const route of ["/", "/version-b.html"]) {
+  for (const route of ["/", "/version-b.html", "/final.html"]) {
     await page.goto(route);
     await page.locator("#bag-open").click();
     const clearBag = page.getByRole("button", { name: "Empty demo bag" });
@@ -446,6 +446,7 @@ test("the selected brand direction remains shared by the storefront and live gui
 
 for (const route of [
   "/",
+  "/final.html",
   "/styleguide.html",
   "/studio.html",
   "/mission.html",
@@ -513,13 +514,19 @@ for (const route of [
   });
 }
 
-test("mobile shoppers can use menus, cart, checkout, and order history in both versions", async ({
+test("mobile shoppers can use menus, cart, checkout, and order history in each storefront", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
 
-  for (const route of ["/", "/version-b.html"]) {
+  for (const route of ["/", "/version-b.html", "/final.html"]) {
     await page.goto(route);
+    if (route === "/final.html") {
+      await expect(page.locator("#hybrid-intro")).toBeVisible();
+      await expect(page.locator("#product-title")).toBeVisible();
+      await page.getByRole("link", { name: "Skip intro and shop" }).click();
+      await expect(page).toHaveURL(/#product-section$/);
+    }
     const assertNoHorizontalOverflow = async () => {
       expect(
         await page.evaluate(
@@ -539,7 +546,9 @@ test("mobile shoppers can use menus, cart, checkout, and order history in both v
     await assertNoHorizontalOverflow();
     await page.locator("#menu-toggle").click();
     await page.getByRole("link", { name: "Home", exact: true }).click();
-    await expect(page).toHaveURL(/index\.html$/);
+    await expect(page).toHaveURL(
+      route === "/final.html" ? /final\.html$/ : /index\.html$/,
+    );
 
     // The menu returns Home to Version A, so restore B before checking its flow.
     await page.goto(route);
