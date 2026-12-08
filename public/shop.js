@@ -218,7 +218,7 @@
         name.textContent = "White T-shirt";
         const selection = document.createElement("p");
         selection.className = "checkout-product-meta";
-      selection.textContent = `Size ${size} · Quantity ${quantity}`;
+        selection.textContent = `Size ${size} · Quantity ${quantity}`;
         const price = document.createElement("p");
         price.className = "bag-item-price";
         price.textContent = `${formatPrice.format(
