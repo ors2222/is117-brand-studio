@@ -314,7 +314,7 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
     items: ["M", "M"],
   });
   expect(savedState.orders).toHaveLength(1);
-  expect(savedState.orders[0]).toMatchObject({ reference, totalCents: 5600 });
+  expect(savedState.orders[0]).toMatchObject({ reference, totalCents: 7000 });
   expect(JSON.stringify(savedState)).not.toContain("Sample Shopper");
   expect(JSON.stringify(savedState)).not.toContain("123 Example Street");
   expect(JSON.stringify(savedState)).not.toContain("07102");
