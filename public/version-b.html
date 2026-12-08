@@ -441,17 +441,18 @@
         <p class="payment-caption">
           Payment options shown for the storefront concept
         </p>
-        <ul class="payment-badges" aria-label="Illustrated payment methods">
-          <li aria-label="Visa">VISA</li>
-          <li aria-label="Mastercard">
-            <span class="payment-circles"><i></i><i></i></span>
+        <p class="visually-hidden">Illustrated payment methods:</p>
+        <ul class="payment-badges">
+          <li class="payment-brand-visa"><span class="visually-hidden">Visa</span>VISA</li>
+          <li class="payment-brand-mastercard"><span class="visually-hidden">Mastercard</span>
+            <span class="payment-circles" aria-hidden="true"><i></i><i></i></span>
           </li>
-          <li aria-label="American Express">AMEX</li>
-          <li aria-label="Apple Pay">Apple Pay</li>
-          <li aria-label="Discover">DISCOVER</li>
-          <li aria-label="Google Pay">G Pay</li>
-          <li aria-label="PayPal">PayPal</li>
-          <li aria-label="Shop Pay">shop</li>
+          <li class="payment-brand-amex"><span class="visually-hidden">American Express</span>AMEX</li>
+          <li class="payment-brand-apple"><span class="visually-hidden">Apple Pay</span>Apple Pay</li>
+          <li class="payment-brand-discover"><span class="visually-hidden">Discover</span>DISCOVER</li>
+          <li class="payment-brand-google"><span class="visually-hidden">Google Pay</span>G Pay</li>
+          <li class="payment-brand-paypal"><span class="visually-hidden">PayPal</span>PayPal</li>
+          <li class="payment-brand-shop"><span class="visually-hidden">Shop Pay</span>shop</li>
         </ul>
         <p class="payment-note">
           This demo checkout does not process payments.
