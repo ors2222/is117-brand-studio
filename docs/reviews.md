@@ -33,6 +33,8 @@ The classmate's source review and follow-up are recorded on [issue #4](https://g
 **Remaining checks:** The latest [Check and publish workflow](https://github.com/ors2222/is117-brand-studio/actions/runs/48079811272) failed at Prettier on this file, so Pages deployment was skipped. Fix the formatting, confirm Pages publishes /final.html and both updated A/B routes, then ask the same classmate to confirm the public hybrid route and verify quantity controls in A and B (M × 1 → M × 2 → M × 1; count and $28/$56 totals). The peer has reported a successful hybrid preview retry; record their public-route/quantity confirmation on issue #4 and keep it open until then. Use fictional checkout details only.
 
 **What I need to check:** After the formatting fix, verify the Pages deployment, public final URL, A and B, keyboard focus, phone viewport, quantity changes, fictional checkout, and reloaded order history. Keep A and B available for comparison.
+
 ## Final demo
 
 Show both published versions, explain the Creator shopper and the competitor-inspired decision, place a fictional order, reload, and find the matching reference and total in order history. Explain the actual checks, the AI suggestions accepted or revised, and the classmate feedback and retest once completed. The receipt and browser history are demonstrations only; the site does not accept payment or create shipments.
+
