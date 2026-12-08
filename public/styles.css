@@ -2077,3 +2077,16 @@ dialog.bag-drawer::backdrop {
 .payment-circles i { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #e91d38; }
 .payment-circles i + i { margin-left: -.35rem; background: #f1a51d; mix-blend-mode: multiply; }
 @media (max-width: 600px) { .payment-strip { padding-inline: .75rem; } .payment-badges { gap: .35rem; } }
+
+
+.product-quantity { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; }
+.product-quantity > label { font-weight: 650; }
+.quantity-input-wrap { display: flex; align-items: center; border: 1px solid var(--color-line); background: var(--color-white); }
+.quantity-input-wrap button { width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--color-ink); font-size: 1.25rem; }
+.quantity-input-wrap input { width: 3rem; border: 0; text-align: center; appearance: textfield; }
+.quantity-input-wrap input::-webkit-inner-spin-button, .quantity-input-wrap input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.add-button { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; }
+.add-button > span { position: absolute; right: 1.1rem; }
+.checkout-product-line { display: grid; grid-template-columns: 5rem 1fr; align-items: center; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid var(--color-line); }
+.checkout-product-line img { width: 5rem; height: 5.8rem; object-fit: cover; background: var(--color-soft); }
+.checkout-product-line p { margin-top: .2rem; }
