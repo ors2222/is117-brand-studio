@@ -322,7 +322,7 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
 
   await page.reload();
   await expect(page.locator("#checkout-receipt")).toBeHidden();
-  await page.getByRole("link", { name: "Demo order history" }).click();
+  await page.getByRole("link", { name: "View demo order history" }).click();
   await expect(page).toHaveURL(/orders\.html$/);
   await expect(page.locator("#order-history-list")).toContainText(reference);
   await expect(page.locator("#order-history-list")).toContainText("$56.00 USD");
@@ -643,7 +643,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
 
     await page.reload();
     await expect(page.locator("#checkout-receipt")).toBeHidden();
-    await page.getByRole("link", { name: "Demo order history" }).click();
+    await page.getByRole("link", { name: "View demo order history" }).click();
     await expect(page).toHaveURL(/orders\.html$/);
     await expect(page.locator("#order-history-list")).toContainText(reference);
     await expect(page.locator("#order-history-list")).toContainText(total);
