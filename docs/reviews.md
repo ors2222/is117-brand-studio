@@ -36,7 +36,6 @@ The classmate's source feedback is recorded in [issue #4](https://github.com/ors
 
 Show both published versions, explain the Creator shopper and the competitor-inspired decision, place a fictional order, reload, and find the matching reference and total in order history. Explain the actual checks, the AI suggestions accepted or revised, and the classmate feedback and retest once completed. The receipt and browser history are demonstrations only; the site does not accept payment or create shipments.
 
-
 ## December 8 storefront refinement — PR #14
 
 [PR #14](https://github.com/ors2222/is117-brand-studio/pull/14) prepares the next storefront refinement. It sets the concept price to $35, adds an adjustable product-page quantity, a white color swatch, a fabric and fit description card, and the footer country/USD tab with illustrated payment marks. The fit copy says the heavyweight cotton jersey is around 190–240 GSM, with a structured boxy drape; size down for a closer true-to-size fit, or choose the usual size for a baggy oversized look. This wording came from the owner and has not been independently verified. The sizing chart stays as supplied.
