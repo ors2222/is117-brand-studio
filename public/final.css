@@ -14,6 +14,7 @@
   isolation: isolate;
   animation: hybrid-pop-in 720ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
+
 .final-hybrid .hybrid-intro::backdrop {
   background: rgb(20 16 34 / 78%);
   backdrop-filter: blur(8px);
@@ -45,6 +46,7 @@
   min-height: min(620px, calc(100dvh - 2rem));
   text-align: center;
 }
+
 .final-hybrid .hybrid-intro-scene {
   position: absolute;
   inset: 0;
@@ -60,6 +62,7 @@
     #211b31 100%
   );
 }
+
 .final-hybrid .hybrid-intro-scene::before,
 .final-hybrid .hybrid-intro-scene::after {
   position: absolute;
@@ -70,12 +73,14 @@
   transform: rotateX(66deg) rotateZ(-24deg);
   animation: hybrid-orbit 12s linear infinite;
 }
+
 .final-hybrid .hybrid-intro-scene::after {
   inset: 18% 27%;
   border-color: rgb(255 107 82 / 42%);
   animation-duration: 18s;
   animation-direction: reverse;
 }
+
 .final-hybrid .hybrid-orbit {
   position: absolute;
   inset: 24% 15%;
@@ -83,11 +88,13 @@
   border-radius: 50%;
   transform: rotateX(68deg) rotateY(-12deg);
 }
+
 .final-hybrid .hybrid-orbit-two {
   inset: 31% 9%;
   border-color: rgb(255 107 82 / 25%);
   transform: rotateX(72deg) rotateY(28deg) rotateZ(32deg);
 }
+
 .final-hybrid .hybrid-shirt-model {
   position: absolute;
   z-index: 1;
@@ -100,6 +107,7 @@
   transform-style: preserve-3d;
   animation: hybrid-shirt-float 5.4s ease-in-out infinite;
 }
+
 .final-hybrid .hybrid-intro-mark {
   position: relative;
   z-index: 2;
@@ -108,6 +116,7 @@
   transform: perspective(700px) rotateX(4deg);
   animation: hybrid-mark-drift 900ms 160ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
+
 .final-hybrid .hybrid-intro-mark img {
   display: block;
   width: 100%;
@@ -116,6 +125,7 @@
     hue-rotate(12deg) brightness(105%) contrast(101%)
     drop-shadow(0 7px 0 #c65b48) drop-shadow(0 20px 28px rgb(0 0 0 / 36%));
 }
+
 .final-hybrid .hybrid-intro-copy {
   position: relative;
   z-index: 2;
@@ -123,9 +133,11 @@
   padding: 1rem 2rem 2.5rem;
   text-align: center;
 }
+
 .final-hybrid .hybrid-intro-copy .eyebrow {
   color: #e7f27a;
 }
+
 .final-hybrid .hybrid-intro-copy h1 {
   max-width: 16ch;
   margin: 0.25em auto;
@@ -134,11 +146,13 @@
   font-weight: 400;
   line-height: 1;
 }
+
 .final-hybrid .hybrid-intro-copy > p:not(.eyebrow) {
   max-width: 34rem;
   margin-inline: auto;
   color: #fbe2d9;
 }
+
 .final-hybrid .hybrid-intro-actions {
   display: flex;
   flex-wrap: wrap;
@@ -147,52 +161,63 @@
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
+
 .final-hybrid .hybrid-intro-actions .button-primary {
   border-radius: 0;
   background: #e7f27a;
   color: #29203e;
 }
+
 .final-hybrid .hybrid-intro :focus-visible {
   outline: 3px solid #e7f27a;
   outline-offset: 3px;
 }
+
 @keyframes hybrid-pop-in {
   from {
     opacity: 0;
     transform: translate(-50%, calc(-50% + 1.2rem)) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
 }
+
 @keyframes hybrid-mark-drift {
   from {
     opacity: 0;
     transform: perspective(700px) rotateX(-20deg) translateY(0.6rem);
   }
+
   to {
     opacity: 1;
     transform: perspective(700px) rotateX(4deg) translateY(0);
   }
 }
+
 @keyframes hybrid-shirt-float {
   0%,
   100% {
     transform: rotateY(-18deg) rotateX(5deg) translateY(0);
   }
+
   50% {
     transform: rotateY(16deg) rotateX(-3deg) translateY(-0.8rem);
   }
 }
+
 @keyframes hybrid-orbit {
   from {
     transform: rotateX(66deg) rotateZ(-24deg) rotate(0);
   }
+
   to {
     transform: rotateX(66deg) rotateZ(-24deg) rotate(360deg);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .final-hybrid .hybrid-intro,
   .final-hybrid .hybrid-intro-mark,
@@ -202,20 +227,24 @@
     animation: none;
   }
 }
+
 @media (width <= 700px) {
   .final-hybrid .hybrid-intro[open] {
     min-height: min(660px, calc(100dvh - 1rem));
   }
+
   .final-hybrid .hybrid-shirt-model {
     top: 4%;
     right: 4%;
     width: min(30%, 160px);
     opacity: 0.48;
   }
+
   .final-hybrid .hybrid-intro-mark {
     width: min(88vw, 520px);
     margin-top: 2rem;
   }
+
   .final-hybrid .hybrid-intro-copy {
     padding: 1rem 1.2rem 2rem;
   }
