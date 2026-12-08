@@ -407,14 +407,13 @@
     let activeCheckoutStep = "shipping";
 
     const renderReceipt = (message) => {
-      if (!state?.receipt) {
+      if (!state?.receipt || !message) {
         receipt.hidden = true;
         return;
       }
       receipt.hidden = false;
       receiptMessage.textContent =
-        message ??
-        "Thank you for placing a demo order! This fictional receipt is saved in this browser. No real order or shipment was created.";
+        message;
       receiptReference.textContent = state.receipt.reference;
       receiptItems.replaceChildren();
       const itemCounts = state.receipt.items.reduce((counts, size) => {
