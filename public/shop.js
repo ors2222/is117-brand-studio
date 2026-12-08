@@ -20,7 +20,7 @@
   };
 
   const intro = document.querySelector("#hybrid-intro");
-  const introSkip = document.querySelector("#hybrid-skip");
+  const introClose = document.querySelector("#hybrid-intro-close");
   const introShop = document.querySelector(".hybrid-intro-shop");
   if (intro && typeof intro.showModal === "function") {
     const dismissedKey = "blank-theory-hybrid-intro-dismissed";
@@ -30,21 +30,24 @@
     } catch {
       // Session storage is optional for the introduction.
     }
-    if (!dismissed) intro.show();
-    const dismissIntro = () => {
-      if (intro.open) intro.close();
+    if (!dismissed) intro.showModal();
+    const rememberDismissal = () => {
       try {
         sessionStorage.setItem(dismissedKey, "true");
       } catch {
         // Session storage is optional for the introduction.
       }
     };
-    introSkip?.addEventListener("click", () => {
-      dismissIntro();
-      const product = document.querySelector("#product-section");
-      if (product) product.scrollIntoView({ behavior: "smooth" });
-    });
+    const dismissIntro = () => {
+      if (intro.open) intro.close();
+      rememberDismissal();
+    };
+    introClose?.addEventListener("click", dismissIntro);
     introShop?.addEventListener("click", dismissIntro);
+    intro.addEventListener("close", rememberDismissal);
+    intro.addEventListener("click", (event) => {
+      if (event.target === intro) dismissIntro();
+    });
   }
   const menu = document.querySelector("#store-menu");
   const menuToggle = document.querySelector("#menu-toggle");
