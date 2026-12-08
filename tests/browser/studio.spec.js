@@ -532,15 +532,15 @@ test("mobile shoppers can use menus, cart, checkout, and order history in both v
 
     await page.locator("#menu-toggle").click();
     await page.getByRole("link", { name: "Mission statement" }).click();
-    await expect(page).toHaveURL(/mission\\.html$/);
+    await expect(page).toHaveURL(/mission\.html$/);
     await assertNoHorizontalOverflow();
     await page.locator("#menu-toggle").click();
     await page.getByRole("link", { name: "FAQ", exact: true }).click();
-    await expect(page).toHaveURL(/faq\\.html$/);
+    await expect(page).toHaveURL(/faq\.html$/);
     await assertNoHorizontalOverflow();
     await page.locator("#menu-toggle").click();
     await page.getByRole("link", { name: "Home", exact: true }).click();
-    await expect(page).toHaveURL(/index\\.html$/);
+    await expect(page).toHaveURL(/index\.html$/);
 
     // The menu returns Home to Version A, so restore B before checking its flow.
     await page.goto(route);
@@ -577,7 +577,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in both v
       "Fictional demo total: $56.00 USD",
     );
     await page.locator("#checkout-button").click();
-    await expect(page).toHaveURL(/checkout\\.html$/);
+    await expect(page).toHaveURL(/checkout\.html$/);
     await assertNoHorizontalOverflow();
 
     await page.locator("#demo-zip").fill("12abc");
@@ -603,7 +603,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in both v
     await expect(page.locator("#receipt-reference")).toHaveText(reference);
     await expect(page.locator("#receipt-total")).toHaveText(total);
     await page.getByRole("link", { name: "View demo order history" }).click();
-    await expect(page).toHaveURL(/orders\\.html$/);
+    await expect(page).toHaveURL(/orders\.html$/);
     await expect(page.locator("#order-history-list")).toContainText(reference);
     await expect(page.locator("#order-history-list")).toContainText(total);
     await assertNoHorizontalOverflow();
