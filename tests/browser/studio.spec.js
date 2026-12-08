@@ -555,10 +555,14 @@ test("mobile shoppers can use menus, cart, checkout, and order history in both v
       "Front view of a blank white T-shirt",
     );
 
-    await page.getByRole("button", { name: "Add to demo bag", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .click();
     await expect(page.locator("#size-error")).toBeVisible();
     await page.locator('input[name="size"][value="M"]').check();
-    await page.getByRole("button", { name: "Add to demo bag", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .click();
     await page.reload();
     await expect(page.locator("#bag-count")).toHaveText("1");
     await assertNoHorizontalOverflow();
