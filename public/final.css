@@ -71,11 +71,11 @@
 .final-hybrid .hybrid-shirt-model {
   position: absolute;
   z-index: 1;
-  top: 12%;
-  right: 6%;
-  width: min(35%, 330px);
+  top: 6%;
+  right: 5%;
+  width: min(24%, 220px);
   height: auto;
-  opacity: 0.72;
+  opacity: 0.58;
   filter: drop-shadow(0 2rem 1.5rem rgb(7 5 13 / 55%));
   transform-style: preserve-3d;
   animation: hybrid-shirt-float 5.4s ease-in-out infinite;
@@ -199,10 +199,10 @@
     min-height: min(660px, calc(100dvh - 1rem));
   }
   .final-hybrid .hybrid-shirt-model {
-    top: 7%;
-    right: 2%;
-    width: min(42%, 230px);
-    opacity: 0.58;
+    top: 4%;
+    right: 4%;
+    width: min(30%, 160px);
+    opacity: 0.48;
   }
   .final-hybrid .hybrid-intro-mark {
     width: min(88vw, 520px);
