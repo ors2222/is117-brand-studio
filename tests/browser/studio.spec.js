@@ -21,10 +21,18 @@ test("cart quantity controls update the total in all storefronts", async ({
 }) => {
   for (const route of ["/", "/version-b.html", "/final.html"]) {
     await page.goto(route);
+    if (route === "/final.html") {
+      await page.getByRole("link", { name: "Enter the shop" }).click();
+    }
     await page.locator("#bag-open").click();
-    const clearBag = page.getByRole("button", { name: "Empty demo cart" });
+    const containerName = route === "/final.html" ? "cart" : "bag";
+    const clearBag = page.getByRole("button", {
+      name: `Empty demo ${containerName}`,
+    });
     if (await clearBag.isEnabled()) await clearBag.click();
-    await page.getByRole("button", { name: "Close demo cart" }).click();
+    await page
+      .getByRole("button", { name: `Close demo ${containerName}` })
+      .click();
 
     await page.locator('input[name="size"][value="M"]').check();
     await page.getByRole("button", { name: "Add to demo cart" }).click();
@@ -97,7 +105,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
   await expect(page.locator("#bag-toast-message")).toHaveText(
     "Added a white T-shirt in size M to your demo cart.",
   );
-  await page.getByRole("link", { name: "View demo cart" }).click();
+  await page.getByRole("link", { name: "View demo bag" }).click();
   await expect(page.locator("#demo-bag")).toBeVisible();
   await expect(page.locator("#demo-bag")).toHaveCSS(
     "background-color",
@@ -128,7 +136,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
     .evaluate((dialog) => dialog.getBoundingClientRect().toJSON());
   expect(drawerBounds.x).toBeGreaterThanOrEqual(0);
   expect(drawerBounds.right).toBeLessThanOrEqual(375);
-  await page.getByRole("button", { name: "Close demo cart" }).click();
+  await page.getByRole("button", { name: "Close demo bag" }).click();
   await expect(page.locator("#demo-bag")).toBeHidden();
   await expect(page.locator("#bag-open")).toBeFocused();
   await page.locator("#bag-open").click();
@@ -151,7 +159,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
     "Fictional demo total: $56.00 USD",
   );
   await page
-    .getByRole("button", { name: "Empty demo cart", exact: true })
+    .getByRole("button", { name: "Empty demo bag", exact: true })
     .click();
   await expect(page.locator("#bag-count")).toHaveText("0");
   await expect(page.locator("#bag-total")).toHaveText(
@@ -181,9 +189,6 @@ test("the cart survives reload and a new browser context until emptied", async (
   const reopenedContext = await browser.newContext({
     storageState: savedState,
   });
-  await reopenedContext.addInitScript(() => {
-    sessionStorage.setItem("blank-theory-intro-seen", "yes");
-  });
   try {
     const reopenedPage = await reopenedContext.newPage();
     await reopenedPage.goto("/");
@@ -191,7 +196,7 @@ test("the cart survives reload and a new browser context until emptied", async (
     await reopenedPage.locator("#bag-open").click();
     await expect(reopenedPage.locator("#bag-items")).toContainText("Size L");
     await reopenedPage
-      .getByRole("button", { name: "Empty demo cart", exact: true })
+      .getByRole("button", { name: "Empty demo bag", exact: true })
       .click();
     await expect(reopenedPage.locator("#bag-count")).toHaveText("0");
   } finally {
