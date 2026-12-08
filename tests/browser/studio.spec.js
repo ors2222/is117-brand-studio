@@ -522,7 +522,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
   for (const route of ["/", "/version-b.html", "/final.html"]) {
     await page.goto(route);
     if (route === "/final.html") {
-      await expect(page.locator("#hybrid-intro")).toBeVisible();
+      await expect(page.locator(".hybrid-intro")).toBeVisible();
       await expect(page.locator("#product-title")).toBeVisible();
       await page.getByRole("link", { name: "Skip intro and shop" }).click();
       await expect(page).toHaveURL(/#product-section$/);
