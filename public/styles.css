@@ -2063,6 +2063,7 @@ dialog.bag-drawer::backdrop {
   justify-items: start;
   gap: 0.65rem;
 }
+
 .product-color-dot {
   display: block;
   width: 1.35rem;
@@ -2074,6 +2075,7 @@ dialog.bag-drawer::backdrop {
     0 0 0 3px var(--color-paper),
     0 0 0 4px var(--color-line);
 }
+
 .fit-card {
   margin-top: 1.5rem;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -2081,18 +2083,22 @@ dialog.bag-drawer::backdrop {
   border: 1px solid #cfc4d7;
   border-radius: 1.1rem;
 }
+
 .fit-card h2 {
   margin: 0.45rem 0 0.9rem;
   font-size: clamp(1.45rem, 2.4vw, 2rem);
   letter-spacing: -0.045em;
 }
+
 .fit-card p + p {
   margin-top: 0.7rem;
 }
+
 .fit-card > p:nth-of-type(2) {
   max-width: 36rem;
   line-height: 1.65;
 }
+
 .payment-strip {
   display: grid;
   justify-items: center;
@@ -2103,6 +2109,7 @@ dialog.bag-drawer::backdrop {
   color: #fff;
   text-align: center;
 }
+
 .currency-control {
   display: inline-flex;
   align-items: center;
@@ -2116,15 +2123,18 @@ dialog.bag-drawer::backdrop {
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
+
 .currency-chevron {
   font-size: 1.3rem;
   line-height: 0.7;
 }
+
 .payment-caption,
 .payment-note {
   color: #ded8dc;
   font-size: 0.75rem;
 }
+
 .payment-badges {
   display: flex;
   flex-wrap: wrap;
@@ -2134,6 +2144,7 @@ dialog.bag-drawer::backdrop {
   padding: 0;
   list-style: none;
 }
+
 .payment-badges li {
   display: grid;
   place-items: center;
@@ -2146,47 +2157,58 @@ dialog.bag-drawer::backdrop {
   color: #182b70;
   font: 800 0.78rem/1 var(--font-body);
 }
+
 .payment-badges .payment-brand-amex {
   background: #2673aa;
   color: #fff;
   font-size: 0.65rem;
 }
+
 .payment-badges .payment-brand-apple {
   color: #111;
 }
+
 .payment-badges .payment-brand-discover {
   color: #333;
   font-size: 0.62rem;
 }
+
 .payment-badges .payment-brand-google {
   color: #4285f4;
 }
+
 .payment-badges .payment-brand-paypal {
   color: #164b8f;
   font-style: italic;
 }
+
 .payment-badges .payment-brand-shop {
   background: #6338f5;
   color: #fff;
 }
+
 .payment-circles {
   display: flex;
 }
+
 .payment-circles i {
   width: 1.2rem;
   height: 1.2rem;
   border-radius: 50%;
   background: #e91d38;
 }
+
 .payment-circles i + i {
   margin-left: -0.35rem;
   background: #f1a51d;
   mix-blend-mode: multiply;
 }
-@media (max-width: 600px) {
+
+@media (width <= 600px) {
   .payment-strip {
     padding-inline: 0.75rem;
   }
+
   .payment-badges {
     gap: 0.35rem;
   }
@@ -2199,15 +2221,18 @@ dialog.bag-drawer::backdrop {
   gap: 1rem;
   margin: 1rem 0;
 }
+
 .product-quantity > label {
   font-weight: 650;
 }
+
 .quantity-input-wrap {
   display: flex;
   align-items: center;
   border: 1px solid var(--color-line);
   background: var(--color-white);
 }
+
 .quantity-input-wrap button {
   width: 2.75rem;
   height: 2.75rem;
@@ -2216,21 +2241,25 @@ dialog.bag-drawer::backdrop {
   color: var(--color-ink);
   font-size: 1.25rem;
 }
+
 .quantity-input-wrap .quantity-input {
   width: 3rem;
   border: 0;
   text-align: center;
   appearance: textfield;
 }
+
 .quantity-input-wrap .quantity-input::-webkit-inner-spin-button,
 .quantity-input-wrap .quantity-input::-webkit-outer-spin-button {
   appearance: none;
   margin: 0;
 }
+
 .add-button .button-arrow {
   position: absolute;
   right: 1.1rem;
 }
+
 .checkout-product-line {
   display: grid;
   grid-template-columns: 5rem 1fr;
@@ -2239,12 +2268,14 @@ dialog.bag-drawer::backdrop {
   padding-block: 0.75rem;
   border-bottom: 1px solid var(--color-line);
 }
+
 .checkout-product-line img {
   width: 5rem;
   height: 5.8rem;
   object-fit: cover;
   background: var(--color-soft);
 }
+
 .checkout-product-line .checkout-product-meta {
   margin-top: 0.2rem;
 }
