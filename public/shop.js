@@ -30,7 +30,7 @@
     } catch {
       // Session storage is optional for the introduction.
     }
-    if (!dismissed) intro.showModal();
+    if (!dismissed) intro.show();
     const dismissIntro = () => {
       if (intro.open) intro.close();
       try {
