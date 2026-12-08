@@ -58,7 +58,7 @@ test("cart quantity controls update the total in all storefronts", async ({
       await page.getByRole("link", { name: "Enter the shop" }).click();
     }
     await page.locator("#bag-open").click();
-    const containerName = route === "/final.html" ? "cart" : "bag";
+    const containerName = "cart";
     const clearBag = page.getByRole("button", {
       name: `Empty demo ${containerName}`,
     });
@@ -136,7 +136,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
   );
   await expect(page.locator("#bag-toast")).toBeVisible();
   await expect(page.locator("#bag-toast-message")).toHaveText(
-    "Added a white T-shirt in size M to your demo cart.",
+    "Added 1 white T-shirt in size M to your demo cart.",
   );
   await page.getByRole("link", { name: "View demo cart" }).click();
   await expect(page.locator("#demo-bag")).toBeVisible();
@@ -310,7 +310,7 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   expect(savedState.bag).toEqual([]);
   expect(savedState.receipt).toMatchObject({
     reference,
-    totalCents: 5600,
+    totalCents: 7000,
     items: ["M", "M"],
   });
   expect(savedState.orders).toHaveLength(1);
@@ -436,6 +436,16 @@ test("keyboard: size controls and the demo cart work without a mouse", async ({
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
   await page.keyboard.press("Tab");
   await expect(page.locator("#size-chart summary")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "Decrease quantity" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#product-quantity")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "Increase quantity" }),
+  ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Add to demo cart", exact: true }),
