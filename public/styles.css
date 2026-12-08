@@ -2142,26 +2142,26 @@ dialog.bag-drawer::backdrop {
   color: #182b70;
   font: 800 0.78rem/1 var(--font-body);
 }
-.payment-badges li[aria-label="American Express"] {
+.payment-badges .payment-brand-amex {
   background: #2673aa;
   color: #fff;
   font-size: 0.65rem;
 }
-.payment-badges li[aria-label="Apple Pay"] {
+.payment-badges .payment-brand-apple {
   color: #111;
 }
-.payment-badges li[aria-label="Discover"] {
+.payment-badges .payment-brand-discover {
   color: #333;
   font-size: 0.62rem;
 }
-.payment-badges li[aria-label="Google Pay"] {
+.payment-badges .payment-brand-google {
   color: #4285f4;
 }
-.payment-badges li[aria-label="PayPal"] {
+.payment-badges .payment-brand-paypal {
   color: #164b8f;
   font-style: italic;
 }
-.payment-badges li[aria-label="Shop Pay"] {
+.payment-badges .payment-brand-shop {
   background: #6338f5;
   color: #fff;
 }
