@@ -6,10 +6,10 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Current stage
 
-- Stage: Review 2 storefront merged; Review 3 is adding a second functional design version for a comparable purchase.
-- Current feature: two visual storefront treatments using the same product, cart, checkout, and browser-local order history.
-- Status: live Version A is at [ors2222.github.io/is117-brand-studio](https://ors2222.github.io/is117-brand-studio/). Main-branch Pages and the Review 2 automated checks passed. Review 3 Version B is in the current pull request. The selected wordmark is learner-approved; the palette and broader visual direction remain under review. Real classmate feedback and learner keyboard/phone observations are still pending.
-- Next step: check the same demo purchase in both live versions, then have a classmate try them without coaching. Use actual feedback to choose a version and make/retest one meaningful improvement before closing issue #4.
+- Stage: both storefront versions are live; Review 4 feedback is recorded and its requested shop improvements are in open PR #11.
+- Current feature: the same shirt, size selector, cart, checkout, and browser-local order history are available in both visual directions.
+- Status: PR #11 proposes a non-blocking optional Version A intro with a brief animated wordmark (disabled for reduced-motion users), plus/minus cart quantity controls in both versions, and browser checks. Owner direction: lean on Version B's color and product focus while retaining some of Version A's motion and brand expression. Keep the intro skippable. The live pages have not changed until checks pass and PR #11 is published. Audience, exact garment, and product-fit assumptions remain unvalidated.
+- Next step: have the same classmate run an uncoached baseline in today's live A and B before PR #11 merges: restate the shopper story/check, buy size M × 2 with fictional data, and find the same reference/total after reload. After publication, ask them to repeat the same task and cart-quantity check in both updated versions. Record actual paths, pauses, totals, and preference in issue #4; keep it open until both runs and the retry are documented.
 - Detailed checkpoint record: [docs/reviews.md](docs/reviews.md).
 
 ## Product boundary

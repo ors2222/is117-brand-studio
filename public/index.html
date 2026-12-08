@@ -15,37 +15,6 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <dialog
-      class="welcome-intro"
-      id="welcome-intro"
-      aria-labelledby="welcome-title"
-      aria-describedby="welcome-copy"
-    >
-      <div class="welcome-intro-mark">
-        <img src="assets/wordmark.svg" alt="" width="220" height="46" />
-      </div>
-      <p class="welcome-kicker">A blank canvas for everyday ideas</p>
-      <h1 id="welcome-title">Make room for your point of view.</h1>
-      <p id="welcome-copy">One white tee. Your ideas do the talking.</p>
-      <div class="welcome-actions">
-        <button class="button button-primary" id="enter-store" type="button">
-          Enter store
-        </button>
-        <button class="welcome-skip" id="skip-intro" type="button">
-          Skip intro
-        </button>
-      </div>
-    </dialog>
-    <aside class="starter-notice" aria-label="Brand status">
-      <span
-        ><strong>Blank Theory / Creator direction.</strong> The visual layout is
-        in progress; the wordmark is learner-approved, and product views are
-        learner-supplied blank-shirt concept images.</span
-      >
-      <a href="styleguide.html"
-        >View the live guide <span aria-hidden="true">↗</span></a
-      >
-    </aside>
     <nav class="store-version-switch wrap" aria-label="A/B store comparison">
       <span class="store-version-label">Compare store versions</span>
       <a href="index.html" aria-current="page">Version A · Postmodernist</a>
@@ -126,6 +95,27 @@
     </header>
 
     <main id="main">
+      <section
+        class="welcome-intro wrap"
+        id="welcome-intro"
+        aria-labelledby="welcome-title"
+        aria-describedby="welcome-copy"
+      >
+        <div class="welcome-intro-mark">
+          <img src="assets/wordmark.svg" alt="" width="220" height="46" />
+        </div>
+        <p class="welcome-kicker">A blank canvas for everyday ideas</p>
+        <p class="welcome-headline" id="welcome-title">
+          Make room for your point of view.
+        </p>
+        <p id="welcome-copy">One white tee. Your ideas do the talking.</p>
+        <div class="welcome-actions">
+          <a class="button button-primary" href="#product-title"
+            >Shop the tee</a
+          >
+          <a class="welcome-skip" href="#product-title">Skip intro</a>
+        </div>
+      </section>
       <p id="storage-error" class="storage-error wrap" role="alert" hidden></p>
       <section class="product-section wrap" aria-labelledby="product-title">
         <div class="product-visual">
@@ -136,7 +126,7 @@
           </div>
           <div class="visual-label">
             <span id="view-label">01 / Front</span>
-            <span>White tee / concept views</span>
+            <span>White tee / front &amp; back</span>
           </div>
           <img
             id="shirt-gallery-image"
@@ -147,16 +137,10 @@
             height="1280"
             fetchpriority="high"
           />
-          <div class="image-caption">
-            <span
-              >Learner-supplied blank-shirt concept views; product details are
-              not verified.</span
-            ><span aria-hidden="true">↙</span>
-          </div>
           <div
             class="gallery-controls"
             role="group"
-            aria-label="Blank-shirt concept views"
+            aria-label="White T-shirt gallery"
           >
             <button
               class="gallery-view-button"
@@ -189,9 +173,7 @@
             A simple white tee that leaves room for your point of view.
           </p>
           <p class="muted product-description">
-            An individual point of view, in progress. These learner-supplied
-            images show a blank white shirt; they do not verify the exact
-            product, fit, materials, or care.
+            Product details, fit, materials, and care have not been confirmed.
           </p>
           <a class="brand-action" href="#product-form"
             >Choose your size <span aria-hidden="true">↘</span></a
@@ -242,8 +224,8 @@
             <details class="size-chart" id="size-chart">
               <summary>View shirt measurements</summary>
               <p class="field-help">
-                Learner-supplied chart, shown in inches. Measurements and
-                garment match have not been independently verified.
+                Sample chart in inches. Measurements and garment match have not
+                been independently verified.
               </p>
               <section
                 class="table-scroll"

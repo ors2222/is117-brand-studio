@@ -1,34 +1,70 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test.beforeEach(async ({ page }, testInfo) => {
-  if (testInfo.title.startsWith("welcome intro")) return;
-  await page.addInitScript(() => {
-    sessionStorage.setItem("blank-theory-intro-seen", "yes");
-  });
-});
-
-test("welcome intro opens, enters and skips with the keyboard", async ({
+test("Version A's introduction is non-blocking and skippable", async ({
   page,
 }) => {
   await page.goto("/");
   const intro = page.locator("#welcome-intro");
   await expect(intro).toBeVisible();
-  await expect(page.locator("#enter-store")).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(intro).toBeHidden();
+  await expect(page.locator("dialog#welcome-intro")).toHaveCount(0);
+  await expect(page.locator("#product-title")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Skip intro", exact: true }),
+  ).toHaveAttribute("href", "#product-title");
+  await page.getByRole("link", { name: "Skip intro", exact: true }).click();
+  await expect(page).toHaveURL(/#product-title$/);
+});
 
-  await page.evaluate(() => sessionStorage.clear());
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.reload();
-  await expect(intro).toBeVisible();
-  await expect(intro.locator(".welcome-intro-mark img")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
-  await page.locator("#skip-intro").focus();
-  await page.keyboard.press("Enter");
-  await expect(intro).toBeHidden();
+test("cart quantity controls update the total in both versions", async ({
+  page,
+}) => {
+  for (const route of ["/", "/version-b.html", "/final.html"]) {
+    await page.goto(route);
+    await page.locator("#bag-open").click();
+    const clearBag = page.getByRole("button", { name: "Empty demo bag" });
+    if (await clearBag.isEnabled()) await clearBag.click();
+    await page.getByRole("button", { name: "Close demo bag" }).click();
+
+    await page.locator('input[name="size"][value="M"]').check();
+    await page.getByRole("button", { name: "Add to demo bag" }).click();
+    await page.locator("#bag-open").click();
+    await page
+      .getByRole("button", {
+        name: "Add one more size M shirt to demo cart",
+      })
+      .click();
+    await expect(page.locator("#bag-items")).toContainText(
+      "Size M · Quantity 2",
+    );
+    await expect(page.locator("#bag-count")).toHaveText("2");
+    await expect(page.locator("#bag-total")).toHaveText(
+      "Fictional demo total: $56.00 USD",
+    );
+
+    await page
+      .getByRole("button", {
+        name: "Remove one size M shirt from demo cart",
+      })
+      .click();
+    await expect(page.locator("#bag-items")).toContainText(
+      "Size M · Quantity 1",
+    );
+    await expect(page.locator("#bag-total")).toHaveText(
+      "Fictional demo total: $28.00 USD",
+    );
+    await page
+      .getByRole("button", {
+        name: "Remove one size M shirt from demo cart",
+      })
+      .click();
+    await expect(page.locator("#bag-items li")).toHaveCount(0);
+    await expect(page.locator("#bag-count")).toHaveText("0");
+    await expect(page.locator("#bag-total")).toHaveText(
+      "Fictional demo total: $0.00 USD",
+    );
+    await expect(page.locator("#checkout-button")).toBeDisabled();
+  }
 });
 
 test("negative: adding without a size explains the problem and keeps the cart empty", async ({
@@ -80,7 +116,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
   );
   await expect(page.locator("#bag-items img")).toHaveAttribute(
     "alt",
-    "Front concept view of a white T-shirt",
+    "Front view of a white T-shirt",
   );
   await expect(page.locator("#bag-items img")).toHaveJSProperty(
     "naturalWidth",
@@ -361,7 +397,7 @@ test("keyboard: size controls and the demo cart work without a mouse", async ({
 }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
-  const skip = page.getByRole("link", { name: /skip/i });
+  const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await page.locator('input[name="size"][value="S"]').focus();
@@ -410,6 +446,7 @@ test("the selected brand direction remains shared by the storefront and live gui
 
 for (const route of [
   "/",
+  "/final.html",
   "/styleguide.html",
   "/studio.html",
   "/mission.html",
@@ -476,3 +513,109 @@ for (const route of [
     await expect(page.getByRole("main")).toBeVisible();
   });
 }
+
+test("mobile shoppers can use menus, cart, checkout, and order history in each storefront", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+
+  for (const route of ["/", "/version-b.html", "/final.html"]) {
+    await page.goto(route);
+    if (route === "/final.html") {
+      await expect(page.locator(".hybrid-intro")).toBeVisible();
+      await expect(page.locator("#product-title")).toBeVisible();
+      await page.getByRole("link", { name: "Skip intro and shop" }).click();
+      await expect(page).toHaveURL(/#product-section$/);
+    }
+    const assertNoHorizontalOverflow = async () => {
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      ).toBeTruthy();
+    };
+    await assertNoHorizontalOverflow();
+
+    await page.locator("#menu-toggle").click();
+    await page.getByRole("link", { name: "Mission statement" }).click();
+    await expect(page).toHaveURL(/mission\.html$/);
+    await assertNoHorizontalOverflow();
+    await page.locator("#menu-toggle").click();
+    await page.getByRole("link", { name: "FAQ", exact: true }).click();
+    await expect(page).toHaveURL(/faq\.html$/);
+    await assertNoHorizontalOverflow();
+    await page.locator("#menu-toggle").click();
+    await page.getByRole("link", { name: "Home", exact: true }).click();
+    await expect(page).toHaveURL(/index\.html$/);
+
+    // The menu returns Home to Version A, so restore B before checking its flow.
+    await page.goto(route);
+    await page.getByRole("button", { name: "Back view" }).click();
+    await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
+      "alt",
+      "Back view of a blank white T-shirt",
+    );
+    await page.getByRole("button", { name: "Front view" }).click();
+    await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
+      "alt",
+      "Front view of a blank white T-shirt",
+    );
+
+    await page
+      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .click();
+    await expect(page.locator("#size-error")).toBeVisible();
+    await page.locator('input[name="size"][value="M"]').check();
+    await page
+      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .click();
+    await page.reload();
+    await expect(page.locator("#bag-count")).toHaveText("1");
+    await assertNoHorizontalOverflow();
+
+    await page.locator("#bag-open").click();
+    await expect(page.locator("#demo-bag")).toBeVisible();
+    const drawerBounds = await page
+      .locator("#demo-bag")
+      .evaluate((dialog) => dialog.getBoundingClientRect().toJSON());
+    expect(drawerBounds.x).toBeGreaterThanOrEqual(0);
+    expect(drawerBounds.right).toBeLessThanOrEqual(375);
+    await page
+      .getByRole("button", { name: "Add one more size M shirt to demo cart" })
+      .click();
+    await expect(page.locator("#bag-total")).toHaveText(
+      "Fictional demo total: $56.00 USD",
+    );
+    await page.locator("#checkout-button").click();
+    await expect(page).toHaveURL(/checkout\.html$/);
+    await assertNoHorizontalOverflow();
+
+    await page.locator("#demo-zip").fill("12abc");
+    await page.getByRole("button", { name: "Continue to review" }).click();
+    await expect(page.locator("#checkout-shipping-step")).toBeVisible();
+    expect(
+      await page.locator("#demo-zip").evaluate((input) => input.validity.valid),
+    ).toBe(false);
+
+    await page.locator("#demo-zip").fill("07102");
+    await page.getByRole("button", { name: "Continue to review" }).click();
+    await expect(page.locator("#checkout-review-step")).toBeVisible();
+    await expect(page.locator("#review-total")).toHaveText(
+      "Fictional demo total: $56.00 USD",
+    );
+    await page.getByRole("button", { name: "Place demo order" }).click();
+    const reference = await page.locator("#receipt-reference").textContent();
+    const total = await page.locator("#receipt-total").textContent();
+    expect(reference).toMatch(/^BT-DEMO-/);
+    expect(total).toBe("$56.00 USD");
+
+    await page.reload();
+    await expect(page.locator("#receipt-reference")).toHaveText(reference);
+    await expect(page.locator("#receipt-total")).toHaveText(total);
+    await page.getByRole("link", { name: "View demo order history" }).click();
+    await expect(page).toHaveURL(/orders\.html$/);
+    await expect(page.locator("#order-history-list")).toContainText(reference);
+    await expect(page.locator("#order-history-list")).toContainText(total);
+    await assertNoHorizontalOverflow();
+  }
+});

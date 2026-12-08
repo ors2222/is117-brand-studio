@@ -19,34 +19,6 @@
     }
   };
 
-  const welcomeIntro = document.querySelector("#welcome-intro");
-  if (welcomeIntro) {
-    const enterStore = document.querySelector("#enter-store");
-    const skipIntro = document.querySelector("#skip-intro");
-    const introKey = "blank-theory-intro-seen";
-    const introSeen = (() => {
-      try {
-        return sessionStorage.getItem(introKey) === "yes";
-      } catch {
-        return true;
-      }
-    })();
-    if (!introSeen) {
-      welcomeIntro.showModal();
-      enterStore.focus();
-      const closeIntro = () => {
-        try {
-          sessionStorage.setItem(introKey, "yes");
-        } catch {
-          // The intro can still be dismissed when session storage is unavailable.
-        }
-        welcomeIntro.close();
-      };
-      enterStore.addEventListener("click", closeIntro);
-      skipIntro.addEventListener("click", closeIntro);
-    }
-  }
-
   const menu = document.querySelector("#store-menu");
   const menuToggle = document.querySelector("#menu-toggle");
   const menuClose = document.querySelector("#menu-close");
@@ -194,7 +166,9 @@
       renderHeaderCount();
       clearBag.disabled = state === null || state.bag.length === 0;
       checkoutButton.disabled = state === null || state.bag.length === 0;
-      bagTotal.textContent = `Fictional demo total: ${formatPrice.format(((state?.bag.length ?? 0) * priceCents) / 100)} USD`;
+      bagTotal.textContent = `Fictional demo total: ${formatPrice.format(
+        ((state?.bag.length ?? 0) * priceCents) / 100,
+      )} USD`;
       bagItems.replaceChildren();
 
       sizes.forEach((size) => {
@@ -204,7 +178,7 @@
         item.className = "bag-item-row";
         const thumbnail = document.createElement("img");
         thumbnail.src = "assets/white-tee-front.png";
-        thumbnail.alt = "Front concept view of a white T-shirt";
+        thumbnail.alt = "Front view of a white T-shirt";
         thumbnail.width = 72;
         thumbnail.height = 88;
         const details = document.createElement("div");
@@ -216,8 +190,47 @@
         selection.textContent = `Size ${size} · Quantity ${quantity}`;
         const price = document.createElement("p");
         price.className = "bag-item-price";
-        price.textContent = `${formatPrice.format(priceCents / 100)} each · ${formatPrice.format((priceCents * quantity) / 100)} subtotal`;
-        details.append(name, selection, price);
+        price.textContent = `${formatPrice.format(
+          priceCents / 100,
+        )} each · ${formatPrice.format(
+          (priceCents * quantity) / 100,
+        )} subtotal`;
+        const quantityControls = document.createElement("div");
+        quantityControls.className = "bag-quantity-controls";
+        quantityControls.setAttribute("role", "group");
+        quantityControls.setAttribute(
+          "aria-label",
+          `Quantity for size ${size}`,
+        );
+
+        const decrease = document.createElement("button");
+        decrease.type = "button";
+        decrease.className = "bag-quantity-button";
+        decrease.dataset.size = size;
+        decrease.dataset.bagDelta = "-1";
+        decrease.setAttribute(
+          "aria-label",
+          `Remove one size ${size} shirt from demo cart`,
+        );
+        decrease.textContent = "−";
+
+        const quantityLabel = document.createElement("span");
+        quantityLabel.className = "bag-quantity-value";
+        quantityLabel.textContent = `Quantity ${quantity}`;
+
+        const increase = document.createElement("button");
+        increase.type = "button";
+        increase.className = "bag-quantity-button";
+        increase.dataset.size = size;
+        increase.dataset.bagDelta = "1";
+        increase.setAttribute(
+          "aria-label",
+          `Add one more size ${size} shirt to demo cart`,
+        );
+        increase.textContent = "+";
+
+        quantityControls.append(decrease, quantityLabel, increase);
+        details.append(name, selection, price, quantityControls);
         item.append(thumbnail, details);
         bagItems.append(item);
       });
@@ -229,7 +242,9 @@
         bagStatus.textContent =
           "Your demo cart is empty. Choose a size to try it.";
       } else {
-        bagStatus.textContent = `Your demo cart has ${state.bag.length} ${state.bag.length === 1 ? "item" : "items"}.`;
+        bagStatus.textContent = `Your demo cart has ${state.bag.length} ${
+          state.bag.length === 1 ? "item" : "items"
+        }.`;
       }
     };
 
@@ -238,6 +253,45 @@
         control.disabled = true;
       });
     }
+
+    bagItems.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("button[data-bag-delta]");
+      if (!button || state === null) return;
+
+      const size = button.dataset.size;
+      const delta = Number(button.dataset.bagDelta);
+      if (!sizes.includes(size) || ![-1, 1].includes(delta)) return;
+
+      const nextBag = [...state.bag];
+      if (delta > 0) {
+        nextBag.push(size);
+      } else {
+        const index = nextBag.lastIndexOf(size);
+        if (index < 0) return;
+        nextBag.splice(index, 1);
+      }
+
+      const nextState = { ...state, bag: nextBag };
+      if (!saveState(nextState)) return;
+      state = nextState;
+      renderBag();
+
+      const quantity = state.bag.filter((item) => item === size).length;
+      bagStatus.textContent = quantity
+        ? `Size ${size} quantity changed to ${quantity}.`
+        : `Size ${size} removed from your demo cart.`;
+
+      const focusTarget = bagItems.querySelector(
+        `button[data-size="${size}"][data-bag-delta="${delta}"]`,
+      );
+      if (focusTarget) {
+        focusTarget.focus();
+      } else {
+        bagClose.focus();
+      }
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
