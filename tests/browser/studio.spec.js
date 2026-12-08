@@ -547,7 +547,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
     await page.locator("#menu-toggle").click();
     await page.getByRole("link", { name: "Home", exact: true }).click();
     await expect(page).toHaveURL(
-      route === "/final.html" ? /final\\.html$/ : /index\\.html$/,
+      route === "/final.html" ? /final\.html$/ : /index\.html$/,
     );
 
     // Reload the selected version before checking its product and cart.
