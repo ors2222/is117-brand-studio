@@ -16,18 +16,59 @@ test("Version A's introduction is non-blocking and skippable", async ({
   await expect(page).toHaveURL(/#product-title$/);
 });
 
-test("cart quantity controls update the total in both versions", async ({
+test("hybrid intro can be dismissed or entered", async ({ page }) => {
+  await page.goto("/final.html");
+  const intro = page.locator("#hybrid-intro");
+  await expect(intro).toBeVisible();
+  await expect(page.locator(".hybrid-intro-mark img")).toHaveAttribute(
+    "alt",
+    "Blank Theory",
+  );
+
+  await page.getByRole("button", { name: "Close brand introduction" }).click();
+  await expect(intro).toBeHidden();
+
+  await page.evaluate(() => {
+    sessionStorage.removeItem("blank-theory-hybrid-intro-dismissed");
+  });
+  await page.reload();
+  await expect(intro).toBeVisible();
+  await page.getByRole("link", { name: "Enter the shop" }).click();
+  await expect(intro).toBeHidden();
+  await expect(page).toHaveURL(/#product-section$/);
+});
+
+test("style guide and studio wordmarks return to the hybrid", async ({
+  page,
+}) => {
+  for (const route of ["/styleguide.html", "/studio.html"]) {
+    await page.goto(route);
+    await page.locator(".brand-link").click();
+    await expect(page).toHaveURL(/final\.html$/);
+    await expect(page.locator("#hybrid-intro")).toBeVisible();
+  }
+});
+
+test("cart quantity controls update the total in all storefronts", async ({
   page,
 }) => {
   for (const route of ["/", "/version-b.html", "/final.html"]) {
     await page.goto(route);
+    if (route === "/final.html") {
+      await page.getByRole("link", { name: "Enter the shop" }).click();
+    }
     await page.locator("#bag-open").click();
-    const clearBag = page.getByRole("button", { name: "Empty demo bag" });
+    const containerName = route === "/final.html" ? "cart" : "bag";
+    const clearBag = page.getByRole("button", {
+      name: `Empty demo ${containerName}`,
+    });
     if (await clearBag.isEnabled()) await clearBag.click();
-    await page.getByRole("button", { name: "Close demo bag" }).click();
+    await page
+      .getByRole("button", { name: `Close demo ${containerName}` })
+      .click();
 
     await page.locator('input[name="size"][value="M"]').check();
-    await page.getByRole("button", { name: "Add to demo bag" }).click();
+    await page.getByRole("button", { name: "Add to demo cart" }).click();
     await page.locator("#bag-open").click();
     await page
       .getByRole("button", {
@@ -72,7 +113,7 @@ test("negative: adding without a size explains the problem and keeps the cart em
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .getByRole("button", { name: "Add to demo cart", exact: true })
     .click();
   await expect(page.locator("#size-error")).toBeVisible();
   await expect(page.locator("#size-error")).not.toBeEmpty();
@@ -86,7 +127,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
   await page.goto("/");
   await page.locator('input[name="size"][value="M"]').check();
   await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .getByRole("button", { name: "Add to demo cart", exact: true })
     .click();
   await expect(page.locator("#bag-count")).toHaveText("1");
   await expect(page.locator("#bag-status")).toContainText("size M");
@@ -139,7 +180,7 @@ test("positive: shoppers can open the side bag, review items and prices, then em
 
   await page.locator('input[name="size"][value="XXL"]').check();
   await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .getByRole("button", { name: "Add to demo cart", exact: true })
     .click();
   await expect(page.locator("#bag-count")).toHaveText("2");
   await page.locator("#bag-open").click();
@@ -167,7 +208,7 @@ test("the cart survives reload and a new browser context until emptied", async (
   await page.goto("/");
   await page.locator('input[name="size"][value="L"]').check();
   await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .getByRole("button", { name: "Add to demo cart", exact: true })
     .click();
   await page.reload();
   await expect(page.locator("#bag-count")).toHaveText("1");
@@ -180,9 +221,6 @@ test("the cart survives reload and a new browser context until emptied", async (
   const savedState = await page.context().storageState();
   const reopenedContext = await browser.newContext({
     storageState: savedState,
-  });
-  await reopenedContext.addInitScript(() => {
-    sessionStorage.setItem("blank-theory-intro-seen", "yes");
   });
   try {
     const reopenedPage = await reopenedContext.newPage();
@@ -211,10 +249,10 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   await page.goto("/");
   await page.locator('input[name="size"][value="M"]').check();
   await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .getByRole("button", { name: "Add to demo cart", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .getByRole("button", { name: "Add to demo cart", exact: true })
     .click();
   await page.locator("#bag-open").click();
   await expect(page.locator("#demo-bag")).toBeVisible();
@@ -283,15 +321,7 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   expect(externalRequests).toEqual([]);
 
   await page.reload();
-  await expect(page.locator("#receipt-reference")).toHaveText(reference);
-  await expect(page.locator("#receipt-total")).toHaveText(total);
-  await expect(page.locator("#receipt-items")).toContainText(
-    "White T-shirt · Size M · Quantity 2 · $56.00",
-  );
-  await expect(page.locator("#receipt-message")).toContainText(
-    "Thank you for placing a demo order",
-  );
-  await expect(page.locator("#checkout-receipt")).toBeVisible();
+  await expect(page.locator("#checkout-receipt")).toBeHidden();
   await page.getByRole("link", { name: "View demo order history" }).click();
   await expect(page).toHaveURL(/orders\.html$/);
   await expect(page.locator("#order-history-list")).toContainText(reference);
@@ -307,7 +337,7 @@ test("demo checkout does not require a name or street address", async ({
   await page.goto("/");
   await page.locator('input[name="size"][value="S"]').check();
   await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .getByRole("button", { name: "Add to demo cart", exact: true })
     .click();
   await page.locator("#bag-open").click();
   await page.locator("#checkout-button").click();
@@ -408,7 +438,7 @@ test("keyboard: size controls and the demo cart work without a mouse", async ({
   await expect(page.locator("#size-chart summary")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("button", { name: "Add to demo bag", exact: true }),
+    page.getByRole("button", { name: "Add to demo cart", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#bag-count")).toHaveText("1");
@@ -524,7 +554,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
     if (route === "/final.html") {
       await expect(page.locator(".hybrid-intro")).toBeVisible();
       await expect(page.locator("#product-title")).toBeVisible();
-      await page.getByRole("link", { name: "Skip intro and shop" }).click();
+      await page.getByRole("link", { name: "Enter the shop" }).click();
       await expect(page).toHaveURL(/#product-section$/);
     }
     const assertNoHorizontalOverflow = async () => {
@@ -562,12 +592,12 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
     );
 
     await page
-      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .getByRole("button", { name: "Add to demo cart", exact: true })
       .click();
     await expect(page.locator("#size-error")).toBeVisible();
     await page.locator('input[name="size"][value="M"]').check();
     await page
-      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .getByRole("button", { name: "Add to demo cart", exact: true })
       .click();
     await page.reload();
     await expect(page.locator("#bag-count")).toHaveText("1");
@@ -610,8 +640,7 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
     expect(total).toBe("$56.00 USD");
 
     await page.reload();
-    await expect(page.locator("#receipt-reference")).toHaveText(reference);
-    await expect(page.locator("#receipt-total")).toHaveText(total);
+    await expect(page.locator("#checkout-receipt")).toBeHidden();
     await page.getByRole("link", { name: "View demo order history" }).click();
     await expect(page).toHaveURL(/orders\.html$/);
     await expect(page.locator("#order-history-list")).toContainText(reference);
