@@ -484,6 +484,58 @@ p + p {
   max-width: 430px;
 }
 
+.fabric-spec-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  max-width: 28rem;
+  margin-top: 1rem;
+  padding: 0.95rem 1.15rem 1rem 1.3rem;
+  overflow: hidden;
+  border: 1px solid #d7c9e1;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(199 166 255 / 25%), transparent 8rem),
+    linear-gradient(120deg, #fffaf2, #f6f0ff 72%, #edfbf5);
+  box-shadow: 0 0.45rem 1.2rem rgb(41 32 68 / 7%);
+}
+
+.fabric-spec-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.35rem;
+  background: linear-gradient(var(--color-accent), #c7a6ff 60%, #b7ffe7);
+  content: "";
+}
+
+.fabric-spec-label {
+  grid-column: 1 / -1;
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fabric-spec-card > strong {
+  font-size: clamp(0.95rem, 2vw, 1.08rem);
+  line-height: 1.3;
+}
+
+.fabric-spec-value {
+  justify-self: end;
+  border: 1px solid #d7c9e1;
+  border-radius: 999px;
+  padding: 0.35rem 0.6rem;
+  background: #fffdf8;
+  color: var(--color-accent-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .measurement-link {
   display: block;
   width: fit-content;
@@ -772,40 +824,122 @@ legend {
 .order-map-wrap {
   overflow: hidden;
   border-radius: 1.25rem;
-  background: #dff3ef;
+  border: 1px solid #d5dfd7;
+  background: #eaf1e9;
+}
+
+.order-map-ground {
+  fill: #edf2e9;
 }
 
 .order-map {
   display: block;
   width: 100%;
-  min-height: 12rem;
+  min-height: 15rem;
+  background: #eaf1e9;
 }
 
-.order-map-land {
-  fill: #fffaf3;
-  stroke: #c8b9d1;
-  stroke-width: 2;
-  stroke-linejoin: round;
+.order-map-park {
+  fill: #c6dfc4;
+  stroke: #a9c8aa;
+  stroke-width: 1.5;
 }
 
 .order-map-water {
-  stroke: #b8ded8;
+  fill: none;
+  stroke: #a9d9e8;
+  stroke-width: 34;
+  stroke-linecap: round;
+}
+
+.order-map-water-edge {
+  fill: none;
+  stroke: #d5edf0;
+  stroke-width: 42;
+  stroke-linecap: round;
+}
+
+.order-map-street-casing,
+.order-map-streets,
+.order-map-avenue-casing,
+.order-map-avenues {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.order-map-street-casing {
+  stroke: #d9ddd9;
+  stroke-width: 8;
+}
+
+.order-map-streets {
+  stroke: #fffdf8;
+  stroke-width: 5;
+}
+
+.order-map-avenue-casing {
+  stroke: #e6c77e;
+  stroke-width: 13;
+}
+
+.order-map-avenues {
+  stroke: #fff0be;
+  stroke-width: 8;
+}
+
+.order-map-district {
+  fill: none;
+  stroke: #86aa85;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.order-map-place-label {
+  fill: #60716b;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  font-family: inherit;
+}
+
+.order-map-road-label {
+  fill: #7f7662;
+  font-size: 8px;
+  font-weight: 650;
+  font-family: inherit;
+}
+
+.order-map-region {
+  fill: rgb(255 89 61 / 12%);
+  stroke: #ff785e;
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+}
+
+.order-map-marker-halo {
+  fill: rgb(255 89 61 / 20%);
+  stroke: #fffdf8;
   stroke-width: 2;
 }
 
-.order-map-marker circle:first-child {
+.order-map-pin {
   fill: #ff6d57;
-  stroke: #fffaf3;
-  stroke-width: 4;
+  stroke: #fffdf8;
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
 
 .order-map-marker-core {
-  fill: #292044;
+  fill: #fffdf8;
+  stroke: #a93224;
+  stroke-width: 1.5;
 }
 
 .order-map-label {
   fill: #655a70;
-  font-size: 10px;
+  font-size: 9px;
+  font-weight: 650;
   font-family: inherit;
 }
 
@@ -838,6 +972,14 @@ legend {
 
   .order-location-card {
     grid-template-columns: 1fr;
+  }
+
+  .fabric-spec-card {
+    grid-template-columns: 1fr;
+  }
+
+  .fabric-spec-value {
+    justify-self: start;
   }
 }
 
