@@ -62,12 +62,6 @@
   letter-spacing: 0.1em;
 }
 
-.version-b .brand-action {
-  border-bottom-width: 1px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .version-b .button-primary,
 .version-b .add-button {
   border-radius: 0;
@@ -91,10 +85,6 @@
 
 .version-b :focus-visible {
   outline-color: #167d76;
-}
-
-.version-b .product-facts {
-  border-top-color: #bcbcb6;
 }
 
 @media (width <= 800px) {
