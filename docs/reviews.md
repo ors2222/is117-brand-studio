@@ -62,7 +62,6 @@ After placing a fictional demo order, the receipt can show an approximate ZIP-ar
 
 After a demo checkout, the ZIP lookup sends only the five-digit ZIP to Zippopotam.us and displays the approximate returned city/state on an illustrative map with “queued for processing” prototype status. No ZIP or lookup coordinates are saved; this is not shipping, tracking, or a real order. Payment marks remain illustrative. GitHub CI [run #178](https://github.com/ors2222/is117-brand-studio/actions/runs/48202262416) passed; GitHub Pages [run #179](https://github.com/ors2222/is117-brand-studio/actions/runs/48202588100) published the merge. The classmate later completed that retry in class; details are recorded in the following final retest section.
 
-
 ## Final classroom retest and visual polish — PR #17
 
 The classmate tested the final hybrid on Omari's laptop in class. They reported checkout succeeded, the order remained in history after reload, the Blank Theory wordmark returned to the hybrid, and Versions A and B remained accessible. They also confirmed the ZIP-area lookup/map worked. This is peer-reported checkout evidence; the map illustration and fabric-detail card below are subsequent visual refinements.
