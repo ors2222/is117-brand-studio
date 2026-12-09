@@ -56,7 +56,6 @@ After placing a fictional demo order, the receipt can show an approximate ZIP-ar
 
 **Next peer check:** A retry request is on [issue #4](https://github.com/ors2222/is117-brand-studio/issues/4). The same classmate has been asked on issue #4 to use the published hybrid without coaching, exercise the ZIP-to-map receipt and order-history reload, confirm Blank Theory returns from checkout to the hybrid, and check the menu order and A/B access. Their post-PR #16 retry is pending; keep issue #4 open until they record it.
 
-
 ## December 9 finalized creator and checkout update — PR #16
 
 [PR #16](https://github.com/ors2222/is117-brand-studio/pull/16) is merged and published. The final hybrid keeps A and B available while routing the Blank Theory wordmark and returns from checkout, Style Guide, and Studio to the hybrid. The branded intro can be dismissed with X or continued through “Enter the shop”; the menu places Mission and FAQ before Style Guide and Studio. The product page presents “Color: White” with a swatch, price and font hierarchy, quantity controls, unchanged size chart, and owner-supplied heavyweight cotton jersey and fit guidance. The creator panel uses original rounded, motion-aware Blank Theory styling.
