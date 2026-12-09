@@ -40,12 +40,13 @@
           </button>
         </div>
         <nav class="store-menu-links" aria-label="Store menu">
-          <a href="final.html">Shop · Final hybrid</a
-          ><a href="styleguide.html">Style guide</a>
-          <a href="studio.html">Studio</a
-          ><a href="mission.html">Mission statement</a>
-          <a href="faq.html">FAQ</a><a href="index.html">Version A</a
-          ><a href="version-b.html">Version B</a>
+          <a href="final.html">Shop · Final hybrid</a>
+          <a href="mission.html">Mission statement</a>
+          <a href="faq.html">FAQ</a>
+          <a href="styleguide.html">Style guide</a>
+          <a href="studio.html">Studio</a>
+          <a href="index.html">Version A</a>
+          <a href="version-b.html">Version B</a>
         </nav>
       </dialog>
       <a class="brand-link" href="final.html" aria-label="Blank Theory home">
@@ -89,8 +90,10 @@
         <h1 id="checkout-title">Demo checkout.</h1>
         <p class="checkout-disclaimer">
           This is a classroom prototype. Do not enter real personal information.
-          Nothing is submitted to a server; the form fields are temporary and
-          are not saved. No payment, real order, or shipment will occur.
+          Name and street fields are temporary and never sent or saved. When you
+          continue, only the five-digit ZIP is sent to Zippopotam.us to find an
+          approximate city and state; it is not saved in order history. No
+          payment, real order, or shipment will occur.
         </p>
         <section
           id="checkout-empty"
@@ -112,8 +115,14 @@
             <h2 id="checkout-summary-title">Your demo items</h2>
             <ul id="checkout-items" class="bag-items"></ul>
             <p id="checkout-total" class="bag-total"></p>
-            <p id="delivery-estimate" class="field-help" role="status" aria-live="polite">
-              Enter a five-digit U.S. ZIP to preview its approximate area. This is not shipping tracking.
+            <p
+              id="delivery-estimate"
+              class="field-help"
+              role="status"
+              aria-live="polite"
+            >
+              Enter a five-digit U.S. ZIP to preview its approximate area. This
+              is not shipping tracking.
             </p>
           </section>
           <div class="checkout-card checkout-form">
@@ -130,8 +139,9 @@
               <section id="checkout-shipping-step">
                 <h2 tabindex="-1">Delivery details</h2>
                 <p class="field-help">
-                  Demo only. Use made-up information; these fields are not saved
-                  or sent. No payment details are requested.
+                  Demo only. Use made-up information. Name and street are not
+                  sent; continuing sends only the ZIP to Zippopotam.us for the
+                  approximate area preview. No payment details are requested.
                 </p>
                 <label for="demo-name">Name (optional, demo only)</label>
                 <input
@@ -163,7 +173,9 @@
                   required
                 />
                 <p id="zip-help" class="field-help">
-                  Use a made-up ZIP code for this prototype. It will be looked up with Zippopotam.us to show an approximate city and state; the ZIP is not saved in order history.
+                  Use a made-up ZIP code for this prototype. It will be looked
+                  up with Zippopotam.us to show an approximate city and state;
+                  the ZIP is not saved in order history.
                 </p>
                 <button
                   class="button button-primary"
@@ -206,24 +218,58 @@
           <div class="receipt-success-mark" aria-hidden="true">✓</div>
           <h2 id="receipt-title">Thank you for your demo order!</h2>
           <p id="receipt-message" role="status" aria-live="polite"></p>
-          <section class="order-location-card" id="order-location-card" aria-labelledby="order-location-title" hidden>
+          <section
+            class="order-location-card"
+            id="order-location-card"
+            aria-labelledby="order-location-title"
+            hidden
+          >
             <div class="order-location-copy">
               <p class="eyebrow">A little landmark for your order</p>
               <h3 id="order-location-title">Your ZIP area</h3>
               <p id="order-location-place" class="order-location-place"></p>
-              <p id="order-location-note" class="field-help">Approximate ZIP area only. ZIP codes can cover more than one place.</p>
-              <ol class="order-journey" aria-label="Demo order progress">
-                <li class="is-current">Placed</li><li>Processing next</li><li>Shipment not created</li>
+              <p id="order-location-note" class="field-help">
+                Approximate ZIP area only. ZIP codes can cover more than one
+                place.
+              </p>
+              <p id="order-journey-title" class="visually-hidden">
+                Demo order progress
+              </p>
+              <ol class="order-journey">
+                <li class="is-current">Placed</li>
+                <li>Processing next</li>
+                <li>Shipment not created</li>
               </ol>
             </div>
             <div class="order-map-wrap">
-              <svg class="order-map" id="order-map" viewBox="0 0 400 230" role="img" aria-label="Approximate U.S. ZIP area map">
-                <path class="order-map-land" d="M35 56 69 43 94 48 112 38 134 43 153 35 179 43 202 34 226 43 249 39 267 51 293 49 313 62 342 68 352 89 341 106 347 121 330 131 318 153 299 155 285 174 261 178 250 196 232 190 219 203 199 197 183 206 166 194 148 201 137 187 119 187 108 174 91 172 83 154 68 145 72 127 58 114 62 97 48 84Z"></path>
+              <svg
+                class="order-map"
+                id="order-map"
+                viewBox="0 0 400 230"
+                role="img"
+                aria-label="Approximate U.S. ZIP area map"
+              >
+                <path
+                  class="order-map-land"
+                  d="M35 56 69 43 94 48 112 38 134 43 153 35 179 43 202 34 226 43 249 39 267 51 293 49 313 62 342 68 352 89 341 106 347 121 330 131 318 153 299 155 285 174 261 178 250 196 232 190 219 203 199 197 183 206 166 194 148 201 137 187 119 187 108 174 91 172 83 154 68 145 72 127 58 114 62 97 48 84Z"
+                ></path>
                 <path class="order-map-water" d="M18 220H382"></path>
-                <g id="order-map-marker" class="order-map-marker" transform="translate(200 115)">
-                  <circle r="16"></circle><circle class="order-map-marker-core" r="5"></circle>
+                <g
+                  id="order-map-marker"
+                  class="order-map-marker"
+                  transform="translate(200 115)"
+                >
+                  <circle r="16"></circle>
+                  <circle class="order-map-marker-core" r="5"></circle>
                 </g>
-                <text class="order-map-label" x="200" y="222" text-anchor="middle">Approximate ZIP area · not live tracking</text>
+                <text
+                  class="order-map-label"
+                  x="200"
+                  y="222"
+                  text-anchor="middle"
+                >
+                  Approximate ZIP area · not live tracking
+                </text>
               </svg>
             </div>
           </section>
