@@ -584,19 +584,18 @@
       locationPlace.textContent = zipLocation.city + ", " + zipLocation.state;
       locationNote.textContent =
         "Approximate ZIP area from Zippopotam.us. ZIP codes can cover more than one place; this is not a shipping route or live tracking.";
-      const x = 35 + ((zipLocation.longitude + 125) / (125 - 66.9)) * 320;
-      const y = 42 + ((49.4 - zipLocation.latitude) / (49.4 - 24.5)) * 145;
-      locationMarker.setAttribute(
-        "transform",
-        "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")",
-      );
+      // The map is a stylized local-area tile, centered on the ZIP result.
+      // Only the returned city/state are geographic claims; the street shapes
+      // are decorative and must not imply street-level precision.
+      locationMarker.setAttribute("transform", "translate(200 105)");
       map.hidden = false;
       map.setAttribute(
         "aria-label",
-        "Illustrative map with an approximate marker for " +
+        "Illustrative local-area map centered on " +
           zipLocation.city +
           ", " +
-          zipLocation.state,
+          zipLocation.state +
+          "; street shapes are decorative, not live tracking",
       );
     };
 
