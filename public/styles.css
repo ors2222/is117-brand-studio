@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 10036)
-Total output lines: 2425
-
 /* Provisional tokens for the selected direction; the storefront and guide share them. */
 :root {
   --color-paper: #f7f4ef;
@@ -1179,7 +1176,14 @@ dialog.bag-drawer::backdrop {
 }
 
 .mission-statement {
-  max-width…36 tokens truncated…t {
+  max-width: 46rem;
+  margin-top: 2rem;
+  font-family: var(--font-accent);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.3;
+}
+
+.creative-prompt {
   max-width: 38rem;
   margin-top: 2.5rem;
   padding: 1.5rem;
@@ -2418,3 +2422,4 @@ dialog.bag-drawer::backdrop {
 .checkout-product-line .checkout-product-meta {
   margin-top: 0.2rem;
 }
+
