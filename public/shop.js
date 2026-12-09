@@ -44,7 +44,10 @@
     };
     introClose?.addEventListener("click", dismissIntro);
     introShop?.addEventListener("click", dismissIntro);
-    intro.addEventListener("close", rememberDismissal);
+    intro.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      dismissIntro();
+    });
     intro.addEventListener("click", (event) => {
       if (event.target === intro) dismissIntro();
     });
@@ -444,6 +447,11 @@
     const returnToShipping = document.querySelector("#return-to-shipping");
     const reviewItems = document.querySelector("#review-items");
     const reviewTotal = document.querySelector("#review-total");
+    const locationCard = document.querySelector("#order-location-card");
+    const locationPlace = document.querySelector("#order-location-place");
+    const locationNote = document.querySelector("#order-location-note");
+    const locationMarker = document.querySelector("#order-map-marker");
+    let zipLocation = null;
     const clearHistory = document.querySelector("#clear-order-history");
     let activeCheckoutStep = "shipping";
 
@@ -528,6 +536,70 @@
       reviewTotal.textContent = `Fictional demo total: ${formatPrice.format((state.bag.length * priceCents) / 100)} USD`;
     };
 
+    const lookupZipLocation = async (postalCode) => {
+      zipLocation = null;
+      estimate.textContent = "Looking up the approximate ZIP area…";
+      try {
+        const response = await fetch(
+          "https://api.zippopotam.us/us/" + encodeURIComponent(postalCode),
+          { headers: { Accept: "application/json" } },
+        );
+        if (!response.ok) throw new Error("ZIP lookup unavailable");
+        const data = await response.json();
+        const place = data.places?.[0];
+        const latitude = Number(place?.latitude);
+        const longitude = Number(place?.longitude);
+        if (
+          !place ||
+          !Number.isFinite(latitude) ||
+          !Number.isFinite(longitude)
+        ) {
+          throw new Error("ZIP lookup returned no mapped place");
+        }
+        zipLocation = {
+          city: place["place name"],
+          state: place["state abbreviation"] || place.state,
+          latitude,
+          longitude,
+        };
+        estimate.textContent =
+          "Approximate ZIP area found. No shipping estimate or tracking is provided.";
+      } catch {
+        estimate.textContent =
+          "The ZIP area lookup is unavailable right now. You can still complete this demo checkout.";
+      }
+    };
+
+    const renderOrderLocation = () => {
+      if (!locationCard) return;
+      locationCard.hidden = false;
+      const map = document.querySelector("#order-map");
+      if (!zipLocation) {
+        locationPlace.textContent = "Area lookup unavailable";
+        locationNote.textContent =
+          "The demo order is still recorded here. No map location or shipment tracking is available.";
+        map.hidden = true;
+        return;
+      }
+      locationPlace.textContent = zipLocation.city + ", " + zipLocation.state;
+      locationNote.textContent =
+        "Approximate ZIP area from Zippopotam.us. ZIP codes can cover more than one place; this is not a shipping route or live tracking.";
+      const x = 35 + ((zipLocation.longitude + 125) / (125 - 66.9)) * 320;
+      const y = 42 + ((49.4 - zipLocation.latitude) / (49.4 - 24.5)) * 145;
+      locationMarker.setAttribute(
+        "transform",
+        "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")",
+      );
+      map.hidden = false;
+      map.setAttribute(
+        "aria-label",
+        "Illustrative map with an approximate marker for " +
+          zipLocation.city +
+          ", " +
+          zipLocation.state,
+      );
+    };
+
     const setCheckoutStep = (step) => {
       activeCheckoutStep = step;
       const isShipping = step === "shipping";
@@ -570,13 +642,19 @@
     };
 
     zip.addEventListener("input", () => {
+      zipLocation = null;
       estimate.textContent = /^[0-9]{5}$/.test(zip.value)
-        ? "Illustrative delivery window: 5–7 business days. This is sample text only, not a carrier estimate or delivery promise."
-        : "Enter a five-digit sample ZIP to see the illustrative delivery window. No address lookup is made.";
+        ? "Select Continue to review to look up the approximate ZIP area. It is not a shipping estimate."
+        : "Enter a five-digit sample ZIP. No ZIP is saved in order history.";
     });
 
-    continueToReview.addEventListener("click", () => {
+    continueToReview.addEventListener("click", async () => {
       if (!checkoutForm.reportValidity()) return;
+      const postalCode = zip.value.trim();
+      if (!/^[0-9]{5}$/.test(postalCode)) return;
+      continueToReview.disabled = true;
+      await lookupZipLocation(postalCode);
+      continueToReview.disabled = false;
       renderReview();
       setCheckoutStep("review");
     });
@@ -614,8 +692,9 @@
       renderCheckout();
       setCheckoutStep("shipping");
       renderReceipt(
-        "Thank you for placing your demo order! No real order, payment, personal details, or shipment was created.",
+        "Your demo order is queued for processing. This is a prototype status—no real order, payment, personal details, or shipment was created.",
       );
+      renderOrderLocation();
     });
 
     clearHistory?.addEventListener("click", () => {
