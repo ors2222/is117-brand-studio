@@ -241,6 +241,23 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   page,
 }) => {
   const externalRequests = [];
+  await page.route("https://api.zippopotam.us/us/07102", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        places: [
+          {
+            "place name": "Newark",
+            state: "New Jersey",
+            "state abbreviation": "NJ",
+            latitude: "40.7357",
+            longitude: "-74.1724",
+          },
+        ],
+      }),
+    }),
+  );
   page.on("request", (request) => {
     if (new URL(request.url()).hostname !== "127.0.0.1") {
       externalRequests.push(request.url());
@@ -270,7 +287,7 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
 
   await page.locator("#demo-zip").fill("07102");
   await expect(page.locator("#delivery-estimate")).toContainText(
-    "5–7 business days",
+    "Select Continue to review",
   );
   await page.getByRole("button", { name: "Continue to review" }).click();
   await expect(page.locator("#checkout-shipping-step")).toBeHidden();
@@ -294,10 +311,17 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
     "White T-shirt · Size M · Quantity 2 · $70.00",
   );
   await expect(page.locator("#receipt-message")).toContainText(
-    "Thank you for placing your demo order",
+    "queued for processing",
   );
   await expect(page.locator("#receipt-message")).toContainText(
-    "No real order, payment, personal details, or shipment",
+    "no real order, payment, personal details, or shipment",
+  );
+  await expect(page.locator("#order-location-card")).toBeVisible();
+  await expect(page.locator("#order-location-place")).toHaveText("Newark, NJ");
+  await expect(page.locator("#order-map")).toBeVisible();
+  await expect(page.locator("#order-map-marker")).not.toHaveAttribute(
+    "transform",
+    "translate(200 115)",
   );
   const reference = await page.locator("#receipt-reference").textContent();
   const total = await page.locator("#receipt-total").textContent();
@@ -318,7 +342,10 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
   expect(JSON.stringify(savedState)).not.toContain("Sample Shopper");
   expect(JSON.stringify(savedState)).not.toContain("123 Example Street");
   expect(JSON.stringify(savedState)).not.toContain("07102");
-  expect(externalRequests).toEqual([]);
+  expect(externalRequests).toEqual([
+    "https://api.zippopotam.us/us/07102",
+    "https://api.zippopotam.us/us/07102",
+  ]);
 
   await page.reload();
   await expect(page.locator("#checkout-receipt")).toBeHidden();
@@ -334,6 +361,23 @@ test("demo checkout validates, reviews, and saves an order in browser history", 
 test("demo checkout does not require a name or street address", async ({
   page,
 }) => {
+  await page.route("https://api.zippopotam.us/us/*", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        places: [
+          {
+            "place name": "Newark",
+            state: "New Jersey",
+            "state abbreviation": "NJ",
+            latitude: "40.7357",
+            longitude: "-74.1724",
+          },
+        ],
+      }),
+    }),
+  );
   await page.goto("/");
   await page.locator('input[name="size"][value="S"]').check();
   await page
