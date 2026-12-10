@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Blank Theory hybrid storefront: Version B colors and product focus with a short, skippable brand introduction."
+      content="Blank Theory product page for the Statement Tee: product views, sizing, fit details, and fictional demo cart."
     />
-    <title>Blank Theory — Final hybrid storefront</title>
+    <title>The Statement Tee — Blank Theory</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="version-b.css?v=creator-stage-20261207-b" />
@@ -15,17 +15,8 @@
     <link rel="stylesheet" href="final.css" />
     <script src="shop.js" defer></script>
   </head>
-  <body class="version-b final-hybrid">
+  <body class="version-b final-hybrid product-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <nav
-      class="store-version-switch wrap"
-      aria-label="Compare storefront versions"
-    >
-      <span class="store-version-label">Store versions</span>
-      <a href="index.html">Version A</a>
-      <a href="version-b.html">Version B</a>
-      <a href="final.html" aria-current="page">Final hybrid</a>
-    </nav>
     <header class="site-header wrap">
       <button
         class="menu-toggle"
@@ -52,6 +43,7 @@
           </button>
         </div>
         <nav class="store-menu-links" aria-label="Store menu">
+          <a href="home.html">Home</a>
           <a href="final.html">Shop · Final hybrid</a>
           <a href="mission.html">Mission statement</a>
           <a href="faq.html">FAQ</a>
@@ -61,10 +53,7 @@
           <a href="version-b.html">Version B</a>
         </nav>
       </dialog>
-      <a
-        class="brand-link"
-        href="final.html"
-        aria-label="Blank Theory storefront home"
+      <a class="brand-link" href="home.html" aria-label="Blank Theory home"
         ><img
           class="wordmark"
           src="assets/wordmark.svg"
@@ -73,7 +62,7 @@
           height="36"
       /></a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link" href="final.html">Shop</a>
+        <a class="nav-link" href="home.html">Home</a>
       </nav>
       <a
         class="bag-link"
@@ -101,55 +90,6 @@
     </header>
 
     <main id="main">
-      <dialog
-        class="hybrid-intro"
-        id="hybrid-intro"
-        aria-labelledby="hybrid-intro-title"
-      >
-        <div class="hybrid-intro-scene" aria-hidden="true">
-          <div class="hybrid-orbit hybrid-orbit-one"></div>
-          <div class="hybrid-orbit hybrid-orbit-two"></div>
-          <img
-            class="hybrid-shirt-model"
-            src="assets/white-tee-front.png"
-            alt=""
-            width="420"
-            height="320"
-          />
-        </div>
-        <div class="hybrid-intro-mark">
-          <img
-            src="assets/intro-wordmark.svg"
-            alt="Blank Theory"
-            width="350"
-            height="72"
-          />
-        </div>
-        <button
-          class="hybrid-intro-close"
-          id="hybrid-intro-close"
-          type="button"
-          aria-label="Close brand introduction"
-        >
-          ×
-        </button>
-        <div class="hybrid-intro-copy">
-          <p class="eyebrow">A point of view, in motion</p>
-          <h1 id="hybrid-intro-title">Wear your point of view.</h1>
-          <p>
-            A small creative atmosphere for the people who make things. Then,
-            straight to the shirt.
-          </p>
-          <div class="hybrid-intro-actions">
-            <a
-              class="button button-primary hybrid-intro-shop"
-              href="#product-section"
-            >
-              Enter the shop <span aria-hidden="true">↘</span>
-            </a>
-          </div>
-        </div>
-      </dialog>
       <p id="storage-error" class="storage-error wrap" role="alert" hidden></p>
       <section
         id="product-section"
@@ -162,10 +102,8 @@
             <span class="panel panel-yellow"></span>
             <span class="panel panel-blue"></span>
           </div>
-          <div class="visual-label">
-            <span id="view-label">01 / Front</span>
-            <span>White tee / front &amp; back</span>
-          </div>
+          <div class="gallery-orbit gallery-orbit-one" aria-hidden="true"></div>
+          <div class="gallery-orbit gallery-orbit-two" aria-hidden="true"></div>
           <img
             id="shirt-gallery-image"
             class="shirt-image shirt-gallery-image"
@@ -175,11 +113,7 @@
             height="1280"
             fetchpriority="high"
           />
-          <div
-            class="gallery-controls"
-            role="group"
-            aria-label="White T-shirt gallery"
-          >
+          <div class="gallery-controls" role="group" aria-label="Product views">
             <button
               class="gallery-view-button"
               type="button"
@@ -196,18 +130,24 @@
             >
               Back view
             </button>
+            <button
+              class="gallery-view-button"
+              type="button"
+              data-view="model"
+              aria-pressed="false"
+            >
+              On model
+            </button>
           </div>
+          <p class="gallery-side-note">Tap a view<br />to turn the tee</p>
         </div>
         <div class="product-information">
           <p class="eyebrow">
             <span class="status-dot" aria-hidden="true"></span> Blank Theory
           </p>
-          <h1 id="product-title">
-            Turn your creativity into art and wear it as your
-            <em>statement.</em>
-          </h1>
+          <h1 id="product-title">The Statement Tee</h1>
           <p class="product-intro">
-            A simple white tee that leaves room for your point of view.
+            A clean canvas, cut with room to move. Made for your point of view.
           </p>
           <div class="fabric-spec-card" role="group" aria-label="Fabric weight">
             <span class="fabric-spec-label">Fabric / weight</span>
