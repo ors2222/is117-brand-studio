@@ -16,8 +16,8 @@ test("Version A's introduction is non-blocking and skippable", async ({
   await expect(page).toHaveURL(/#product-title$/);
 });
 
-test("hybrid intro can be dismissed or entered", async ({ page }) => {
-  await page.goto("/final.html");
+test("home intro can be dismissed or entered", async ({ page }) => {
+  await page.goto("/home.html");
   const intro = page.locator("#hybrid-intro");
   await expect(intro).toBeVisible();
   await expect(page.locator(".hybrid-intro-mark img")).toHaveAttribute(
@@ -35,16 +35,16 @@ test("hybrid intro can be dismissed or entered", async ({ page }) => {
   await expect(intro).toBeVisible();
   await page.getByRole("link", { name: "Enter the shop" }).click();
   await expect(intro).toBeHidden();
-  await expect(page).toHaveURL(/#product-section$/);
+  await expect(page).toHaveURL(/home\.html#home$/);
 });
 
-test("style guide and studio wordmarks return to the hybrid", async ({
+test("style guide and studio wordmarks return to the home page", async ({
   page,
 }) => {
   for (const route of ["/styleguide.html", "/studio.html"]) {
     await page.goto(route);
     await page.locator(".brand-link").click();
-    await expect(page).toHaveURL(/final\.html$/);
+    await expect(page).toHaveURL(/home\.html$/);
     await expect(page.locator("#hybrid-intro")).toBeVisible();
   }
 });
@@ -54,9 +54,6 @@ test("cart quantity controls update the total in all storefronts", async ({
 }) => {
   for (const route of ["/", "/version-b.html", "/final.html"]) {
     await page.goto(route);
-    if (route === "/final.html") {
-      await page.getByRole("link", { name: "Enter the shop" }).click();
-    }
     await page.locator("#bag-open").click();
     const containerName = "cart";
     const clearBag = page.getByRole("button", {
@@ -605,12 +602,6 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
 
   for (const route of ["/", "/version-b.html", "/final.html"]) {
     await page.goto(route);
-    if (route === "/final.html") {
-      await expect(page.locator(".hybrid-intro")).toBeVisible();
-      await expect(page.locator("#product-title")).toBeVisible();
-      await page.getByRole("link", { name: "Enter the shop" }).click();
-      await expect(page).toHaveURL(/#product-section$/);
-    }
     const assertNoHorizontalOverflow = async () => {
       expect(
         await page.evaluate(

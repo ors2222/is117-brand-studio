@@ -1,0 +1,35 @@
+[error] No parser could be inferred for file "C:\Users\omari\Documents\Codex\2026-12-06\an\format-temp\blank-theory-model.svg".
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 940" role="img" aria-labelledby="title desc">
+  <title id="title">Blank Theory oversized tee model illustration</title>
+  <desc id="desc">Original fashion illustration of a person wearing a roomy white T-shirt with dark relaxed trousers.</desc>
+  <defs>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#ded6eb"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#a96f52"/>
+      <stop offset="1" stop-color="#754634"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35274d"/>
+      <stop offset="1" stop-color="#211a32"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="362" cy="885" rx="190" ry="24" fill="#211a32" opacity=".18"/>
+  <path d="M278 665h164l25 197c-32 16-70 18-98 2l-8-111-11 111c-32 15-71 13-101-4l29-195Z" fill="url(#pants)"/>
+  <path d="M261 844c29 13 62 14 99 3l-2 55c-34 12-74 10-112-2l15-56Zm106 4c32 12 67 12 98 0l13 53c-36 15-75 14-109-1l-2-52Z" fill="#211a32"/>
+  <path d="M246 888c37 13 77 16 115 5 9 7 12 19 5 28-50 13-99 12-144-2-5-10 4-25 24-31Zm128 5c39 11 78 7 110-8 17 5 25 18 18 29-44 21-93 25-142 10-5-10 0-22 14-31Z" fill="#f7f1e8"/>
+  <path d="M267 177c14-43 50-67 92-67 46 0 83 28 97 74l-14 85H274l-7-92Z" fill="#211a32"/>
+  <path d="M287 154c10-39 40-61 72-61 38 0 70 28 73 68l-5 92-27 38h-75l-32-42-6-95Z" fill="url(#skin)"/>
+  <path d="M274 177c-2-48 34-91 87-94 43-3 82 26 91 70-18-4-33-16-44-32-24 23-72 36-133 32l-1 24Z" fill="#211a32"/>
+  <path d="M300 193c12-6 22-6 31 0M367 193c11-6 22-6 32 0" fill="none" stroke="#2b1b1a" stroke-width="5" stroke-linecap="round"/>
+  <path d="m348 200-7 27 12 3M322 247c18 11 40 11 58-1" fill="none" stroke="#59372c" stroke-width="4" stroke-linecap="round"/>
+  <path d="m321 265 2 55h71l-1-55" fill="url(#skin)"/>
+  <path d="M291 301c-44 8-78 23-109 50l-58 67 50 67 66-51 3 249c77 27 175 29 258 0l-2-249 68 51 50-68-60-66c-29-28-65-44-108-51l-50 39c-19 15-53 15-73 0l-35-38Z" fill="url(#shirt)" stroke="#d2c9dc" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m291 301 31 10 40 40 42-40 30-10 19 20-47 48c-26 20-64 20-89 0l-47-48 21-20Z" fill="#ded6eb" stroke="#c9bfd5" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M135 418c-6 36 1 91 24 121 9 11 23 13 32 2 8-10 6-25-4-36l-19-69-33-18Zm473 0c8 36 1 91-23 121-10 11-24 13-33 2-8-10-6-25 4-36l19-69 33-18Z" fill="url(#skin)"/>
+  <path d="M251 444c69 13 152 13 220 0M251 665c70 16 151 17 226 0" fill="none" stroke="#c4bacf" stroke-width="4" opacity=".75"/>
+  <path d="M265 678c50 13 148 17 200 0" fill="none" stroke="#f7f2fb" stroke-width="5" opacity=".75"/>
+  <circle cx="367" cy="374" r="6" fill="#e7f27a"/>
+</svg>

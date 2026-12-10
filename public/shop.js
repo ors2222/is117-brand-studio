@@ -135,22 +135,48 @@
     });
   };
 
+  renderHeaderCount();
+
   const galleryImage = document.querySelector("#shirt-gallery-image");
   const viewLabel = document.querySelector("#view-label");
   const galleryButtons = document.querySelectorAll(".gallery-view-button");
+  const galleryViews = {
+    front: {
+      src: "assets/white-tee-front.png",
+      alt: "Front view of a blank white T-shirt",
+      label: "Front view",
+    },
+    back: {
+      src: "assets/white-tee-back.png",
+      alt: "Back view of a blank white T-shirt",
+      label: "Back view",
+    },
+    model: {
+      src: "assets/blank-theory-model.svg",
+      alt: "Illustration of a model wearing the white tee with a relaxed, oversized baggy fit.",
+      label: "On model",
+    },
+  };
 
   galleryButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const view = button.dataset.view;
-      const isFront = view === "front";
-      galleryImage.src = `assets/white-tee-${view}.png`;
-      galleryImage.alt = `${isFront ? "Front" : "Back"} view of a blank white T-shirt`;
-      viewLabel.textContent = `0${isFront ? "1" : "2"} / ${isFront ? "Front" : "Back"}`;
+      const view = galleryViews[button.dataset.view];
+      if (!galleryImage || !view) return;
+      galleryImage.src = view.src;
+      galleryImage.alt = view.alt;
+      galleryImage.dataset.view = button.dataset.view;
+      if (viewLabel) viewLabel.textContent = view.label;
       galleryButtons.forEach((viewButton) => {
         viewButton.setAttribute("aria-pressed", String(viewButton === button));
       });
     });
   });
+
+  const requestedView = new URLSearchParams(window.location.search).get("view");
+  const requestedViewButton = Array.from(galleryButtons).find(
+    (button) => button.dataset.view === requestedView,
+  );
+  requestedViewButton?.click();
 
   const form = document.querySelector("#product-form");
   if (form) {
@@ -418,6 +444,9 @@
     });
 
     renderBag();
+    if (new URLSearchParams(window.location.search).get("openBag") === "true") {
+      openBag();
+    }
   } else {
     renderHeaderCount();
   }
