@@ -180,7 +180,10 @@
     galleryImage.dataset.view = view.key;
     if (viewLabel) viewLabel.textContent = view.label;
     galleryViewButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.view === view.key));
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.view === view.key),
+      );
     });
   };
 
@@ -194,7 +197,9 @@
 
   galleryViewButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const index = galleryViews.findIndex((view) => view.key === button.dataset.view);
+      const index = galleryViews.findIndex(
+        (view) => view.key === button.dataset.view,
+      );
       if (index >= 0) renderGalleryView(index);
     });
   });
