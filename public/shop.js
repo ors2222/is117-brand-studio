@@ -139,44 +139,61 @@
 
   const galleryImage = document.querySelector("#shirt-gallery-image");
   const viewLabel = document.querySelector("#view-label");
-  const galleryButtons = document.querySelectorAll(".gallery-view-button");
-  const galleryViews = {
-    front: {
+  const previousGalleryButton = document.querySelector("#gallery-prev");
+  const nextGalleryButton = document.querySelector("#gallery-next");
+  const galleryViews = [
+    {
+      key: "front",
       src: "assets/white-tee-front.png",
       alt: "Front view of a blank white T-shirt",
       label: "Front view",
     },
-    back: {
+    {
+      key: "back",
       src: "assets/white-tee-back.png",
       alt: "Back view of a blank white T-shirt",
       label: "Back view",
     },
-    model: {
-      src: "assets/blank-theory-model.svg",
-      alt: "Illustration of a model wearing the white tee with a relaxed, oversized baggy fit.",
-      label: "On model",
+    {
+      key: "model-one",
+      src: "https://images.pexels.com/photos/18301882/pexels-photo-18301882/free-photo-of-young-brunette-man-in-loose-white-long-sleeved-t-shirt.jpeg?auto=compress&cs=tinysrgb&w=900&h=1350",
+      alt: "A model wearing a roomy plain white T-shirt in a relaxed streetwear fit.",
+      label: "Model 1",
     },
+    {
+      key: "model-two",
+      src: "https://images.pexels.com/photos/10159280/pexels-photo-10159280.jpeg?auto=compress&cs=tinysrgb&w=900&h=1350",
+      alt: "A second model wearing a roomy white T-shirt in a studio portrait.",
+      label: "Model 2",
+    },
+  ];
+
+  let activeGalleryIndex = 0;
+
+  const renderGalleryView = (index) => {
+    if (!galleryImage) return;
+    activeGalleryIndex = (index + galleryViews.length) % galleryViews.length;
+    const view = galleryViews[activeGalleryIndex];
+    galleryImage.src = view.src;
+    galleryImage.alt = view.alt;
+    galleryImage.dataset.view = view.key;
+    if (viewLabel) viewLabel.textContent = view.label;
   };
 
-  galleryButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const view = galleryViews[button.dataset.view];
-      if (!galleryImage || !view) return;
-      galleryImage.src = view.src;
-      galleryImage.alt = view.alt;
-      galleryImage.dataset.view = button.dataset.view;
-      if (viewLabel) viewLabel.textContent = view.label;
-      galleryButtons.forEach((viewButton) => {
-        viewButton.setAttribute("aria-pressed", String(viewButton === button));
-      });
-    });
+  previousGalleryButton?.addEventListener("click", () => {
+    renderGalleryView(activeGalleryIndex - 1);
+  });
+
+  nextGalleryButton?.addEventListener("click", () => {
+    renderGalleryView(activeGalleryIndex + 1);
   });
 
   const requestedView = new URLSearchParams(window.location.search).get("view");
-  const requestedViewButton = Array.from(galleryButtons).find(
-    (button) => button.dataset.view === requestedView,
+  const requestedViewKey = requestedView === "model" ? "model-one" : requestedView;
+  const requestedViewIndex = galleryViews.findIndex(
+    (view) => view.key === requestedViewKey,
   );
-  requestedViewButton?.click();
+  if (requestedViewIndex >= 0) renderGalleryView(requestedViewIndex);
 
   const form = document.querySelector("#product-form");
   if (form) {
