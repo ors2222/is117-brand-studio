@@ -189,7 +189,8 @@
   });
 
   const requestedView = new URLSearchParams(window.location.search).get("view");
-  const requestedViewKey = requestedView === "model" ? "model-one" : requestedView;
+  const requestedViewKey =
+    requestedView === "model" ? "model-one" : requestedView;
   const requestedViewIndex = galleryViews.findIndex(
     (view) => view.key === requestedViewKey,
   );
