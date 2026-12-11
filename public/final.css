@@ -806,7 +806,7 @@
   padding: 0.5rem;
   border-radius: 999px;
   background: #fff8ed;
-  clip-path: none;
+  opacity: 1;
   transform: translateX(-50%);
 }
 
