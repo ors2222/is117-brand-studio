@@ -107,45 +107,32 @@
           <img
             id="shirt-gallery-image"
             class="shirt-image shirt-gallery-image"
+            data-view="front"
             src="assets/white-tee-front.png"
             alt="Front view of a blank white T-shirt"
             width="1680"
             height="1280"
             fetchpriority="high"
           />
-          <div class="gallery-controls" role="group" aria-label="Product views">
+          <div class="gallery-controls" role="group" aria-label="Product image navigation">
             <button
-              class="gallery-view-button"
+              class="gallery-arrow"
+              id="gallery-prev"
               type="button"
-              data-view="front"
-              aria-pressed="true"
+              aria-label="Previous product image"
             >
-              Front view
+              <span aria-hidden="true">←</span>
             </button>
             <button
-              class="gallery-view-button"
+              class="gallery-arrow"
+              id="gallery-next"
               type="button"
-              data-view="back"
-              aria-pressed="false"
+              aria-label="Next product image"
             >
-              Back view
-            </button>
-            <button
-              class="gallery-view-button"
-              type="button"
-              data-view="model"
-              aria-pressed="false"
-            >
-              On model
+              <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p class="gallery-side-note">Tap a view<br />to turn the tee</p>
-        </div>
-        <div class="product-information">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Blank Theory
-          </p>
-          <h1 id="product-title">The Statement Tee</h1>
+          <p class="gallery-view-label" id="view-label" aria-live="polite">Front view</p>          <h1 id="product-title">The Statement Tee</h1>
           <p class="product-intro">
             A clean canvas, cut with room to move. Made for your point of view.
           </p>
