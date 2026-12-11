@@ -909,7 +909,7 @@
   }
 
   .product-page .shirt-gallery-image[data-view="model-one"],
-.product-page .shirt-gallery-image[data-view="model-two"] {
+  .product-page .shirt-gallery-image[data-view="model-two"] {
     height: 64vh;
     max-height: 64vh;
   }
@@ -956,7 +956,7 @@
   }
 
   .product-page .shirt-gallery-image[data-view="model-one"],
-.product-page .shirt-gallery-image[data-view="model-two"] {
+  .product-page .shirt-gallery-image[data-view="model-two"] {
     height: 52vh;
     max-height: 52vh;
   }
