@@ -805,6 +805,7 @@
   transform: translateX(-50%);
   backdrop-filter: blur(8px);
 }
+
 .product-page .product-information {
   padding: clamp(1.4rem, 3vw, 2.8rem);
   border: 1px solid #e2d6f0;
