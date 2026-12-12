@@ -424,7 +424,7 @@ test("the left menu works with keyboard and opens Home, Mission, and FAQ pages",
 test("the product page exposes the supplied measurement chart and working shirt views", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/final.html");
   await expect(
     page.getByRole("link", {
       name: "Compare measurements before choosing",
