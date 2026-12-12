@@ -178,7 +178,6 @@
     galleryImage.alt = view.alt;
     galleryImage.dataset.view = view.key;
     if (viewLabel) viewLabel.textContent = view.label;
-
   };
 
   previousGalleryButton?.addEventListener("click", () => {
