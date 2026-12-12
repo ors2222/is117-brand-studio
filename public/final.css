@@ -836,12 +836,21 @@
 }
 
 .product-page .product-information {
+  --color-paper: #fffaf2;
+  --color-ink: #29203e;
+  --color-muted: #625b70;
+  --color-line: #ded2f1;
+
   padding: clamp(1.4rem, 3vw, 2.8rem);
   border: 1px solid #e2d6f0;
   border-radius: 2rem;
   background: #fffaf2;
   box-shadow: 0 1.2rem 2.8rem rgb(12 7 22 / 28%);
   color: #29203e;
+}
+
+.product-page .product-information .add-button {
+  color: #fff8ed;
 }
 
 .version-b.final-hybrid.product-page .product-information h1 {
