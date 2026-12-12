@@ -141,7 +141,6 @@
   const viewLabel = document.querySelector("#view-label");
   const previousGalleryButton = document.querySelector("#gallery-prev");
   const nextGalleryButton = document.querySelector("#gallery-next");
-  const galleryViewButtons = document.querySelectorAll(".gallery-view-button");
   const galleryViews = [
     {
       key: "front",
@@ -179,12 +178,7 @@
     galleryImage.alt = view.alt;
     galleryImage.dataset.view = view.key;
     if (viewLabel) viewLabel.textContent = view.label;
-    galleryViewButtons.forEach((button) => {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.view === view.key),
-      );
-    });
+
   };
 
   previousGalleryButton?.addEventListener("click", () => {
@@ -193,15 +187,6 @@
 
   nextGalleryButton?.addEventListener("click", () => {
     renderGalleryView(activeGalleryIndex + 1);
-  });
-
-  galleryViewButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const index = galleryViews.findIndex(
-        (view) => view.key === button.dataset.view,
-      );
-      if (index >= 0) renderGalleryView(index);
-    });
   });
 
   const requestedView = new URLSearchParams(window.location.search).get("view");
