@@ -476,7 +476,7 @@ test("the product page exposes the supplied measurement chart and working shirt 
   );
   await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
     "src",
-    /39457678/,
+    /15241179/,
   );
 });
 

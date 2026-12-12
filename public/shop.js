@@ -159,8 +159,8 @@
     },
     {
       key: "model-two",
-      src: "https://images.pexels.com/photos/39457678/pexels-photo-39457678.jpeg?auto=compress&cs=tinysrgb&w=900&h=1350",
-      alt: "A second model wearing a plain oversized white T-shirt in a clean studio portrait.",
+      src: "https://images.pexels.com/photos/15241179/pexels-photo-15241179.jpeg?auto=compress&cs=tinysrgb&w=900&h=1350",
+      alt: "A second model wearing a white T-shirt against softly lit purple studio colors.",
     },
   ];
 
