@@ -138,7 +138,6 @@
   renderHeaderCount();
 
   const galleryImage = document.querySelector("#shirt-gallery-image");
-  const viewLabel = document.querySelector("#view-label");
   const previousGalleryButton = document.querySelector("#gallery-prev");
   const nextGalleryButton = document.querySelector("#gallery-next");
   const galleryViewButtons = document.querySelectorAll(".gallery-view-button");
@@ -147,25 +146,21 @@
       key: "front",
       src: "assets/white-tee-front.png",
       alt: "Front view of a blank white T-shirt",
-      label: "Front view",
     },
     {
       key: "back",
       src: "assets/white-tee-back.png",
       alt: "Back view of a blank white T-shirt",
-      label: "Back view",
     },
     {
       key: "model-one",
       src: "https://images.pexels.com/photos/18301882/pexels-photo-18301882/free-photo-of-young-brunette-man-in-loose-white-long-sleeved-t-shirt.jpeg?auto=compress&cs=tinysrgb&w=900&h=1350",
       alt: "A model wearing a roomy plain white T-shirt in a relaxed streetwear fit.",
-      label: "Model 1",
     },
     {
       key: "model-two",
-      src: "https://images.pexels.com/photos/10159280/pexels-photo-10159280.jpeg?auto=compress&cs=tinysrgb&w=900&h=1350",
-      alt: "A second model wearing a roomy white T-shirt in a studio portrait.",
-      label: "Model 2",
+      src: "https://images.pexels.com/photos/39457678/pexels-photo-39457678.jpeg?auto=compress&cs=tinysrgb&w=900&h=1350",
+      alt: "A second model wearing a plain oversized white T-shirt in a clean studio portrait.",
     },
   ];
 
@@ -178,7 +173,6 @@
     galleryImage.src = view.src;
     galleryImage.alt = view.alt;
     galleryImage.dataset.view = view.key;
-    if (viewLabel) viewLabel.textContent = view.label;
     galleryViewButtons.forEach((button) => {
       button.setAttribute(
         "aria-pressed",
