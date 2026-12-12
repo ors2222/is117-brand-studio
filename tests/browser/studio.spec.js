@@ -637,7 +637,9 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
         "alt",
         "Back view of a blank white T-shirt",
       );
-      await page.getByRole("button", { name: "Previous product image" }).click();
+      await page
+        .getByRole("button", { name: "Previous product image" })
+        .click();
     } else {
       await page.getByRole("button", { name: "Back view" }).click();
       await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
