@@ -449,7 +449,7 @@ test("the product page exposes the supplied measurement chart and working shirt 
   );
   await expect(page.locator(".shirt-image")).toHaveCSS(
     "background-color",
-    "rgb(0, 0, 0)",
+    "rgba(0, 0, 0, 0)",
   );
   await expect(page.locator(".gallery-arrow")).toHaveCount(2);
   await page.getByRole("button", { name: "Next product image" }).click();
