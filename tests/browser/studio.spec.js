@@ -451,16 +451,22 @@ test("the product page exposes the supplied measurement chart and working shirt 
     "background-color",
     "rgb(0, 0, 0)",
   );
-  await expect(page.locator(".gallery-view-button")).toHaveCount(2);
-  await page.getByRole("button", { name: "Back view" }).click();
+  await expect(page.locator(".gallery-arrow")).toHaveCount(2);
+  await page.getByRole("button", { name: "Next product image" }).click();
   await expect(page.locator(".shirt-image")).toHaveAttribute(
     "alt",
     "Back view of a blank white T-shirt",
   );
-  await expect(page.getByRole("button", { name: "Back view" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
+  await page.getByRole("button", { name: "Previous product image" }).click();
+  await expect(page.locator(".shirt-image")).toHaveAttribute(
+    "alt",
+    "Front view of a blank white T-shirt",
   );
+  await page.getByRole("button", { name: "Next product image" }).click();
+  await page.getByRole("button", { name: "Next product image" }).click();
+  await expect(page.locator("#view-label")).toHaveText("Model 1");
+  await page.getByRole("button", { name: "Next product image" }).click();
+  await expect(page.locator("#view-label")).toHaveText("Model 2");
 });
 
 test("keyboard: size controls and the demo cart work without a mouse", async ({
@@ -625,12 +631,21 @@ test("mobile shoppers can use menus, cart, checkout, and order history in each s
 
     // Return to the comparison route before checking its version-specific flow.
     await page.goto(route);
-    await page.getByRole("button", { name: "Back view" }).click();
-    await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
-      "alt",
-      "Back view of a blank white T-shirt",
-    );
-    await page.getByRole("button", { name: "Front view" }).click();
+    if (route === "/final.html") {
+      await page.getByRole("button", { name: "Next product image" }).click();
+      await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
+        "alt",
+        "Back view of a blank white T-shirt",
+      );
+      await page.getByRole("button", { name: "Previous product image" }).click();
+    } else {
+      await page.getByRole("button", { name: "Back view" }).click();
+      await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
+        "alt",
+        "Back view of a blank white T-shirt",
+      );
+      await page.getByRole("button", { name: "Front view" }).click();
+    }
     await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
       "alt",
       "Front view of a blank white T-shirt",
