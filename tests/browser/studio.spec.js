@@ -464,9 +464,20 @@ test("the product page exposes the supplied measurement chart and working shirt 
   );
   await page.getByRole("button", { name: "Next product image" }).click();
   await page.getByRole("button", { name: "Next product image" }).click();
-  await expect(page.locator("#view-label")).toHaveText("Model 1");
+  await expect(page.locator("#view-label")).toHaveCount(0);
+  await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
+    "data-view",
+    "model-one",
+  );
   await page.getByRole("button", { name: "Next product image" }).click();
-  await expect(page.locator("#view-label")).toHaveText("Model 2");
+  await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
+    "data-view",
+    "model-two",
+  );
+  await expect(page.locator("#shirt-gallery-image")).toHaveAttribute(
+    "src",
+    /39457678/,
+  );
 });
 
 test("keyboard: size controls and the demo cart work without a mouse", async ({
