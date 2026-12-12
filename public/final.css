@@ -805,6 +805,7 @@
   transform: translateX(-50%);
   backdrop-filter: blur(8px);
 }
+
 .product-page .product-information {
   padding: clamp(1.4rem, 3vw, 2.8rem);
   border: 1px solid #e2d6f0;
@@ -909,7 +910,7 @@
   }
 
   .product-page .shirt-gallery-image[data-view="model-one"],
-.product-page .shirt-gallery-image[data-view="model-two"] {
+  .product-page .shirt-gallery-image[data-view="model-two"] {
     height: 64vh;
     max-height: 64vh;
   }
@@ -956,7 +957,7 @@
   }
 
   .product-page .shirt-gallery-image[data-view="model-one"],
-.product-page .shirt-gallery-image[data-view="model-two"] {
+  .product-page .shirt-gallery-image[data-view="model-two"] {
     height: 52vh;
     max-height: 52vh;
   }
