@@ -675,8 +675,8 @@
   border: 1px solid rgb(255 255 255 / 24%);
   border-radius: 2.2rem;
   background:
-    radial-gradient(ellipse at 53% 38%, #7654a0, transparent 47%),
-    linear-gradient(145deg, #33204f, #20182f);
+    radial-gradient(ellipse at 53% 38%, #543078, transparent 48%),
+    linear-gradient(145deg, #241337, #130d20);
   box-shadow: 0 1.2rem 3rem rgb(37 23 56 / 18%);
 }
 
@@ -748,6 +748,11 @@
 
 .product-page .gallery-controls {
   position: absolute;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   z-index: 3;
   top: 50%;
   right: 0;
@@ -762,15 +767,16 @@
 
 .product-page .gallery-arrow {
   display: grid;
-  width: clamp(2.8rem, 5vw, 3.5rem);
+  width: 2.5rem;
+  min-height: 2.75rem;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid rgb(255 248 237 / 42%);
-  border-radius: 50%;
-  background: #e7f27a;
-  box-shadow: 0 0.35rem 1rem rgb(11 6 18 / 25%);
-  color: #29203e;
-  font-size: 1.45rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #e7f27a;
+  font-size: 1.25rem;
   font-weight: 800;
   pointer-events: auto;
   transition:
@@ -780,30 +786,13 @@
 
 .product-page .gallery-arrow:hover {
   transform: scale(1.08);
-  background: #f1f79e;
+  background: transparent;
+  color: #fff8ed;
 }
 
 .product-page .gallery-arrow:focus-visible {
   outline: 3px solid #fff8ed;
   outline-offset: 3px;
-}
-
-.product-page .gallery-view-label {
-  position: absolute;
-  z-index: 3;
-  bottom: 1rem;
-  left: 50%;
-  margin: 0;
-  padding: 0.55rem 1rem;
-  border: 1px solid rgb(255 248 237 / 30%);
-  border-radius: 999px;
-  background: rgb(41 32 62 / 82%);
-  color: #fff8ed;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  transform: translateX(-50%);
-  backdrop-filter: blur(8px);
 }
 
 .product-page .product-information {
@@ -948,12 +937,14 @@
   .product-page .gallery-controls {
     right: 0;
     left: 0;
-    width: auto;
-    padding-inline: 0.4rem;
+    width: 100%;
+    padding: 0;
   }
 
   .product-page .gallery-arrow {
-    width: 2.75rem;
+    width: 2.35rem;
+    min-height: 2.75rem;
+    font-size: 1.15rem;
   }
 
   .product-page .shirt-gallery-image[data-view="model-one"],
