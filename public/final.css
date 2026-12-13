@@ -252,19 +252,48 @@
 
 /* Blank Theory home and shoppable product detail */
 .store-home {
-  --color-paper: #f6f0ff;
+  --color-paper: #28163f;
   --color-cream: #fff9ed;
+  --color-ink: #fff8ed;
+  --color-muted: #d7c9e8;
+  --color-line: rgb(255 248 237 / 25%);
   --color-accent: #e7f27a;
   --color-accent-deep: #5b2e96;
   --color-soft: #ece4ff;
 
+  color: #fff8ed;
   background:
     radial-gradient(
       ellipse at 8% 12%,
-      rgb(231 242 122 / 22%),
-      transparent 24rem
+      rgb(113 72 157 / 30%),
+      transparent 30rem
     ),
-    var(--color-paper);
+    linear-gradient(155deg, #311b4d, var(--color-paper) 56%, #1d122f);
+}
+
+.product-page {
+  --color-paper: #28163f;
+  --color-ink: #fff8ed;
+  --color-muted: #625b70;
+  --color-line: rgb(255 248 237 / 25%);
+
+  color: #fff8ed;
+  background:
+    radial-gradient(
+      ellipse at 10% 4%,
+      rgb(111 69 155 / 28%),
+      transparent 30rem
+    ),
+    linear-gradient(155deg, #311b4d, #1d122f 72%);
+}
+
+.store-home .home-hero {
+  color: #29203e;
+}
+
+.store-home .site-header .wordmark,
+.product-page .site-header .wordmark {
+  filter: brightness(0) invert(1);
 }
 
 .store-home .site-header,
@@ -482,11 +511,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   overflow: hidden;
-  border: 1px solid #ded2f1;
+  border: 1px solid #c3a4e4;
   border-radius: 2rem;
-  background: #fffaf2;
-  box-shadow: 0 1rem 3rem rgb(41 32 62 / 11%);
-  color: inherit;
+  background: linear-gradient(135deg, #f8f1ff, #ece1ff);
+  box-shadow: 0 1rem 3rem rgb(15 8 26 / 24%);
+  color: #29203e;
   text-decoration: none;
   transition:
     transform 200ms ease,
@@ -505,8 +534,13 @@
   place-items: end center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 35%, #72529d, transparent 48%),
-    linear-gradient(155deg, #40285f, #211a32);
+    radial-gradient(
+      ellipse at 50% 32%,
+      #a3479f 0%,
+      #5c347e 43%,
+      transparent 73%
+    ),
+    linear-gradient(155deg, #392151, #20142f);
 }
 
 .final-hybrid.store-home .home-product-art::before,
@@ -535,7 +569,9 @@
   width: min(87%, 430px);
   height: 450px;
   object-fit: contain;
-  object-position: bottom center;
+  object-position: center;
+  border-radius: 999px 999px 1.4rem 1.4rem;
+  mix-blend-mode: screen;
   filter: drop-shadow(0 1.4rem 1.2rem rgb(0 0 0 / 30%));
 }
 
@@ -746,6 +782,10 @@
   mix-blend-mode: normal;
 }
 
+.product-page .shirt-gallery-image[data-view="model-two"] {
+  mix-blend-mode: screen;
+}
+
 .product-page .gallery-controls {
   position: absolute;
   width: 100%;
@@ -796,11 +836,21 @@
 }
 
 .product-page .product-information {
+  --color-paper: #fffaf2;
+  --color-ink: #29203e;
+  --color-muted: #625b70;
+  --color-line: #ded2f1;
+
   padding: clamp(1.4rem, 3vw, 2.8rem);
   border: 1px solid #e2d6f0;
   border-radius: 2rem;
   background: #fffaf2;
-  box-shadow: 0 1.2rem 2.8rem rgb(41 32 62 / 8%);
+  box-shadow: 0 1.2rem 2.8rem rgb(12 7 22 / 28%);
+  color: #29203e;
+}
+
+.product-page .product-information .add-button {
+  color: #fff8ed;
 }
 
 .version-b.final-hybrid.product-page .product-information h1 {
